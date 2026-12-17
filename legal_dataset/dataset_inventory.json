@@ -1,0 +1,43 @@
+{
+  "project": "LowZAI",
+  "dataset_version": "1.0.0",
+  "last_updated": "2026-12-17",
+  "official_portals": [
+    {"name": "India Code", "url": "https://www.indiacode.nic.in/", "purpose": "Central Acts"},
+    {"name": "Ministry of Road Transport & Highways", "url": "https://morth.nic.in/", "purpose": "Traffic regulations"},
+    {"name": "e-Gazette of India", "url": "https://egazette.gov.in/", "purpose": "Government notifications"},
+    {"name": "Supreme Court of India", "url": "https://www.sci.gov.in/", "purpose": "Supreme Court judgments"},
+    {"name": "eCourts Services", "url": "https://ecourts.gov.in/", "purpose": "Court information"},
+    {"name": "National Cyber Crime Reporting Portal", "url": "https://cybercrime.gov.in/", "purpose": "Cybercrime information"},
+    {"name": "National Consumer Helpline", "url": "https://consumerhelpline.gov.in/", "purpose": "Consumer rights"}
+  ],
+  "modules": {
+    "traffic_law": {
+      "folder": "legal_dataset/traffic_laws",
+      "status": "seeded_central",
+      "files": ["traffic_laws_core.json"]
+    },
+    "indian_law": [
+      {"category": "Criminal Laws", "folder": "legal_dataset/criminal_laws", "status": "seeded_central"},
+      {"category": "Women's Rights", "folder": "legal_dataset/womens_rights", "status": "seeded_central"},
+      {"category": "Men's Rights", "folder": "legal_dataset/mens_rights", "status": "pending_collection"},
+      {"category": "Children's Rights", "folder": "legal_dataset/childrens_rights", "status": "seeded_central"},
+      {"category": "Consumer Protection Laws", "folder": "legal_dataset/consumer_laws", "status": "seeded_central"},
+      {"category": "Property & Land Laws", "folder": "legal_dataset/property_laws", "status": "pending_collection"},
+      {"category": "Cybercrime & IT Laws", "folder": "legal_dataset/cyber_laws", "status": "seeded_central"},
+      {"category": "Constitutional Rights", "folder": "legal_dataset/constitutional_laws", "status": "seeded_central"},
+      {"category": "Employment & Labour Laws", "folder": "legal_dataset/employment_laws", "status": "pending_collection"},
+      {"category": "Banking & Financial Laws", "folder": "legal_dataset/banking_laws", "status": "seeded_central"},
+      {"category": "Marriage & Divorce Laws", "folder": "legal_dataset/family_laws", "status": "seeded_central"},
+      {"category": "Education Laws", "folder": "legal_dataset/education_laws", "status": "pending_collection"},
+      {"category": "Intellectual Property Laws", "folder": "legal_dataset/intellectual_property", "status": "seeded_central"},
+      {"category": "Business & Corporate Laws", "folder": "legal_dataset/corporate_laws", "status": "pending_collection"},
+      {"category": "Taxation Laws", "folder": "legal_dataset/taxation_laws", "status": "pending_collection"},
+      {"category": "Environmental Laws", "folder": "legal_dataset/environmental_laws", "status": "seeded_central"},
+      {"category": "Medical & Healthcare Laws", "folder": "legal_dataset/medical_laws", "status": "pending_collection"},
+      {"category": "Agricultural Laws", "folder": "legal_dataset/agricultural_laws", "status": "pending_collection"},
+      {"category": "Police & Legal Procedures", "folder": "legal_dataset/legal_procedures", "status": "seeded_central"},
+      {"category": "Government & Public Services", "folder": "legal_dataset/government_services", "status": "seeded_central"}
+    ]
+  }
+}

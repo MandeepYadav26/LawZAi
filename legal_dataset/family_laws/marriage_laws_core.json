@@ -1,0 +1,28 @@
+[
+  {
+    "id": "hma-1955-sec-13b",
+    "module": "indian_law",
+    "category": "Marriage & Divorce Laws",
+    "category_slug": "family_laws",
+    "topic": "Divorce by Mutual Consent",
+    "act": "Hindu Marriage Act, 1955",
+    "section": "Section 13B",
+    "subsections": ["Section 13B(1): Joint petition after 1 year separation", "Section 13B(2): Cooling-off motion"],
+    "jurisdiction": "India",
+    "state_specific_rules": "Applies across India for marriages governed by the Hindu Marriage Act, 1955; family courts administer petitions.",
+    "vehicle_type": "N/A",
+    "summary": "Section 13B allows spouses to jointly seek divorce by mutual consent if they have lived separately for at least one year, cannot live together, and mutually agree to dissolve the marriage.",
+    "legal_text": "Under Section 13B(1) of the Hindu Marriage Act, 1955, both spouses may jointly present a divorce petition on the ground that they have been living separately for a period of one year or more, have not been able to live together, and have mutually agreed that the marriage should be dissolved. Section 13B(2) provides the second motion procedure after the statutory waiting period.",
+    "penalties": {
+      "first_offense": "Civil matrimonial proceeding (no criminal penalty)",
+      "subsequent_offense": "N/A",
+      "imprisonment": "N/A"
+    },
+    "exceptions": "Applies to marriages covered under the Hindu Marriage Act, 1955; Special Marriage Act, 1954 provides parallel mutual consent provisions for civil marriages.",
+    "judgments": [],
+    "keywords": ["mutual consent divorce", "divorce", "hindu marriage act", "13b", "cooling off", "family court"],
+    "source": "India Code",
+    "source_url": "https://www.indiacode.nic.in/",
+    "last_verified": "2026-12-17"
+  }
+]

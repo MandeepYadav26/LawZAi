@@ -1,0 +1,80 @@
+[
+  {
+    "id": "pwdva-2005-sec-12-18-19",
+    "module": "indian_law",
+    "category": "Women's Rights",
+    "category_slug": "womens_rights",
+    "topic": "Domestic Violence Protection & Residence Orders",
+    "act": "Protection of Women from Domestic Violence Act, 2005",
+    "section": "Sections 12, 18 & 19",
+    "subsections": ["Section 12: Application to Magistrate (first hearing within 3 days)", "Section 18: Protection orders", "Section 19: Residence orders"],
+    "jurisdiction": "India",
+    "state_specific_rules": "Enforced across India via Judicial Magistrates and state-appointed Protection Officers.",
+    "vehicle_type": "N/A",
+    "summary": "An aggrieved woman (or Protection Officer) can apply to a Magistrate under Section 12 for Protection Orders (Section 18) and Residence Orders securing her right to live in the shared household (Section 19).",
+    "legal_text": "Section 12 allows an aggrieved person or Protection Officer to apply to a Judicial Magistrate, who fixes the first hearing within 3 days and endeavors to dispose of the application within 60 days. Section 18 enables Protection Orders barring abuse, workplace entry, or stridhan alienation. Section 19 empowers Residence Orders protecting the woman's right to reside in the shared household or securing alternate accommodation.",
+    "penalties": {
+      "first_offense": "Civil protection/residence/monetary relief; breach of protection order is an offence under Section 31",
+      "subsequent_offense": "Penal action for breach of protection orders",
+      "imprisonment": "Applicable upon breach of a Protection Order under the Act"
+    },
+    "exceptions": "Orders are passed after notice/hearing, except ex-parte interim orders under Section 23 where urgent relief is warranted.",
+    "judgments": [],
+    "keywords": ["domestic violence", "pwdva", "protection order", "shared household", "residence order", "women rights"],
+    "source": "India Code / Ministry of Women & Child Development",
+    "source_url": "https://www.indiacode.nic.in/",
+    "last_verified": "2026-12-17"
+  },
+  {
+    "id": "dowry-1961-sec-3-4",
+    "module": "indian_law",
+    "category": "Women's Rights",
+    "category_slug": "womens_rights",
+    "topic": "Prohibition of Giving, Taking or Demanding Dowry",
+    "act": "Dowry Prohibition Act, 1961",
+    "section": "Sections 3 & 4",
+    "subsections": ["Section 3: Giving or taking dowry", "Section 4: Demanding dowry"],
+    "jurisdiction": "India",
+    "state_specific_rules": "Applies uniformly across India.",
+    "vehicle_type": "N/A",
+    "summary": "Giving, taking, abetting, or demanding dowry is a criminal offence; Section 3 carries a minimum 5-year prison term and fine of at least ₹15,000 or the dowry value, whichever is higher.",
+    "legal_text": "Section 3 prohibits giving, taking, or abetting the giving or taking of dowry, punishable with mandatory minimum imprisonment of 5 years and a fine not less than ₹15,000 or the amount of the value of such dowry, whichever is more. Section 4 penalizes directly or indirectly demanding dowry.",
+    "penalties": {
+      "first_offense": "Minimum 5 years imprisonment and fine ≥ ₹15,000 or dowry value (Section 3)",
+      "subsequent_offense": "Criminal prosecution",
+      "imprisonment": "Minimum 5 years under Section 3"
+    },
+    "exceptions": "Customary wedding presents given without demand and recorded in accordance with Dowry Prohibition (Maintenance of Lists of Presents) Rules.",
+    "judgments": [],
+    "keywords": ["dowry", "dahej", "dowry demand", "dowry prohibition"],
+    "source": "India Code",
+    "source_url": "https://www.indiacode.nic.in/",
+    "last_verified": "2026-12-17"
+  },
+  {
+    "id": "posh-2013-core",
+    "module": "indian_law",
+    "category": "Women's Rights",
+    "category_slug": "womens_rights",
+    "topic": "Workplace Sexual Harassment (POSH Act)",
+    "act": "Sexual Harassment of Women at Workplace (Prevention, Prohibition and Redressal) Act, 2013",
+    "section": "Sections 4, 9, 13 & 26",
+    "subsections": ["Section 4: Internal Committee (10+ workers)", "Section 9: Complaint within 3 months", "Section 26: Employer penalty"],
+    "jurisdiction": "India",
+    "state_specific_rules": "Applies across India to all workplaces; Local Committees handle complaints where workplaces have fewer than 10 workers or against the employer.",
+    "vehicle_type": "N/A",
+    "summary": "Every employer with 10 or more workers must constitute an Internal Committee (IC); aggrieved women can submit written complaints within 3 months, and non-compliant employers face penalties under Section 26.",
+    "legal_text": "Section 4 mandates every employer with 10 or more workers to form an Internal Committee (IC). Section 9 allows an aggrieved woman to file a written complaint within 3 months of the incident (extendable for sufficient cause). Section 13 governs the inquiry report and employer action, and Section 26 prescribes penalties for employers failing to constitute an IC or comply with the Act.",
+    "penalties": {
+      "first_offense": "Employer non-compliance punishable with fine under Section 26; disciplinary/compensatory action against respondent",
+      "subsequent_offense": "Twice the punishment or cancellation/non-renewal of business licence/registration under Section 26(2)",
+      "imprisonment": "Determined if parallel BNS criminal provisions are invoked"
+    },
+    "exceptions": "Time limit extensions may be granted by the IC/Local Committee in writing for valid reasons.",
+    "judgments": [],
+    "keywords": ["posh", "workplace harassment", "internal committee", "icc", "sexual harassment"],
+    "source": "India Code",
+    "source_url": "https://www.indiacode.nic.in/",
+    "last_verified": "2026-12-17"
+  }
+]

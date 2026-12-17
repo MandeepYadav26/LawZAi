@@ -1,0 +1,28 @@
+[
+  {
+    "id": "rti-2005-core",
+    "module": "indian_law",
+    "category": "Government & Public Services",
+    "category_slug": "government_services",
+    "topic": "Right to Information (RTI Application, CPIO, Appeals & Penalties)",
+    "act": "Right to Information Act, 2005 (Act No. 22 of 2005)",
+    "section": "Sections 4, 5, 6–11 & 18–20",
+    "subsections": ["Section 4: Suo motu disclosures", "Section 5: Designation of PIO/CPIO", "Sections 6–11: Request & exemption rules", "Sections 18–20: Appeals & PIO penalties"],
+    "jurisdiction": "India",
+    "state_specific_rules": "Central authorities are overseen by the Central Information Commission (CIC); state public authorities are overseen by respective State Information Commissions (SICs) with state-notified fee rules.",
+    "vehicle_type": "N/A",
+    "summary": "Indian citizens have a statutory right to request information from public authorities via Public Information Officers (PIOs) under Sections 6–11, with first/second appeal remedies and penalties for non-compliance under Sections 18–20.",
+    "legal_text": "The Right to Information Act, 2005 (31 sections across 6 chapters and 2 schedules) requires public authorities to make proactive disclosures (Section 4), designate Public Information Officers (Section 5), and dispose of citizen information requests subject to statutory exemptions (Sections 6–11). Sections 18–20 provide complaint, appeal, and penalty mechanisms via Central and State Information Commissions, while Section 24 & the Second Schedule list exempted security/intelligence organizations (except corruption/human rights allegations).",
+    "penalties": {
+      "first_offense": "Information Commission may impose statutory penalties on defaulting PIOs under Section 20",
+      "subsequent_offense": "Disciplinary recommendations against defaulting PIO under Section 20(2)",
+      "imprisonment": "None (administrative/monetary penalties on PIO)"
+    },
+    "exceptions": "Exemptions under Section 8 (national security, cabinet papers, trade secrets, personal privacy without public interest) and Section 24 organizations (except corruption/human rights violation information).",
+    "judgments": [],
+    "keywords": ["rti", "right to information", "pio", "cpio", "cic", "public authority", "government information"],
+    "source": "India Code / Central Information Commission",
+    "source_url": "https://www.indiacode.nic.in/",
+    "last_verified": "2026-12-17"
+  }
+]

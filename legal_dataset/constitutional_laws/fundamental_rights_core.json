@@ -1,0 +1,28 @@
+[
+  {
+    "id": "const-art-21-22",
+    "module": "indian_law",
+    "category": "Constitutional Rights",
+    "category_slug": "constitutional_laws",
+    "topic": "Right to Life, Personal Liberty & Arrest Safeguards",
+    "act": "Constitution of India",
+    "section": "Article 21 & Article 22",
+    "subsections": ["Article 21: Protection of life and personal liberty", "Article 22: Protection against arrest and detention"],
+    "jurisdiction": "India",
+    "state_specific_rules": "Fundamental Rights enforceable nationwide under Articles 32 (Supreme Court) and 226 (High Courts).",
+    "vehicle_type": "N/A",
+    "summary": "Article 21 guarantees that no person is deprived of life or personal liberty except by fair procedure established by law; Article 22 guarantees arrested persons must be informed of grounds of arrest, allowed a lawyer, and produced before a Magistrate within 24 hours.",
+    "legal_text": "Article 21 states that no person shall be deprived of his life or personal liberty except according to procedure established by law. Article 22 guarantees that an arrested person must be informed of the grounds of arrest as soon as may be, has the right to consult and be defended by a legal practitioner of choice, and must be produced before the nearest Magistrate within 24 hours (excluding journey time).",
+    "penalties": {
+      "first_offense": "Constitutional remedy via writ petitions (Habeas Corpus, etc.) before High Courts (Art. 226) and Supreme Court (Art. 32)",
+      "subsequent_offense": "N/A",
+      "imprisonment": "N/A"
+    },
+    "exceptions": "Article 22 safeguards have specific statutory provisions regarding preventive detention laws under Article 22(3)-(7) and enemy aliens.",
+    "judgments": [],
+    "keywords": ["article 21", "article 22", "fundamental rights", "arrest rights", "24 hours magistrate", "police arrest", "lawyer", "personal liberty"],
+    "source": "India Code / Constitution of India",
+    "source_url": "https://www.indiacode.nic.in/",
+    "last_verified": "2026-12-17"
+  }
+]

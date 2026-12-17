@@ -1,0 +1,28 @@
+[
+  {
+    "id": "bns-2023-sec-281-106",
+    "module": "indian_law",
+    "category": "Criminal Laws",
+    "category_slug": "criminal_laws",
+    "topic": "Rash Driving & Causing Death by Negligence",
+    "act": "Bharatiya Nyaya Sanhita, 2023 (BNS)",
+    "section": "Section 281 & Section 106(1)",
+    "subsections": ["Section 281 (formerly IPC Section 279)", "Section 106(1) (formerly IPC Section 304A)"],
+    "jurisdiction": "India",
+    "state_specific_rules": "Applies uniformly across India (effective 1 July 2024, replacing the Indian Penal Code, 1860).",
+    "vehicle_type": "N/A",
+    "summary": "BNS Section 281 punishes rash or negligent driving/riding on a public way endangering human life; Section 106(1) punishes causing death by rash or negligent act (up to 5 years imprisonment and fine).",
+    "legal_text": "Under the Bharatiya Nyaya Sanhita, 2023 (Act No. 45 of 2023, 358 sections across 20 chapters), Section 281 addresses rash driving or riding on a public way (replacing IPC 279), and Section 106(1) addresses causing death by negligence not amounting to culpable homicide (replacing IPC 304A) with imprisonment up to 5 years and fine.",
+    "penalties": {
+      "first_offense": "Section 106(1): Imprisonment up to 5 years and fine; Section 281: Imprisonment and/or fine as prescribed under BNS",
+      "subsequent_offense": "Subject to judicial sentencing under BNS",
+      "imprisonment": "Up to 5 years under Section 106(1)"
+    },
+    "exceptions": "General Exceptions under Chapter III of BNS (Sections 14–44), such as accident without criminal negligence.",
+    "judgments": [],
+    "keywords": ["bns", "bharatiya nyaya sanhita", "rash driving criminal", "accident death", "negligence", "ipc 279", "ipc 304a"],
+    "source": "India Code / Ministry of Home Affairs",
+    "source_url": "https://www.indiacode.nic.in/",
+    "last_verified": "2026-12-17"
+  }
+]

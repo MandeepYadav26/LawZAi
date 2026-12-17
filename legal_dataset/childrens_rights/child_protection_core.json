@@ -1,0 +1,28 @@
+[
+  {
+    "id": "pocso-2012-jj-2015",
+    "module": "indian_law",
+    "category": "Children's Rights",
+    "category_slug": "childrens_rights",
+    "topic": "Protection of Children from Sexual Offences & Juvenile Justice",
+    "act": "POCSO Act, 2012 & Juvenile Justice (Care and Protection of Children) Act, 2015",
+    "section": "POCSO Sections 19, 21, 23, 28 & JJ Act Sections 4, 7, 15",
+    "subsections": ["POCSO Sec 19 mandatory reporting", "POCSO Sec 23 child identity protection", "JJ Act Sec 2(12) child under 18"],
+    "jurisdiction": "India",
+    "state_specific_rules": "Applies nationwide through Special Courts, Juvenile Justice Boards (JJB), and Child Welfare Committees (CWC).",
+    "vehicle_type": "N/A",
+    "summary": "POCSO protects all children under 18 against sexual offences with mandatory reporting (Sec 19), media confidentiality (Sec 23), and Special Courts (Sec 28); the JJ Act establishes child-friendly JJB/CWC mechanisms.",
+    "legal_text": "The POCSO Act, 2012 is gender-neutral for persons under 18 years, requiring mandatory reporting under Section 19 (failure punishable under Section 21), strict protection of child identity under Section 23, and Special Courts under Section 28. The JJ Act, 2015 establishes Juvenile Justice Boards (Section 4) and Child Welfare Committees (Section 7) and governs preliminary assessment for heinous offences by children aged 16–18 (Section 15).",
+    "penalties": {
+      "first_offense": "Stringent statutory sentences under POCSO Sections 3–12; failure to report punishable under Section 21",
+      "subsequent_offense": "Enhanced statutory penalties",
+      "imprisonment": "Varies by specific POCSO offence"
+    },
+    "exceptions": "Child-friendly procedures apply strictly for victims and children in conflict with law under age 18.",
+    "judgments": [],
+    "keywords": ["pocso", "child protection", "juvenile justice", "child rights", "jjb", "cwc", "under 18"],
+    "source": "India Code / Ministry of Women & Child Development",
+    "source_url": "https://www.indiacode.nic.in/",
+    "last_verified": "2026-12-17"
+  }
+]
