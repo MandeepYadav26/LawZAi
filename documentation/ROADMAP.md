@@ -40,7 +40,7 @@
 
 ---
 
-## Priority Acts for Initial Data Collection (Phase 2)
+## Priority Acts for Initial Data Collection
 - Motor Vehicles Act, 1988 (and Central Motor Vehicles Rules)
 - Bharatiya Nyaya Sanhita, 2023
 - Bharatiya Nagarik Suraksha Sanhita, 2023
