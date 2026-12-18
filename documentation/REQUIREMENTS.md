@@ -2,9 +2,7 @@
 
 **Project Name:** LowZAI (AI-Powered Indian Legal Intelligence Platform)  
 **Target Country:** India  
-**Architecture Approach:** Retrieval-Augmented Generation (RAG)  
-**Timeline:** 16 Weeks (4–5 Months)  
-**Phase:** Phase 1 – Planning & Requirements Finalization  
+**Architecture Approach:** Retrieval-Augmented Generation (RAG)
 
 ---
 
@@ -200,10 +198,10 @@ During Phase 1 environment verification on the development machine:
 
 ## 8. Phase Acceptance Criteria
 
-- **Phase 1 (Week 1):** Requirements signed off, Git repository initialized, folder structure created, dev environment & `.env.example` ready.
-- **Phases 2–3 (Weeks 2–4):** Priority central Acts & traffic laws collected with official URLs and parsed into section-level JSON with metadata.
-- **Phase 4 (Week 5):** MySQL schema deployed with relational integrity; FAISS index structure initialized.
-- **Phases 5–6 (Weeks 6–8):** Embedding pipeline + RAG engine returning cited, non-hallucinated answers on test queries.
-- **Phases 7–8 (Weeks 9–11):** Module A (14 traffic topics) and Module B (20 legal categories) integrated with category/jurisdiction filtering.
-- **Phases 9–10 (Weeks 12–14):** Full React + FastAPI integration with JWT auth and chat history.
-- **Phases 11–12 (Weeks 15–16):** Legal accuracy, hallucination, citation, and API/UI test suites passing; deployed to production with documentation.
+- **Phase 1:** Requirements signed off, Git repository initialized, folder structure created, dev environment & `.env.example` ready.
+- **Phases 2–3:** Priority central Acts & traffic laws collected with official URLs and parsed into section-level JSON with metadata.
+- **Phase 4:** MySQL schema deployed with relational integrity; FAISS index structure initialized.
+- **Phases 5–6:** Embedding pipeline + RAG engine returning cited, non-hallucinated answers on test queries.
+- **Phases 7–8:** Module A (14 traffic topics) and Module B (20 legal categories) integrated with category/jurisdiction filtering.
+- **Phases 9–10:** Full React + FastAPI integration with JWT auth and chat history.
+- **Phases 11–12:** Legal accuracy, hallucination, citation, and API/UI test suites passing; deployed to production with documentation.
