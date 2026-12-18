@@ -1,7 +1,7 @@
 # LowZAI – 16-Week Development Roadmap
 
 **Project:** LowZAI (AI-Powered Indian Legal Intelligence Platform)  
-**Duration:** 16 Weeks (4–5 Months)  
+
 **Approach:** Retrieval-Augmented Generation (RAG)  
 
 ---
