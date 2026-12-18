@@ -16,10 +16,10 @@
 ## Organized Folder Structure
 ```text
 LowZAI/
-├── frontend/               # React.js + Tailwind CSS web application (6 pages)
+├── frontend/               # React.js + Tailwind CSS dark AI workspace
 │   └── src/
-│       ├── components/     # Navbar, Footer, LegalAnswerCard
-│       ├── pages/          # Home, AI Chat, Traffic Law, Indian Law, Auth, About
+│       ├── components/     # Sidebar, Footer, LegalAnswerCard
+│       ├── pages/          # AI Chat (default), Traffic Law, Indian Law, Auth, About
 │       └── services/       # Backend API client & auth session storage
 ├── backend/                # FastAPI REST API, JWT auth, SQLite/MySQL & RAG controller
 │   ├── authentication/     # PBKDF2 password hashing & HS256 JWT tokens
