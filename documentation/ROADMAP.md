@@ -1,4 +1,4 @@
-# LowZAI – 16-Week Development Roadmap
+# LowZAI – Development Roadmap
 
 **Project:** LowZAI (AI-Powered Indian Legal Intelligence Platform)  
 
