@@ -86,11 +86,16 @@ export default function ChatPage({
     }
 
     try {
+      const historyContext = messages.slice(-3).map((m) => ({
+        query: m.question,
+        summary: m.result?.answer_summary?.slice(0, 350) || "",
+      }));
       const response = await lowzaiApi.askQuestion({
         query: trimmed,
         jurisdiction: targetJurisdiction === "India" ? null : targetJurisdiction,
         module: targetModule || null,
         session_id: "web-session",
+        conversation_history: historyContext,
       });
       setMessages((prev) => [...prev, { question: trimmed, result: response }]);
       onRecordExchange?.(trimmed, response);
@@ -222,7 +227,12 @@ export default function ChatPage({
                       LZ
                     </div>
                     <div className="min-w-0 flex-1">
-                      <LegalAnswerCard result={entry.result} />
+                      <LegalAnswerCard
+                        result={entry.result}
+                        onFollowUp={(followUpText) =>
+                          submitQuestion(followUpText, jurisdiction, moduleFilter)
+                        }
+                      />
                     </div>
                   </div>
                 </div>

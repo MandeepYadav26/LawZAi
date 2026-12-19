@@ -24,5 +24,31 @@
     "source": "India Code / Constitution of India",
     "source_url": "https://www.indiacode.nic.in/",
     "last_verified": "2026-12-17"
+  },
+  {
+    "id": "const-art-14-19-32-226",
+    "module": "indian_law",
+    "category": "Constitutional Rights",
+    "category_slug": "constitutional_laws",
+    "topic": "Right to Equality, Freedoms & Supreme Court / High Court Writs",
+    "act": "Constitution of India",
+    "section": "Articles 14, 19, 32 & 226",
+    "subsections": ["Article 14: Equality before law", "Article 19: Six fundamental freedoms", "Article 32: Writ remedy in Supreme Court", "Article 226: Writ remedy in High Courts"],
+    "jurisdiction": "India",
+    "state_specific_rules": "High Courts under Article 226 exercise writ jurisdiction across their respective states/UTs; Supreme Court under Article 32 exercises nationwide jurisdiction.",
+    "vehicle_type": "N/A",
+    "summary": "Article 14 guarantees equality before law and bars arbitrary state action; Article 19 protects speech, assembly, association, movement, residence, and profession; Articles 32 and 226 empower citizens to seek writs (Habeas Corpus, Mandamus, Prohibition, Certiorari, Quo Warranto) from the Supreme Court and High Courts.",
+    "legal_text": "Article 14 guarantees equality before the law and equal protection of the laws within India. Article 19(1) guarantees citizens freedom of speech and expression, peaceful assembly without arms, association, free movement, residence, and practice of any profession, subject to reasonable restrictions under Articles 19(2)–(6). Article 32 guarantees the right to move the Supreme Court for enforcement of Fundamental Rights via writs, while Article 226 empowers High Courts to issue writs for Fundamental Rights and other legal rights.",
+    "penalties": {
+      "first_offense": "Constitutional remedies via writs of Habeas Corpus, Mandamus, Prohibition, Certiorari, and Quo Warranto",
+      "subsequent_offense": "N/A",
+      "imprisonment": "N/A"
+    },
+    "exceptions": "Article 19 freedoms are subject to reasonable statutory restrictions (public order, sovereignty, defamation, etc.) under Articles 19(2)–(6).",
+    "judgments": [],
+    "keywords": ["article 14", "article 19", "article 32", "article 226", "freedom of speech", "equality", "writ petition", "habeas corpus", "mandamus"],
+    "source": "India Code / Constitution of India",
+    "source_url": "https://www.indiacode.nic.in/",
+    "last_verified": "2026-12-19"
   }
 ]

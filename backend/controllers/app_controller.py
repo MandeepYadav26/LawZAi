@@ -72,14 +72,18 @@ class SlidingWindowRateLimiter:
 class AppController:
     """Central service container for LowZAI FastAPI routes."""
 
-    def __init__(self, db: DatabaseManager | None = None) -> None:
+    def __init__(
+        self,
+        db: DatabaseManager | None = None,
+        gemini_api_key: str | None = None,
+    ) -> None:
         self.db = db or get_db_manager()
         self.users = UserRepository(self.db)
         self.history = ChatHistoryRepository(self.db)
         self.rate_limiter = SlidingWindowRateLimiter(settings.rate_limit_per_minute)
         self.rag = LowZAIRAGPipeline(
             dataset_dir=settings.dataset_dir,
-            gemini_api_key=settings.gemini_api_key,
+            gemini_api_key=settings.gemini_api_key if gemini_api_key is None else gemini_api_key,
             llm_model=settings.llm_model,
             embedding_model=settings.embedding_model,
         )
@@ -157,6 +161,10 @@ class AppController:
             module_override=req.module,
             category_override=req.category_slug,
             vehicle_type_override=req.vehicle_type,
+            conversation_history=[
+                {"query": t.query, "summary": t.summary}
+                for t in req.conversation_history
+            ],
         )
         payload = rag_result.to_dict()
         if current_user:

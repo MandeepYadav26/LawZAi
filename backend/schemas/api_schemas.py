@@ -42,6 +42,11 @@ class AuthResponse(BaseModel):
     user: UserProfile
 
 
+class ConversationTurn(BaseModel):
+    query: str = Field(..., min_length=1, max_length=1000)
+    summary: str = Field(default="", max_length=2000)
+
+
 class ChatQueryRequest(BaseModel):
     query: str = Field(..., min_length=2, max_length=1000)
     session_id: str = Field(default="default-session", max_length=64)
@@ -49,6 +54,7 @@ class ChatQueryRequest(BaseModel):
     module: str | None = Field(default=None, max_length=32)
     category_slug: str | None = Field(default=None, max_length=80)
     vehicle_type: str | None = Field(default=None, max_length=64)
+    conversation_history: list[ConversationTurn] = Field(default_factory=list)
 
 
 class SourceLink(BaseModel):
@@ -82,6 +88,7 @@ class ChatQueryResponse(BaseModel):
     exceptions: list[str]
     state_specific_rules: list[str]
     official_sources: list[SourceLink]
+    follow_up_suggestions: list[str] = Field(default_factory=list)
     last_verified: str | None = None
     disclaimer: str
     citations: list[CitationItem]

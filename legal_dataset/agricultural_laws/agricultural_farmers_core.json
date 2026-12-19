@@ -1,0 +1,28 @@
+[
+  {
+    "id": "ppvfr-2001-sec-39",
+    "module": "indian_law",
+    "category": "Agricultural Laws",
+    "category_slug": "agricultural_laws",
+    "topic": "Farmers' Rights to Save, Reuse, Exchange & Sell Farm Seeds",
+    "act": "Protection of Plant Varieties and Farmers' Rights Act, 2001 (PPV&FR Act)",
+    "section": "Section 39",
+    "subsections": ["Section 39(1)(iv): Right to save, use, sow, resow, exchange, share or sell farm produce including seed (unbranded)"],
+    "jurisdiction": "India",
+    "state_specific_rules": "Applies uniformly across India; agricultural marketing/APMC rules are state-specific.",
+    "vehicle_type": "N/A",
+    "summary": "Under Section 39 of the PPV&FR Act, farmers have the statutory right to save, sow, exchange, share, and sell their farm seeds—even of protected varieties—as long as they are not sold as branded/packaged seeds.",
+    "legal_text": "Section 39 of the Protection of Plant Varieties and Farmers' Rights Act, 2001 protects farmers' traditional rights to save, use, sow, resow, exchange, share, or sell their farm produce including seed of a variety protected under the Act, provided the farmer does not sell branded seed of a protected variety. It also shields farmers from innocent infringement claims and provides benefit-sharing from the National Gene Fund.",
+    "penalties": {
+      "first_offense": "Protects farmers against breeder infringement liability when unaware of registration or selling unbranded farm seed",
+      "subsequent_offense": "N/A",
+      "imprisonment": "N/A"
+    },
+    "exceptions": "Farmers cannot sell seeds of a registered variety using the registered brand name/packaging in commercial competition.",
+    "judgments": [],
+    "keywords": ["farmer rights", "seed rights", "agriculture", "ppvfr", "kisan", "crop"],
+    "source": "India Code / Protection of Plant Varieties and Farmers' Rights Authority",
+    "source_url": "https://www.indiacode.nic.in/",
+    "last_verified": "2026-12-19"
+  }
+]

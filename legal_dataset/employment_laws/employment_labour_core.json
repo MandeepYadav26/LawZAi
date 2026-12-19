@@ -1,0 +1,28 @@
+[
+  {
+    "id": "gratuity-1972-maternity-1961",
+    "module": "indian_law",
+    "category": "Employment & Labour Laws",
+    "category_slug": "employment_laws",
+    "topic": "Gratuity Eligibility (5 Years) & Paid Maternity Leave (26 Weeks)",
+    "act": "Payment of Gratuity Act, 1972 & Maternity Benefit Act, 1961",
+    "section": "Gratuity Act Section 4(1) & Maternity Benefit Act Section 5(3)",
+    "subsections": ["5 years continuous service for gratuity (waived on death/disablement)", "26 weeks paid maternity leave for up to two surviving children"],
+    "jurisdiction": "India",
+    "state_specific_rules": "Applies to covered establishments across India; state Labour Commissioners handle disputes.",
+    "vehicle_type": "N/A",
+    "summary": "Employees completing 5 years of continuous service in covered establishments are entitled to gratuity (waived in case of death/disablement); eligible women employees are entitled to 26 weeks of paid maternity leave.",
+    "legal_text": "Under Section 4(1) of the Payment of Gratuity Act, 1972, gratuity is payable to an employee upon superannuation, retirement, resignation, death, or disablement after rendering continuous service for not less than 5 years (the 5-year requirement does not apply in case of death or disablement). Under Section 5(3) of the Maternity Benefit Act, 1961 (as amended in 2017), eligible women employees are entitled to 26 weeks of paid maternity leave for up to two surviving children (12 weeks for third/subsequent child).",
+    "penalties": {
+      "first_offense": "Employers withholding statutory gratuity or maternity benefits face recovery with interest and statutory prosecution/penalties under the respective Acts",
+      "subsequent_offense": "Enhanced fines and imprisonment for continued default",
+      "imprisonment": "Prescribed under penal provisions of the Gratuity and Maternity Benefit Acts"
+    },
+    "exceptions": "Establishment employee-count thresholds apply (generally 10 or more employees in the preceding 12 months).",
+    "judgments": [],
+    "keywords": ["gratuity", "5 years", "maternity leave", "26 weeks", "salary", "employee rights", "labour law", "resignation"],
+    "source": "India Code / Ministry of Labour & Employment",
+    "source_url": "https://www.indiacode.nic.in/",
+    "last_verified": "2026-12-19"
+  }
+]

@@ -13,7 +13,7 @@ from backend.main import create_app
 @pytest.fixture()
 def client(tmp_path: Path) -> TestClient:
     db = DatabaseManager(sqlite_path=tmp_path / "test_lowzai.db", use_mysql=False)
-    controller = AppController(db=db)
+    controller = AppController(db=db, gemini_api_key="")
     app = create_app()
 
     app.dependency_overrides[get_db_manager] = lambda: db
@@ -31,10 +31,12 @@ def test_health_and_category_endpoints(client: TestClient):
     traffic_cats = client.get("/api/v1/traffic/categories")
     assert traffic_cats.status_code == 200
     assert len(traffic_cats.json()) == 14
+    assert all(cat["record_count"] >= 1 for cat in traffic_cats.json())
 
     law_cats = client.get("/api/v1/laws/categories")
     assert law_cats.status_code == 200
     assert len(law_cats.json()) == 20
+    assert all(cat["record_count"] >= 1 for cat in law_cats.json())
 
 
 def test_auth_chat_and_history_flow(client: TestClient):
@@ -64,11 +66,27 @@ def test_auth_chat_and_history_flow(client: TestClient):
     chat_data = chat.json()
     assert chat_data["grounded"] is True
     assert any("CMVR Rule 100" in p for p in chat_data["relevant_provisions"])
+    assert len(chat_data["follow_up_suggestions"]) >= 1
+
+    followup = client.post(
+        "/api/v1/chat/ask",
+        headers=headers,
+        json={
+            "query": "Are there any exceptions?",
+            "conversation_history": [
+                {
+                    "query": "What is the fine for black film on car windows?",
+                    "summary": chat_data["answer_summary"][:200],
+                }
+            ],
+        },
+    )
+    assert followup.status_code == 200
+    assert followup.json()["grounded"] is True
 
     history = client.get("/api/v1/chat/history", headers=headers)
     assert history.status_code == 200
-    assert len(history.json()) == 1
-    assert history.json()[0]["query_text"] == "What is the fine for black film on car windows?"
+    assert len(history.json()) == 2
 
 
 def test_traffic_and_law_filters(client: TestClient):

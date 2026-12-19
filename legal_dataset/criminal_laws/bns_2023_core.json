@@ -24,5 +24,31 @@
     "source": "India Code / Ministry of Home Affairs",
     "source_url": "https://www.indiacode.nic.in/",
     "last_verified": "2026-12-17"
+  },
+  {
+    "id": "bns-2023-sec-85-303-318-351-356",
+    "module": "indian_law",
+    "category": "Criminal Laws",
+    "category_slug": "criminal_laws",
+    "topic": "Theft, Cheating, Criminal Intimidation, Defamation & Matrimonial Cruelty",
+    "act": "Bharatiya Nyaya Sanhita, 2023 (BNS)",
+    "section": "Sections 85, 303, 318, 351 & 356",
+    "subsections": ["Section 85: Cruelty by husband or relatives (formerly IPC 498A)", "Section 303: Theft (formerly IPC 378–379)", "Section 318: Cheating (formerly IPC 415–420)", "Section 351: Criminal intimidation (formerly IPC 503–506)", "Section 356: Defamation (formerly IPC 499–502)"],
+    "jurisdiction": "India",
+    "state_specific_rules": "Applies uniformly across India (replacing IPC, 1860 w.e.f. 1 July 2024).",
+    "vehicle_type": "N/A",
+    "summary": "Core BNS 2023 offences: Section 85 penalizes cruelty by husband/relatives (up to 3 years & fine); Section 303 covers theft; Section 318 covers cheating/fraud; Section 351 covers criminal intimidation; Section 356 covers defamation (including community service options).",
+    "legal_text": "Under the Bharatiya Nyaya Sanhita, 2023, Section 85 punishes cruelty by a husband or his relatives against a married woman with imprisonment up to 3 years and fine. Section 303 defines and punishes theft. Section 318 governs cheating and dishonestly inducing delivery of property. Section 351 punishes criminal intimidation (threatening injury to person, reputation, or property). Section 356 defines and punishes defamation.",
+    "penalties": {
+      "first_offense": "Section 85: up to 3 years imprisonment and fine; Sections 303, 318, 351, 356: prescribed imprisonment, fine, and/or community service depending on sub-section",
+      "subsequent_offense": "Enhanced sentences for repeat theft/cheating under BNS",
+      "imprisonment": "Varies by section (e.g., up to 3 years under Section 85)"
+    },
+    "exceptions": "Statutory exceptions under Section 356 (truth for public good, fair comment, good-faith reports) and Chapter III General Exceptions.",
+    "judgments": [],
+    "keywords": ["theft", "chori", "cheating", "fraud", "420", "defamation", "intimidation", "threat", "498a", "bns 303", "bns 318", "bns 356", "bns 85"],
+    "source": "India Code / Ministry of Home Affairs",
+    "source_url": "https://www.indiacode.nic.in/",
+    "last_verified": "2026-12-19"
   }
 ]

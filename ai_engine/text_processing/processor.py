@@ -7,7 +7,7 @@ from typing import Any
 
 from ai_engine.document_loader.loader import LegalDocument
 
-# Map common Hindi / Hinglish legal and traffic phrases to canonical legal search terms
+# Map common Hindi / Hinglish & legacy IPC/CrPC/IEA terms to canonical Indian legal search terms
 HINGLISH_TERM_MAP: dict[str, str] = {
     "bina helmet": "without helmet protective headgear section 194D",
     "helmet nahi": "without helmet protective headgear section 194D",
@@ -18,7 +18,7 @@ HINGLISH_TERM_MAP: dict[str, str] = {
     "bina licence": "driving without licence section 181",
     "bina license": "driving without licence section 181",
     "bina insurance": "driving without insurance section 196",
-    "bina puc": "without PUC pollution control section 190(2)",
+    "bina puc": "without PUC pollution control CMVR rule 115 section 190(2)",
     "teen sawari": "triple riding two wheeler overloading section 194C",
     "daaru": "drunk driving alcohol blood limit section 185",
     "sharab": "drunk driving alcohol blood limit section 185",
@@ -30,12 +30,29 @@ HINGLISH_TERM_MAP: dict[str, str] = {
     "chalan": "traffic penalty fine motor vehicles act",
     "silencer": "modified exhaust noise pollution section 190(2)",
     "pataka": "modified exhaust silencer noise pollution section 190(2)",
+    "minor driving": "juvenile driving guardian liability section 199A 25000",
+    "baccha drive": "juvenile driving guardian liability section 199A 25000",
+    "towing": "wrong parking vehicle removal section 122 127 177A",
+    "no parking": "wrong parking section 122 127 177A",
     "dahej": "dowry prohibition act section 3 4",
     "gharelu hinsa": "domestic violence protection residence order PWDVA",
     "police complaint": "FIR Zero FIR e-FIR cognizable offence BNSS section 173",
-    "giraftar": "arrest rights magistrate 24 hours article 22",
+    "giraftar": "arrest rights magistrate 24 hours article 22 BNSS section 35",
+    "chori": "theft BNS section 303",
+    "dhamki": "criminal intimidation BNS section 351",
+    "dhokha": "cheating fraud BNS section 318 cyber personation",
+    "498a": "BNS section 85 matrimonial cruelty Arnesh Kumar BNSS 35",
+    "420": "BNS section 318 cheating fraud",
+    "482": "BNSS section 528 quash FIR inherent powers",
+    "65b": "BSA section 63 electronic evidence certificate",
+    "154 crpc": "BNSS section 173 FIR Zero FIR",
+    "125 crpc": "BNSS section 144 maintenance",
+    "279 ipc": "BNS section 281 rash driving",
+    "304a": "BNS section 106 negligence death",
+    "zameen": "property sale registration land acquisition RFCTLARR",
+    "muawza": "land acquisition compensation solatium RFCTLARR",
+    "whatsapp proof": "BSA section 63 electronic evidence digital records",
     "nakli": "impersonation copyright infringement",
-    "dhokha": "cheating cyber fraud personation",
 }
 
 _SECTION_PATTERN = re.compile(
@@ -72,12 +89,12 @@ def extract_sections_from_text(text: str) -> list[dict[str, str]]:
 
 
 def normalize_hinglish_query(query: str) -> str:
-    """Expand colloquial Hindi/Hinglish terms into canonical English legal keywords."""
+    """Expand colloquial Hindi/Hinglish and legacy IPC/CrPC/IEA terms into canonical keywords."""
     original = clean_legal_text(query)
     lowered = original.lower()
     expansions: list[str] = []
     for phrase, canonical in HINGLISH_TERM_MAP.items():
-        if phrase in lowered:
+        if re.search(rf"(?<![a-z0-9]){re.escape(phrase)}(?![a-z0-9])", lowered):
             expansions.append(canonical)
     if not expansions:
         return original

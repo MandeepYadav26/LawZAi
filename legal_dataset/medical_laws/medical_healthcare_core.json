@@ -1,0 +1,28 @@
+[
+  {
+    "id": "medical-negligence-mtp-core",
+    "module": "indian_law",
+    "category": "Medical & Healthcare Laws",
+    "category_slug": "medical_laws",
+    "topic": "Criminal Medical Negligence Standard & MTP Abortion Timeframes",
+    "act": "BNS 2023 Section 106, Consumer Protection Act 2019 & Medical Termination of Pregnancy (MTP) Act, 1971",
+    "section": "Jacob Mathew Safeguards & MTP Act Sections 3 & 5 (as amended 2021)",
+    "subsections": ["Jacob Mathew (2005): Gross negligence threshold + independent medical opinion", "MTP Act: up to 20 weeks (1 doctor), 20–24 weeks (2 doctors), >24 weeks (Medical Board)"],
+    "jurisdiction": "India",
+    "state_specific_rules": "State Medical Boards administer MTP permissions beyond 24 weeks for substantial fetal abnormalities; Clinical Establishments rules vary by state adoption.",
+    "vehicle_type": "N/A",
+    "summary": "Criminal prosecution of doctors for negligence requires 'gross' negligence backed by an independent medical opinion (Jacob Mathew v. State of Punjab), while civil compensation claims can be filed in Consumer Commissions; under the MTP Act, termination is permitted up to 20 weeks (1 doctor), 20–24 weeks for specified categories (2 doctors), and beyond 24 weeks via a Medical Board for substantial fetal abnormalities.",
+    "legal_text": "In Jacob Mathew v. State of Punjab (2005), the Supreme Court held that criminal medical negligence requires gross recklessness (higher than civil negligence) and directed obtaining an independent qualified medical opinion before arresting or prosecuting a doctor. Under the MTP Act (as amended in 2021), termination is allowed up to 20 weeks on 1 registered medical practitioner's opinion, 20–24 weeks for specified categories on 2 practitioners' opinion, and beyond 24 weeks on diagnosis of substantial fetal abnormalities by a Medical Board (or immediately at any stage to save the pregnant woman's life).",
+    "penalties": {
+      "first_offense": "Civil medical negligence: compensation through Consumer Commissions; Criminal gross negligence: BNS Section 106",
+      "subsequent_offense": "Professional disciplinary action by National/State Medical Commission",
+      "imprisonment": "Applies only where gross criminal negligence is proved"
+    },
+    "exceptions": "Mere error of clinical judgment or unsuccessful treatment despite due care is not negligence.",
+    "judgments": ["Jacob Mathew v. State of Punjab (2005), Supreme Court of India"],
+    "keywords": ["medical negligence", "doctor", "hospital", "jacob mathew", "mtp", "abortion", "24 weeks", "patient rights"],
+    "source": "India Code / Supreme Court of India",
+    "source_url": "https://www.sci.gov.in/",
+    "last_verified": "2026-12-19"
+  }
+]

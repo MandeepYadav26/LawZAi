@@ -1,0 +1,28 @@
+[
+  {
+    "id": "bnss-35-144-528-arnesh-kumar",
+    "module": "indian_law",
+    "category": "Men's Rights",
+    "category_slug": "mens_rights",
+    "topic": "Safeguards Against Automatic Arrest, False FIR Quashing & Maintenance",
+    "act": "Bharatiya Nagarik Suraksha Sanhita, 2023 (BNSS) & BNS, 2023",
+    "section": "BNSS Sections 35, 144 & 528 (with BNS Section 85)",
+    "subsections": ["BNSS Sec 35: Notice before arrest for offences ≤ 7 yrs (codifying Arnesh Kumar)", "BNSS Sec 528: High Court power to quash frivolous/false FIRs", "BNSS Sec 144: Maintenance rules & conditions"],
+    "jurisdiction": "India",
+    "state_specific_rules": "High Courts exercise inherent Section 528 BNSS (formerly CrPC 482) jurisdiction within their respective states.",
+    "vehicle_type": "N/A",
+    "summary": "For offences punishable up to 7 years (including BNS Section 85 matrimonial cruelty), police cannot make automatic arrests without recorded reasons and must issue a notice of appearance under BNSS Section 35 (Arnesh Kumar guidelines); High Courts can quash malicious or false FIRs under BNSS Section 528.",
+    "legal_text": "Under BNSS Section 35 (replacing CrPC Sections 41/41A) and Arnesh Kumar v. State of Bihar (2014), police must issue a notice of appearance rather than arrest automatically for offences carrying imprisonment up to 7 years (such as BNS Section 85, formerly IPC 498A), and Magistrates must scrutinize detention reasons. Under BNSS Section 528 (formerly CrPC 482), High Courts retain inherent powers to quash false or abusive criminal proceedings. BNSS Section 144 governs summary maintenance claims for wives, children, and parents unable to maintain themselves.",
+    "penalties": {
+      "first_offense": "Departmental/contempt action against officers violating Arnesh Kumar arrest safeguards; quashing of false proceedings under BNSS 528",
+      "subsequent_offense": "N/A",
+      "imprisonment": "BNS Section 85 cruelty carries up to 3 years imprisonment and fine if proved"
+    },
+    "exceptions": "Notice rule under BNSS Section 35 does not bar arrest if statutory conditions (risk of absconding, tampering with evidence, or repeat offence) are recorded in writing.",
+    "judgments": ["Arnesh Kumar v. State of Bihar (2014), Supreme Court of India"],
+    "keywords": ["mens rights", "false fir", "498a", "bns 85", "arnesh kumar", "quash fir", "482 crpc", "bnss 528", "maintenance", "alimony", "arrest safeguard"],
+    "source": "India Code / Supreme Court of India",
+    "source_url": "https://www.sci.gov.in/",
+    "last_verified": "2026-12-19"
+  }
+]

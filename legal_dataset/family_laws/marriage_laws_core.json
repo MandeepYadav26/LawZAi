@@ -24,5 +24,31 @@
     "source": "India Code",
     "source_url": "https://www.indiacode.nic.in/",
     "last_verified": "2026-12-17"
+  },
+  {
+    "id": "sma-1954-sec-28",
+    "module": "indian_law",
+    "category": "Marriage & Divorce Laws",
+    "category_slug": "family_laws",
+    "topic": "Civil Marriage & Mutual Consent Divorce under Special Marriage Act",
+    "act": "Special Marriage Act, 1954",
+    "section": "Section 28",
+    "subsections": ["Section 28(1): Joint petition after 1 year separation", "Section 28(2): Second motion between 6 and 18 months"],
+    "jurisdiction": "India",
+    "state_specific_rules": "Applies nationwide to inter-faith or civil marriages registered under the Special Marriage Act, 1954.",
+    "vehicle_type": "N/A",
+    "summary": "Couples married or registered under the Special Marriage Act, 1954 can seek mutual consent divorce under Section 28 after living separately for 1 year or more, followed by a second motion between 6 and 18 months.",
+    "legal_text": "Section 28 of the Special Marriage Act, 1954 permits both spouses to jointly file a petition for divorce by mutual consent before the District Court if they have lived separately for at least one year, have been unable to live together, and mutually agree to dissolve the marriage, with the second motion presented not earlier than 6 months and not later than 18 months from the initial petition.",
+    "penalties": {
+      "first_offense": "Civil matrimonial proceeding",
+      "subsequent_offense": "N/A",
+      "imprisonment": "N/A"
+    },
+    "exceptions": "Applies to marriages solemnized or registered under the Special Marriage Act, 1954.",
+    "judgments": [],
+    "keywords": ["special marriage act", "court marriage", "interfaith marriage", "section 28", "mutual divorce"],
+    "source": "India Code",
+    "source_url": "https://www.indiacode.nic.in/",
+    "last_verified": "2026-12-19"
   }
 ]

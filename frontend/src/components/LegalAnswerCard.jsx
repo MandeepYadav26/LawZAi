@@ -47,7 +47,7 @@ function FormattedProse({ text }) {
   );
 }
 
-export default function LegalAnswerCard({ result }) {
+export default function LegalAnswerCard({ result, onFollowUp }) {
   const [copied, setCopied] = useState(false);
 
   if (!result) return null;
@@ -135,6 +135,23 @@ export default function LegalAnswerCard({ result }) {
             >
               {src.source} ↗
             </a>
+          ))}
+        </div>
+      )}
+
+      {/* Suggested Follow-up Prompts */}
+      {result.follow_up_suggestions?.length > 0 && onFollowUp && (
+        <div className="mt-4 flex flex-wrap items-center gap-2 pt-1">
+          <span className="mr-1 text-xs font-medium text-slate-400">Follow-up:</span>
+          {result.follow_up_suggestions.map((q) => (
+            <button
+              key={q}
+              type="button"
+              onClick={() => onFollowUp(q)}
+              className="rounded-full border border-rosegold-400/25 bg-midnight-900/60 px-3 py-1 text-xs font-medium text-rosegold-200 transition hover:border-gold-400/50 hover:text-gold-200"
+            >
+              {q} →
+            </button>
           ))}
         </div>
       )}

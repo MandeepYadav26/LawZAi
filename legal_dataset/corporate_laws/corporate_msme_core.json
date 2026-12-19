@@ -1,0 +1,28 @@
+[
+  {
+    "id": "companies-2013-msmed-2006-contract-1872",
+    "module": "indian_law",
+    "category": "Business & Corporate Laws",
+    "category_slug": "corporate_laws",
+    "topic": "Director Duties, CSR, MSME 45-Day Payment Rule & Contract Breach",
+    "act": "Companies Act, 2013, MSMED Act, 2006 & Indian Contract Act, 1872",
+    "section": "Companies Act Sec 135 & 166; MSMED Act Sec 15 & 16; Contract Act Sec 10 & 73",
+    "subsections": ["Companies Act Sec 135 (2% CSR)", "Sec 166 (Director duties)", "MSMED Sec 15–16 (45-day payment limit)", "Contract Act Sec 10 & 73"],
+    "jurisdiction": "India",
+    "state_specific_rules": "MSME delayed-payment disputes are handled through State Micro & Small Enterprise Facilitation Councils (MSEFC / MSME Samadhaan).",
+    "vehicle_type": "N/A",
+    "summary": "Buyers must pay registered Micro & Small Enterprises within 45 days or pay 3x RBI bank-rate compound interest (MSMED Sec 15–16); eligible companies must spend 2% on CSR (Companies Act Sec 135); valid contracts require free consent and lawful consideration (Contract Act Sec 10).",
+    "legal_text": "Under Sections 15–16 of the MSMED Act, 2006, payments to Udyam-registered micro and small suppliers cannot exceed 45 days (15 days without written agreement), failing which buyers owe compound interest with monthly rests at three times the RBI bank rate. Under the Companies Act, 2013, Section 135 requires qualifying companies (net worth ≥ ₹500 cr, turnover ≥ ₹1,000 cr, or net profit ≥ ₹5 cr) to spend at least 2% of average net profits on CSR, and Section 166 codifies fiduciary duties of directors. Sections 10 and 73 of the Indian Contract Act, 1872 govern valid contracts and compensation for direct loss from breach.",
+    "penalties": {
+      "first_offense": "MSMED delay: 3x RBI bank rate compound interest; Contract breach: compensation for natural/direct losses under Section 73; CSR/Director defaults attract ROC penalties",
+      "subsequent_offense": "Higher statutory penalties under Companies Act Section 135(7) / 166(7)",
+      "imprisonment": "Applicable only for fraudulent/criminal corporate defaults"
+    },
+    "exceptions": "Contract Act Section 73 excludes remote or indirect losses not naturally arising from the breach.",
+    "judgments": [],
+    "keywords": ["companies act", "director duty", "csr", "msme", "45 days", "udyam", "contract breach", "business law", "startup"],
+    "source": "India Code / Ministry of Corporate Affairs",
+    "source_url": "https://www.indiacode.nic.in/",
+    "last_verified": "2026-12-19"
+  }
+]

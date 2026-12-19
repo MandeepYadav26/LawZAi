@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass
 
 
@@ -23,37 +24,37 @@ TRAFFIC_CATEGORY_RULES: list[tuple[str, str, tuple[str, ...]]] = [
     ("Number Plates", "number-plates", ("hsrp", "number plate", "fancy plate", "registration plate", "fuel sticker")),
     ("Vehicle Modifications", "vehicle-modifications", ("exhaust", "silencer", "horn", "headlight", "led", "suspension", "tyre", "modified", "modification")),
     ("Driving Violations", "driving-violations", ("wrong side", "rash driving", "overspeed", "speed", "drunk", "alcohol", "daaru", "sharab", "galat side")),
-    ("Traffic Signals", "traffic-signals", ("red light", "signal", "u-turn", "u turn", "lane", "lal batti")),
-    ("Vehicle Documents", "vehicle-documents", ("licence", "license", "dl", "rc", "insurance", "puc", "permit", "digilocker", "mparivahan")),
-    ("Parking", "parking", ("parking", "no parking", "footpath", "towing")),
-    ("Pollution", "pollution", ("smoke", "emission", "noise", "pollution", "puc")),
+    ("Parking", "parking", ("parking", "no parking", "footpath", "towing", "tow away", "clamping")),
+    ("Traffic Signals", "traffic-signals", ("red light", "signal", "u-turn", "u turn", "lane", "lal batti", "179")),
+    ("Vehicle Documents", "vehicle-documents", ("licence", "license", "dl", "rc", "insurance", "digilocker", "mparivahan")),
+    ("Pollution", "pollution", ("smoke", "emission", "noise", "pollution", "puc", "cmvr 115")),
     ("Motorcycle Rules", "motorcycle-rules", ("triple riding", "teen sawari", "motorcycle", "bike", "two wheeler")),
     ("Car Rules", "car-rules", ("seat belt", "seatbelt", "car", "four wheeler")),
-    ("Commercial Vehicles", "commercial-vehicles", ("commercial", "truck", "overload", "fitness certificate", "goods vehicle", "permit")),
-    ("Road Safety", "road-safety", ("mobile", "phone", "overtaking", "racing", "ambulance", "emergency vehicle")),
+    ("Commercial Vehicles", "commercial-vehicles", ("commercial", "truck", "bus", "overload", "excess passengers", "fitness certificate", "goods vehicle", "permit")),
+    ("Road Safety", "road-safety", ("mobile", "phone", "overtaking", "racing", "ambulance", "emergency vehicle", "good samaritan", "juvenile driving", "199a", "134a")),
 ]
 
 INDIAN_LAW_RULES: list[tuple[str, str, tuple[str, ...]]] = [
-    ("Criminal Laws", "criminal_laws", ("bns", "ipc", "murder", "theft", "assault", "negligence", "criminal", "death by negligence", "section 281", "section 106")),
+    ("Criminal Laws", "criminal_laws", ("bns", "ipc", "murder", "theft", "chori", "cheating", "420", "defamation", "intimidation", "dhamki", "negligence", "criminal", "section 281", "section 106", "section 303", "section 318", "section 356", "section 85")),
     ("Women's Rights", "womens_rights", ("domestic violence", "dowry", "dahej", "posh", "harassment", "women", "stridhan", "pwdva")),
-    ("Men's Rights", "mens_rights", ("men's rights", "false case", "alimony", "custody", "maintenance")),
-    ("Children's Rights", "childrens_rights", ("child", "pocso", "juvenile", "minor", "school")),
-    ("Consumer Protection Laws", "consumer_laws", ("consumer", "defective", "refund", "ecommerce", "e-commerce", "service deficiency", "complaint")),
-    ("Property & Land Laws", "property_laws", ("property", "land", "tenant", "rent", "succession", "inheritance", "registry")),
-    ("Cybercrime & IT Laws", "cyber_laws", ("cyber", "hack", "phishing", "online fraud", "identity theft", "impersonation", "it act", "privacy", "otp scam")),
-    ("Constitutional Rights", "constitutional_laws", ("constitution", "article 21", "article 22", "article 14", "article 19", "fundamental right", "writ", "habeas corpus")),
-    ("Employment & Labour Laws", "employment_laws", ("salary", "wages", "pf", "gratuity", "termination", "labour", "employment")),
+    ("Men's Rights", "mens_rights", ("men's rights", "false fir", "498a", "arnesh kumar", "quash fir", "482 crpc", "bnss 528", "maintenance", "alimony", "arrest safeguard")),
+    ("Children's Rights", "childrens_rights", ("child", "pocso", "juvenile justice", "minor", "cwc", "jjb")),
+    ("Consumer Protection Laws", "consumer_laws", ("consumer", "defective", "refund", "ecommerce", "e-commerce", "service deficiency", "consumer complaint")),
+    ("Property & Land Laws", "property_laws", ("property sale", "registry", "registration act", "ancestral property", "hindu succession", "coparcenary", "land acquisition", "solatium", "rfctlarr", "tenant", "lease notice", "zameen")),
+    ("Cybercrime & IT Laws", "cyber_laws", ("cyber", "hack", "hacked", "hacking", "phishing", "online fraud", "identity theft", "impersonation", "fake profile", "password", "it act", "privacy", "otp scam")),
+    ("Constitutional Rights", "constitutional_laws", ("constitution", "article 14", "article 19", "article 21", "article 22", "article 32", "article 226", "fundamental right", "writ", "habeas corpus", "mandamus")),
+    ("Employment & Labour Laws", "employment_laws", ("salary", "wages", "gratuity", "maternity leave", "26 weeks", "5 years", "pf", "termination", "labour", "employment")),
     ("Banking & Financial Laws", "banking_laws", ("cheque bounce", "section 138", "bank", "loan", "rbi", "upi", "ni act")),
-    ("Marriage & Divorce Laws", "family_laws", ("marriage", "divorce", "mutual consent", "13b", "alimony", "hindu marriage")),
-    ("Education Laws", "education_laws", ("education", "rte", "ragging", "college", "university", "fee")),
-    ("Intellectual Property Laws", "intellectual_property", ("copyright", "trademark", "patent", "piracy", "ipr")),
-    ("Business & Corporate Laws", "corporate_laws", ("company", "companies act", "llp", "director", "startup", "msme", "contract")),
-    ("Taxation Laws", "taxation_laws", ("tax", "gst", "income tax", "tds", "itr")),
+    ("Marriage & Divorce Laws", "family_laws", ("marriage", "divorce", "mutual consent", "13b", "special marriage", "court marriage", "hindu marriage")),
+    ("Education Laws", "education_laws", ("education", "rte", "capitation fee", "school admission", "ews", "ragging", "college", "university")),
+    ("Intellectual Property Laws", "intellectual_property", ("copyright", "trademark", "patent", "piracy", "intellectual property", "section 63")),
+    ("Business & Corporate Laws", "corporate_laws", ("companies act", "director duty", "csr", "msme", "45 days", "udyam", "llp", "contract breach", "startup")),
+    ("Taxation Laws", "taxation_laws", ("income tax", "itr", "234f", "gst", "cgst", "tds", "taxation")),
     ("Environmental Laws", "environmental_laws", ("environment", "ngt", "spcb", "cpcb", "epa 1986", "waste")),
-    ("Medical & Healthcare Laws", "medical_laws", ("medical", "hospital", "doctor", "negligence", "patient")),
-    ("Agricultural Laws", "agricultural_laws", ("farmer", "agriculture", "msp", "apmc", "crop")),
-    ("Police & Legal Procedures", "legal_procedures", ("fir", "zero fir", "efir", "e-fir", "bail", "arrest", "police", "bnss", "crpc", "magistrate", "24 hours")),
-    ("Government & Public Services", "government_services", ("rti", "right to information", "pio", "cpio", "cic", "passport", "aadhaar", "pension")),
+    ("Medical & Healthcare Laws", "medical_laws", ("medical negligence", "hospital", "doctor", "jacob mathew", "mtp", "abortion", "24 weeks", "patient rights")),
+    ("Agricultural Laws", "agricultural_laws", ("farmer", "agriculture", "ppvfr", "seed rights", "msp", "apmc", "crop", "kisan")),
+    ("Police & Legal Procedures", "legal_procedures", ("fir", "zero fir", "efir", "e-fir", "bail", "arrest", "police", "bnss", "crpc", "bsa", "electronic evidence", "whatsapp proof", "65b", "magistrate", "24 hours")),
+    ("Government & Public Services", "government_services", ("rti", "right to information", "pio", "cpio", "cic", "public authority")),
 ]
 
 STATE_KEYWORDS: dict[str, str] = {
@@ -90,7 +91,7 @@ class LegalQueryClassifier:
 
         jurisdiction = "India"
         for kw, state_name in STATE_KEYWORDS.items():
-            if kw in lowered:
+            if re.search(rf"(?<![a-z0-9]){re.escape(kw)}(?![a-z0-9])", lowered):
                 jurisdiction = state_name
                 break
 
@@ -141,7 +142,11 @@ class LegalQueryClassifier:
     ) -> tuple[str, str, int]:
         best_name, best_slug, best_hits = "", "", 0
         for name, slug, keywords in rules:
-            hits = sum(1 for kw in keywords if kw in lowered_query)
+            hits = sum(
+                1
+                for kw in keywords
+                if re.search(rf"(?<![a-z0-9]){re.escape(kw)}(?![a-z0-9])", lowered_query)
+            )
             if hits > best_hits:
                 best_name, best_slug, best_hits = name, slug, hits
         return best_name, best_slug, best_hits

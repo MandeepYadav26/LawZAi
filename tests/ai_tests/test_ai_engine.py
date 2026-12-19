@@ -77,3 +77,15 @@ def test_query_classifier_routes_traffic_and_indian_law():
     cyber = clf.classify("Someone hacked my bank password and made a fake profile")
     assert cyber.module == "indian_law"
     assert cyber.category_slug == "cyber_laws"
+
+    legacy_norm = normalize_hinglish_query("Need 65B whatsapp proof and 498a arrest safeguards")
+    assert "BSA section 63" in legacy_norm
+    assert "BNS section 85" in legacy_norm
+
+
+def test_all_twenty_indian_law_and_traffic_categories_seeded():
+    docs = load_json_dataset(DATASET_DIR)
+    traffic_slugs = {d.category_slug for d in docs if d.module == "traffic_law"}
+    indian_slugs = {d.category_slug for d in docs if d.module == "indian_law"}
+    assert len(traffic_slugs) == 14
+    assert len(indian_slugs) == 20

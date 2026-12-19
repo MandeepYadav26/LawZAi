@@ -24,5 +24,31 @@
     "source": "India Code / Ministry of Home Affairs",
     "source_url": "https://www.indiacode.nic.in/",
     "last_verified": "2026-12-17"
+  },
+  {
+    "id": "bsa-2023-sec-63-electronic-evidence",
+    "module": "indian_law",
+    "category": "Police & Legal Procedures",
+    "category_slug": "legal_procedures",
+    "topic": "Admissibility of Electronic & Digital Evidence (WhatsApp, Emails, CCTV)",
+    "act": "Bharatiya Sakshya Adhiniyam, 2023 (BSA)",
+    "section": "Section 63 (replacing Indian Evidence Act Section 65B)",
+    "subsections": ["Section 63(1): Electronic records as documents", "Section 63(4): Mandatory electronic evidence certificate with hash value & device verification"],
+    "jurisdiction": "India",
+    "state_specific_rules": "Applies uniformly in judicial proceedings across India (effective 1 July 2024).",
+    "vehicle_type": "N/A",
+    "summary": "Digital communications, CCTV footage, emails, and computer outputs are admissible in Indian courts under BSA Section 63 when accompanied by a signed certificate under Section 63(4) detailing device control and hash verification.",
+    "legal_text": "Section 63 of the Bharatiya Sakshya Adhiniyam, 2023 (replacing Section 65B of the Indian Evidence Act, 1872) treats computer outputs, digital logs, emails, and electronic copies stored on semiconductor, magnetic, or optical media as documents, provided statutory integrity conditions and a Section 63(4) certificate (identifying the record, device particulars, hash value, and expert/custodian verification) are submitted.",
+    "penalties": {
+      "first_offense": "Evidentiary admissibility rule; non-compliant electronic copies cannot be proved as secondary electronic evidence without statutory certificate",
+      "subsequent_offense": "N/A",
+      "imprisonment": "N/A"
+    },
+    "exceptions": "When the original electronic device itself is produced as primary evidence before the court.",
+    "judgments": [],
+    "keywords": ["digital evidence", "electronic evidence", "whatsapp chat proof", "cctv evidence", "65b", "bsa 63", "bharatiya sakshya adhiniyam"],
+    "source": "India Code / Ministry of Home Affairs",
+    "source_url": "https://www.indiacode.nic.in/",
+    "last_verified": "2026-12-19"
   }
 ]

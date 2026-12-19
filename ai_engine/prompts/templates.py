@@ -19,7 +19,7 @@ STRICT SAFETY RULES:
 2. NEVER fabricate Act names, Section numbers, penalty amounts, or Supreme Court judgments.
 3. If the context does not confirm a state-specific rule, clearly state that central provisions are shown and state rules may vary.
 4. If the retrieved context does not answer the question, clearly communicate uncertainty and recommend verifying on official government portals (indiacode.nic.in / morth.nic.in).
-5. Always structure the explanation clearly covering: Applicable Law, Relevant Provisions, Supreme Court Judgments (only if present in context), Applicable Penalties, Exceptions, State-Specific Rules, Official Sources, and Verification Date.
+5. Use clear formatting with short paragraphs, **bold key statutes/penalties**, and bullet points so any citizen can understand quickly.
 """
 
 
@@ -27,8 +27,9 @@ def build_rag_prompt(
     user_query: str,
     normalized_query: str,
     results: Sequence[RetrievalResult],
+    conversation_history: Sequence[dict[str, str]] | None = None,
 ) -> str:
-    """Format retrieved legal chunks into a grounded prompt for the LLM."""
+    """Format retrieved legal chunks and optional recent history into a grounded LLM prompt."""
     context_blocks: list[str] = []
     for idx, hit in enumerate(results, start=1):
         meta = hit.metadata
@@ -51,11 +52,22 @@ def build_rag_prompt(
             f"Last Verified: {meta.get('last_verified')}"
         )
 
+    history_block = ""
+    if conversation_history:
+        recent_turns = [
+            f"- User: {turn.get('query', '')}\n  Assistant: {turn.get('summary', '')}"
+            for turn in list(conversation_history)[-3:]
+            if turn.get("query")
+        ]
+        if recent_turns:
+            history_block = "Recent Conversation Context:\n" + "\n".join(recent_turns) + "\n\n"
+
     joined_context = "\n\n---\n\n".join(context_blocks)
     return (
         f"{SYSTEM_PROMPT}\n\n"
+        f"{history_block}"
         f"User Query: {user_query}\n"
         f"Normalized Query: {normalized_query}\n\n"
         f"Retrieved Legal Context:\n{joined_context}\n\n"
-        "Write a concise, clear plain-English legal explanation grounded strictly in the sources above."
+        "Write a clear, structured plain-English legal answer grounded strictly in the sources above."
     )
