@@ -1,0 +1,54 @@
+[
+  {
+    "id": "bnss-482-anticipatory-bail-dk-basu",
+    "module": "indian_law",
+    "category": "Police & Legal Procedures",
+    "category_slug": "legal_procedures",
+    "topic": "Anticipatory Bail (BNSS Sec 482) & D.K. Basu Arrest Safeguards",
+    "act": "Bharatiya Nagarik Suraksha Sanhita, 2023 (BNSS) & Supreme Court Guidelines",
+    "section": "BNSS Section 482 (formerly CrPC 438) & D.K. Basu Guidelines",
+    "subsections": ["BNSS Sec 482: Pre-arrest / anticipatory bail from Sessions or High Court", "D.K. Basu (1997): Mandatory arrest memo, witness signature, family intimation & medical exam"],
+    "jurisdiction": "India",
+    "state_specific_rules": "Applies nationwide in High Courts and Sessions Courts across India.",
+    "vehicle_type": "N/A",
+    "summary": "Anyone fearing arrest in a non-bailable offence can apply for anticipatory bail under BNSS Section 482 (formerly CrPC 438). During any arrest, police must follow D.K. Basu safeguards including a witnessed arrest memo, informing a family member, and medical examination.",
+    "legal_text": "Section 482 of the BNSS, 2023 (replacing Section 438 of CrPC, 1973) empowers the High Court or Court of Session to grant anticipatory (pre-arrest) bail when a person has reason to believe they may be arrested on accusation of a non-bailable offence. Under D.K. Basu v. State of West Bengal, police must prepare an arrest memo signed by a witness and arrestee, notify a family member/friend, display officer name tags, and ensure medical examination to prevent custodial abuse.",
+    "penalties": {
+      "first_offense": "Pre-arrest bail protection (BNSS 482); contempt/departmental action against officers violating D.K. Basu arrest rules",
+      "subsequent_offense": "N/A",
+      "imprisonment": "N/A"
+    },
+    "exceptions": "Specific statutory bars apply to anticipatory bail in certain special enactments.",
+    "judgments": ["D.K. Basu v. State of West Bengal (1997), Supreme Court of India"],
+    "keywords": ["anticipatory bail", "pre arrest bail", "bnss 482", "crpc 438", "dk basu", "arrest memo", "custodial torture", "police arrest rules"],
+    "source": "India Code / Supreme Court of India",
+    "source_url": "https://www.sci.gov.in/",
+    "last_verified": "2026-12-20"
+  },
+  {
+    "id": "lsa-1987-nalsa-lok-adalat",
+    "module": "indian_law",
+    "category": "Police & Legal Procedures",
+    "category_slug": "legal_procedures",
+    "topic": "Free Legal Aid (NALSA) & Lok Adalat Dispute Settlement",
+    "act": "Legal Services Authorities Act, 1987",
+    "section": "NALSA / SALSA / DLSA & Lok Adalat Framework",
+    "subsections": ["Free & competent legal aid fulfilling Article 39A", "Lok Adalat award carries finality of a civil court decree"],
+    "jurisdiction": "India",
+    "state_specific_rules": "Available nationwide via District Legal Services Authorities (DLSA) and State Legal Services Authorities (SALSA).",
+    "vehicle_type": "N/A",
+    "summary": "Under the Legal Services Authorities Act, 1987 (fulfilling Article 39A), eligible citizens—including women, children, SC/ST, disabled persons, and low-income citizens—receive free legal aid via NALSA/DLSA, and disputes/traffic challans can be settled amicably in Lok Adalats.",
+    "legal_text": "Enacted to give effect to Article 39A of the Constitution, the Legal Services Authorities Act, 1987 creates NALSA, SALSA, and DLSA to provide free legal aid to weaker sections of society. It also establishes Lok Adalats for amicable pre-litigation and pending dispute settlement; Lok Adalat awards have the binding finality of a civil court decree.",
+    "penalties": {
+      "first_offense": "Statutory right to free legal representation and amicable settlement without court fees",
+      "subsequent_offense": "N/A",
+      "imprisonment": "N/A"
+    },
+    "exceptions": "Lok Adalat settlement requires mutual agreement of parties; non-compoundable serious criminal offences cannot be settled there.",
+    "judgments": [],
+    "keywords": ["free legal aid", "free lawyer", "nalsa", "dlsa", "lok adalat", "challan lok adalat", "article 39a"],
+    "source": "India Code",
+    "source_url": "https://www.indiacode.nic.in/",
+    "last_verified": "2026-12-20"
+  }
+]

@@ -1,0 +1,28 @@
+[
+  {
+    "id": "competition-act-2002-cci",
+    "module": "indian_law",
+    "category": "Business & Corporate Laws",
+    "category_slug": "corporate_laws",
+    "topic": "Competition Law & Ban on Anti-Competitive Practices (CCI)",
+    "act": "Competition Act, 2002",
+    "section": "CCI Framework (Act No. 12 of 2003)",
+    "subsections": ["Prohibition of cartels/anti-competitive agreements", "Abuse of dominant position & merger regulation"],
+    "jurisdiction": "India",
+    "state_specific_rules": "Administered nationwide by the Competition Commission of India (CCI).",
+    "vehicle_type": "N/A",
+    "summary": "The Competition Act, 2002 establishes the Competition Commission of India (CCI) to prevent anti-competitive agreements (cartels), abuse of dominant market position, and unfair mergers—protecting market competition and consumers.",
+    "legal_text": "Replacing the MRTP Act, the Competition Act, 2002 establishes the Competition Commission of India (CCI) to prevent practices causing appreciable adverse effect on competition, sustain fair competition, protect consumer interests, and ensure freedom of trade in Indian markets.",
+    "penalties": {
+      "first_offense": "CCI cease-and-desist orders and turnover-based monetary penalties",
+      "subsequent_offense": "Enhanced penalties for non-compliance with CCI directions",
+      "imprisonment": "Prescribed only for failure to comply with specific tribunal orders"
+    },
+    "exceptions": "Statutory exemptions such as reasonable IP protection rights and sovereign functions.",
+    "judgments": [],
+    "keywords": ["competition act", "cci", "monopoly", "cartel", "anti competitive", "market abuse"],
+    "source": "India Code",
+    "source_url": "https://www.indiacode.nic.in/",
+    "last_verified": "2026-12-20"
+  }
+]

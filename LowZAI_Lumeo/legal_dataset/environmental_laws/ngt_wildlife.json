@@ -1,0 +1,28 @@
+[
+  {
+    "id": "ngt-2010-wildlife-1972",
+    "module": "indian_law",
+    "category": "Environmental Laws",
+    "category_slug": "environmental_laws",
+    "topic": "National Green Tribunal (NGT) & Wild Life Protection",
+    "act": "National Green Tribunal Act, 2010 & Wild Life (Protection) Act, 1972",
+    "section": "NGT Act (Act No. 19 of 2010) & Wild Life Act (Act No. 53 of 1972)",
+    "subsections": ["NGT: Expeditious disposal of environmental disputes & compensation", "Wild Life Act: Protection of wild animals, birds, plants & poaching control"],
+    "jurisdiction": "India",
+    "state_specific_rules": "NGT Principal Bench sits in New Delhi with zonal benches across India.",
+    "vehicle_type": "N/A",
+    "summary": "The NGT Act, 2010 sets up the National Green Tribunal for fast resolution of environmental protection disputes and damage compensation. The Wild Life (Protection) Act, 1972 protects wild animals, birds, plants, and habitats while prohibiting poaching and illegal wildlife trade.",
+    "legal_text": "The National Green Tribunal Act, 2010 establishes the NGT for effective disposal of cases relating to environmental protection, forest conservation, enforcement of environmental rights, and compensation for damages. The Wild Life (Protection) Act, 1972 provides the legal framework protecting wild animals, birds, and plants and controlling poaching and illegal wildlife trade.",
+    "penalties": {
+      "first_offense": "Environmental restoration/compensation orders (NGT); strict fines and imprisonment for poaching/illegal wildlife trade",
+      "subsequent_offense": "Enhanced statutory penalties",
+      "imprisonment": "Prescribed under the Wild Life (Protection) Act, 1972"
+    },
+    "exceptions": "Authorized conservation/research permits under statutory procedures.",
+    "judgments": [],
+    "keywords": ["ngt", "national green tribunal", "wildlife", "poaching", "animal protection", "forest", "environment case"],
+    "source": "India Code",
+    "source_url": "https://www.indiacode.nic.in/",
+    "last_verified": "2026-12-20"
+  }
+]

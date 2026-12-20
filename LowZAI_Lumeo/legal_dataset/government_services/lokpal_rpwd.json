@@ -1,0 +1,28 @@
+[
+  {
+    "id": "lokpal-2013-rpwd-2016",
+    "module": "indian_law",
+    "category": "Government & Public Services",
+    "category_slug": "government_services",
+    "topic": "Anti-Corruption Ombudsman (Lokpal) & Disability Quotas (RPwD Act)",
+    "act": "Lokpal and Lokayuktas Act, 2013 & Rights of Persons with Disabilities Act, 2016 (RPwD)",
+    "section": "Lokpal Act 2013; RPwD Act Sections 2(r), 32 & 34",
+    "subsections": ["Lokpal (Central) & Lokayuktas (States) for corruption inquiries", "RPwD Sec 34: 4% reservation in govt jobs", "RPwD Sec 32: 5% reservation in govt/aided higher education"],
+    "jurisdiction": "India",
+    "state_specific_rules": "States appoint respective Lokayuktas and implement RPwD accessibility/reservation rules.",
+    "vehicle_type": "N/A",
+    "summary": "The Lokpal and Lokayuktas Act, 2013 establishes anti-corruption bodies to inquire into allegations against public functionaries. The RPwD Act, 2016 recognizes 21 disabilities and mandates 4% government job reservation (Sec 34) and 5% higher education seat reservation (Sec 32) for persons with benchmark disabilities (≥40%).",
+    "legal_text": "The Lokpal and Lokayuktas Act, 2013 establishes the Lokpal at the Union level and Lokayuktas in states to inquire into corruption allegations against public servants. The Rights of Persons with Disabilities Act, 2016 covers 21 specified disabilities and requires not less than 4% reservation in government vacancies (Section 34) and not less than 5% seat reservation in government and aided higher education institutions (Section 32) for benchmark disabilities (40% or more under Section 2(r)).",
+    "penalties": {
+      "first_offense": "Inquiries/prosecution against corrupt public servants (Lokpal); statutory enforcement of RPwD quotas",
+      "subsequent_offense": "N/A",
+      "imprisonment": "Determined under Prevention of Corruption Act where prosecuted"
+    },
+    "exceptions": "Benchmark disability requires medical certification of at least 40% of a specified disability.",
+    "judgments": [],
+    "keywords": ["lokpal", "lokayukta", "corruption", "rpwd", "disability quota", "4 percent", "5 percent", "divyang", "govt job reservation"],
+    "source": "India Code",
+    "source_url": "https://www.indiacode.nic.in/",
+    "last_verified": "2026-12-20"
+  }
+]

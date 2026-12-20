@@ -19,33 +19,33 @@ class QueryClassification:
 
 
 TRAFFIC_CATEGORY_RULES: list[tuple[str, str, tuple[str, ...]]] = [
-    ("Helmet & Safety", "helmet-safety", ("helmet", "headgear", "pillion", "bina helmet", "turban")),
+    ("Helmet & Safety", "helmet-safety", ("helmet", "headgear", "pillion", "bina helmet", "turban", "child helmet", "safety harness", "cmvr 138")),
     ("Glass & Visibility", "glass-visibility", ("black film", "tinted", "sun control", "curtain", "kaali film", "kali film", "windshield", "vlt")),
     ("Number Plates", "number-plates", ("hsrp", "number plate", "fancy plate", "registration plate", "fuel sticker")),
     ("Vehicle Modifications", "vehicle-modifications", ("exhaust", "silencer", "horn", "headlight", "led", "suspension", "tyre", "modified", "modification")),
     ("Driving Violations", "driving-violations", ("wrong side", "rash driving", "overspeed", "speed", "drunk", "alcohol", "daaru", "sharab", "galat side")),
     ("Parking", "parking", ("parking", "no parking", "footpath", "towing", "tow away", "clamping")),
     ("Traffic Signals", "traffic-signals", ("red light", "signal", "u-turn", "u turn", "lane", "lal batti", "179")),
-    ("Vehicle Documents", "vehicle-documents", ("licence", "license", "dl", "rc", "insurance", "digilocker", "mparivahan")),
+    ("Vehicle Documents", "vehicle-documents", ("licence", "license", "dl", "rc", "bina rc", "section 192", "insurance", "digilocker", "mparivahan")),
     ("Pollution", "pollution", ("smoke", "emission", "noise", "pollution", "puc", "cmvr 115")),
     ("Motorcycle Rules", "motorcycle-rules", ("triple riding", "teen sawari", "motorcycle", "bike", "two wheeler")),
     ("Car Rules", "car-rules", ("seat belt", "seatbelt", "car", "four wheeler")),
-    ("Commercial Vehicles", "commercial-vehicles", ("commercial", "truck", "bus", "overload", "excess passengers", "fitness certificate", "goods vehicle", "permit")),
-    ("Road Safety", "road-safety", ("mobile", "phone", "overtaking", "racing", "ambulance", "emergency vehicle", "good samaritan", "juvenile driving", "199a", "134a")),
+    ("Commercial Vehicles", "commercial-vehicles", ("commercial", "truck", "bus", "overload", "overloading", "extra tonne", "excess passengers", "fitness certificate", "goods vehicle", "permit", "section 194")),
+    ("Road Safety", "road-safety", ("mobile", "phone", "overtaking", "racing", "street racing", "section 189", "ambulance", "emergency vehicle", "good samaritan", "juvenile driving", "199a", "134a")),
 ]
 
 INDIAN_LAW_RULES: list[tuple[str, str, tuple[str, ...]]] = [
-    ("Criminal Laws", "criminal_laws", ("bns", "ipc", "murder", "theft", "chori", "cheating", "420", "defamation", "intimidation", "dhamki", "negligence", "criminal", "section 281", "section 106", "section 303", "section 318", "section 356", "section 85")),
+    ("Criminal Laws", "criminal_laws", ("bns", "ipc", "murder", "302", "attempt to murder", "307", "organised crime", "snatching", "robbery", "ndps", "drugs", "arms act", "theft", "chori", "cheating", "420", "defamation", "intimidation", "dhamki", "negligence", "criminal", "section 281", "section 106", "section 303", "section 304", "section 309", "section 316", "section 318", "section 356", "section 85")),
     ("Women's Rights", "womens_rights", ("domestic violence", "dowry", "dahej", "posh", "harassment", "women", "stridhan", "pwdva")),
     ("Men's Rights", "mens_rights", ("men's rights", "false fir", "498a", "arnesh kumar", "quash fir", "482 crpc", "bnss 528", "maintenance", "alimony", "arrest safeguard")),
     ("Children's Rights", "childrens_rights", ("child", "pocso", "juvenile justice", "minor", "cwc", "jjb")),
     ("Consumer Protection Laws", "consumer_laws", ("consumer", "defective", "refund", "ecommerce", "e-commerce", "service deficiency", "consumer complaint")),
-    ("Property & Land Laws", "property_laws", ("property sale", "registry", "registration act", "ancestral property", "hindu succession", "coparcenary", "land acquisition", "solatium", "rfctlarr", "tenant", "lease notice", "zameen")),
-    ("Cybercrime & IT Laws", "cyber_laws", ("cyber", "hack", "hacked", "hacking", "phishing", "online fraud", "identity theft", "impersonation", "fake profile", "password", "it act", "privacy", "otp scam")),
+    ("Property & Land Laws", "property_laws", ("property sale", "registry", "registration act", "rera", "builder delay", "flat possession", "kabza", "illegal possession", "specific relief", "ancestral property", "hindu succession", "coparcenary", "land acquisition", "solatium", "rfctlarr", "tenant", "lease notice", "zameen")),
+    ("Cybercrime & IT Laws", "cyber_laws", ("cyber", "dpdp", "dpdpa", "data protection", "data breach", "66f", "csam", "section 79", "hack", "hacked", "hacking", "phishing", "online fraud", "identity theft", "impersonation", "fake profile", "password", "it act", "privacy", "otp scam")),
     ("Constitutional Rights", "constitutional_laws", ("constitution", "article 14", "article 19", "article 21", "article 22", "article 32", "article 226", "fundamental right", "writ", "habeas corpus", "mandamus")),
     ("Employment & Labour Laws", "employment_laws", ("salary", "wages", "gratuity", "maternity leave", "26 weeks", "5 years", "pf", "termination", "labour", "employment")),
-    ("Banking & Financial Laws", "banking_laws", ("cheque bounce", "section 138", "bank", "loan", "rbi", "upi", "ni act")),
-    ("Marriage & Divorce Laws", "family_laws", ("marriage", "divorce", "mutual consent", "13b", "special marriage", "court marriage", "hindu marriage")),
+    ("Banking & Financial Laws", "banking_laws", ("cheque bounce", "section 138", "sarfaesi", "npa", "rbi ombudsman", "bank", "loan", "rbi", "upi", "ni act")),
+    ("Marriage & Divorce Laws", "family_laws", ("marriage", "divorce", "mutual consent", "13b", "special marriage", "court marriage", "hindu marriage", "triple talaq", "senior citizen", "parents maintenance", "gift deed")),
     ("Education Laws", "education_laws", ("education", "rte", "capitation fee", "school admission", "ews", "ragging", "college", "university")),
     ("Intellectual Property Laws", "intellectual_property", ("copyright", "trademark", "patent", "piracy", "intellectual property", "section 63")),
     ("Business & Corporate Laws", "corporate_laws", ("companies act", "director duty", "csr", "msme", "45 days", "udyam", "llp", "contract breach", "startup")),
@@ -53,8 +53,8 @@ INDIAN_LAW_RULES: list[tuple[str, str, tuple[str, ...]]] = [
     ("Environmental Laws", "environmental_laws", ("environment", "ngt", "spcb", "cpcb", "epa 1986", "waste")),
     ("Medical & Healthcare Laws", "medical_laws", ("medical negligence", "hospital", "doctor", "jacob mathew", "mtp", "abortion", "24 weeks", "patient rights")),
     ("Agricultural Laws", "agricultural_laws", ("farmer", "agriculture", "ppvfr", "seed rights", "msp", "apmc", "crop", "kisan")),
-    ("Police & Legal Procedures", "legal_procedures", ("fir", "zero fir", "efir", "e-fir", "bail", "arrest", "police", "bnss", "crpc", "bsa", "electronic evidence", "whatsapp proof", "65b", "magistrate", "24 hours")),
-    ("Government & Public Services", "government_services", ("rti", "right to information", "pio", "cpio", "cic", "public authority")),
+    ("Police & Legal Procedures", "legal_procedures", ("fir", "zero fir", "efir", "e-fir", "bail", "anticipatory bail", "bnss 482", "crpc 438", "dk basu", "lok adalat", "nalsa", "free legal aid", "arrest", "police", "bnss", "crpc", "bsa", "electronic evidence", "whatsapp proof", "65b", "magistrate", "24 hours")),
+    ("Government & Public Services", "government_services", ("rti", "right to information", "pio", "cpio", "cic", "public authority", "lokpal", "lokayukta", "rpwd", "disability quota", "divyang")),
 ]
 
 STATE_KEYWORDS: dict[str, str] = {

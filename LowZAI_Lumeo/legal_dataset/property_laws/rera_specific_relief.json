@@ -1,0 +1,54 @@
+[
+  {
+    "id": "rera-2016-sec-18",
+    "module": "indian_law",
+    "category": "Property & Land Laws",
+    "category_slug": "property_laws",
+    "topic": "Builder Delay Refund & Monthly Interest (RERA)",
+    "act": "Real Estate (Regulation and Development) Act, 2016 (RERA)",
+    "section": "Section 18",
+    "subsections": ["Withdraw with full refund + interest + compensation", "Or stay and claim monthly delay interest until possession"],
+    "jurisdiction": "India",
+    "state_specific_rules": "Complaints are filed before respective State RERA Authorities (e.g., UP RERA, MahaRERA, HRERA).",
+    "vehicle_type": "N/A",
+    "summary": "If a builder fails to deliver flat/plot possession by the agreed date, Section 18 of RERA entitles homebuyers either to withdraw with a full refund plus interest and compensation, or to remain in the project and collect monthly delay interest until handover.",
+    "legal_text": "Under Section 18 of the Real Estate (Regulation and Development) Act, 2016, if a promoter fails to complete or hand over possession of an apartment, plot, or building by the specified agreement date (or due to discontinuance/revocation of registration), the allottee may withdraw and demand return of the entire amount paid with prescribed interest and compensation, or elect to continue and receive monthly interest for every month of delay till possession.",
+    "penalties": {
+      "first_offense": "Full refund + interest + compensation, or monthly delay interest ordered by State RERA Authority",
+      "subsequent_offense": "RERA execution penalties and registration revocation",
+      "imprisonment": "Prescribed for non-compliance with Appellate Tribunal orders"
+    },
+    "exceptions": "Force majeure delays beyond the promoter's control as recognized by RERA rules.",
+    "judgments": [],
+    "keywords": ["rera", "builder delay", "flat possession", "refund", "homebuyer", "maharera", "section 18 rera"],
+    "source": "India Code",
+    "source_url": "https://www.indiacode.nic.in/",
+    "last_verified": "2026-12-20"
+  },
+  {
+    "id": "sra-1963-sec-6",
+    "module": "indian_law",
+    "category": "Property & Land Laws",
+    "category_slug": "property_laws",
+    "topic": "Recovery of Illegal / Forcible Dispossession of Property",
+    "act": "Specific Relief Act, 1963",
+    "section": "Section 6",
+    "subsections": ["Suit within 6 months of unlawful dispossession", "Not maintainable against Government"],
+    "jurisdiction": "India",
+    "state_specific_rules": "Applies uniformly in civil courts across India.",
+    "vehicle_type": "N/A",
+    "summary": "Anyone forcibly dispossessed of immovable property without consent and without due process of law can file a summary suit under Section 6 within 6 months to regain possession (cannot be filed against the Government).",
+    "legal_text": "Section 6 of the Specific Relief Act, 1963 allows any person dispossessed of immovable property without consent and otherwise than in due course of law to file a suit to recover possession within 6 months from dispossession, without needing to prove title. No suit under Section 6 lies against the Government, and orders passed are not appealable (though a regular title suit remains open).",
+    "penalties": {
+      "first_offense": "Civil decree restoring possession",
+      "subsequent_offense": "N/A",
+      "imprisonment": "N/A"
+    },
+    "exceptions": "Must be filed within 6 months of dispossession; does not apply against the Government.",
+    "judgments": [],
+    "keywords": ["illegal possession", "kabza", "forcible eviction", "specific relief act", "section 6", "6 months"],
+    "source": "India Code",
+    "source_url": "https://www.indiacode.nic.in/",
+    "last_verified": "2026-12-20"
+  }
+]
