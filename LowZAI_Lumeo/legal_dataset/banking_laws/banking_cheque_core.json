@@ -1,0 +1,28 @@
+[
+  {
+    "id": "ni-1881-sec-138",
+    "module": "indian_law",
+    "category": "Banking & Financial Laws",
+    "category_slug": "banking_laws",
+    "topic": "Cheque Bounce / Dishonour of Cheque",
+    "act": "Negotiable Instruments Act, 1881",
+    "section": "Section 138",
+    "subsections": ["Dishonour of cheque for insufficiency of funds or exceeding arrangement"],
+    "jurisdiction": "India",
+    "state_specific_rules": "Applies across India; statutory notice and limitation timelines under Sections 138 and 142 must be strictly followed.",
+    "vehicle_type": "N/A",
+    "summary": "Issuing a cheque for a legally enforceable debt or liability that bounces due to insufficient funds or exceeding account arrangement can attract imprisonment up to 2 years, a fine up to twice the cheque amount, or both.",
+    "legal_text": "Section 138 of the Negotiable Instruments Act, 1881 penalizes the dishonour of a cheque drawn for the discharge of a debt or other liability due to insufficiency of funds or exceeding the bank arrangement, subject to statutory presentation, written demand notice, and failure to pay within the prescribed period. Punishable with imprisonment up to 2 years, or fine up to twice the amount of the cheque, or both.",
+    "penalties": {
+      "first_offense": "Imprisonment up to 2 years, or fine up to twice the cheque amount, or both",
+      "subsequent_offense": "Subject to court adjudication",
+      "imprisonment": "Up to 2 years"
+    },
+    "exceptions": "Applies only if the cheque was issued for a legally enforceable debt/liability and statutory demand notice procedures are satisfied.",
+    "judgments": [],
+    "keywords": ["cheque bounce", "dishonour of cheque", "section 138", "ni act", "insufficient funds", "bank"],
+    "source": "India Code",
+    "source_url": "https://www.indiacode.nic.in/",
+    "last_verified": "2026-12-17"
+  }
+]

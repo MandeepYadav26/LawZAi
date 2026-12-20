@@ -1,0 +1,28 @@
+[
+  {
+    "id": "copyright-1957-sec-63",
+    "module": "indian_law",
+    "category": "Intellectual Property Laws",
+    "category_slug": "intellectual_property",
+    "topic": "Copyright Infringement Offence",
+    "act": "Copyright Act, 1957",
+    "section": "Section 63",
+    "subsections": ["Offence of infringement of copyright or other rights conferred by the Act"],
+    "jurisdiction": "India",
+    "state_specific_rules": "Applies uniformly across India.",
+    "vehicle_type": "N/A",
+    "summary": "Knowingly infringing or abetting infringement of a copyright is punishable with imprisonment from 6 months to 3 years and a fine from ₹50,000 to ₹2,00,000.",
+    "legal_text": "Section 63 of the Copyright Act, 1957 states that any person who knowingly infringes or abets the infringement of copyright in a work (or other rights conferred by the Act) is punishable with imprisonment for 6 months to 3 years and with fine between ₹50,000 and ₹2,00,000.",
+    "penalties": {
+      "first_offense": "Imprisonment for 6 months to 3 years and fine from ₹50,000 to ₹2,00,000",
+      "subsequent_offense": "Enhanced minimum imprisonment and fine under Section 63A",
+      "imprisonment": "6 months to 3 years"
+    },
+    "exceptions": "Certain non-commercial or fair dealing acts under Section 52, and court discretion for special reasons when not committed for trade/business gain.",
+    "judgments": [],
+    "keywords": ["copyright", "piracy", "infringement", "intellectual property", "section 63"],
+    "source": "India Code",
+    "source_url": "https://www.indiacode.nic.in/",
+    "last_verified": "2026-12-17"
+  }
+]

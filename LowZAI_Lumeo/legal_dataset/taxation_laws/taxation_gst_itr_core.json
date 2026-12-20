@@ -1,0 +1,28 @@
+[
+  {
+    "id": "it-1961-234f-cgst-2017-22",
+    "module": "indian_law",
+    "category": "Taxation Laws",
+    "category_slug": "taxation_laws",
+    "topic": "Late ITR Filing Fee (Sec 234F) & Mandatory GST Registration (Sec 22)",
+    "act": "Income-tax Act, 1961 & Central Goods and Services Tax (CGST) Act, 2017",
+    "section": "Income-tax Act Section 234F & CGST Act Section 22",
+    "subsections": ["Section 234F: ₹5,000 late ITR fee (₹1,000 if income ≤ ₹5 lakh)", "CGST Sec 22: ₹20 lakh / ₹10 lakh turnover registration threshold"],
+    "jurisdiction": "India",
+    "state_specific_rules": "Special category states and state-notified thresholds for exclusive goods suppliers apply under CGST/SGST rules.",
+    "vehicle_type": "N/A",
+    "summary": "Filing Income Tax Returns after the due date attracts a ₹5,000 late fee under Section 234F (capped at ₹1,000 if total income is up to ₹5 lakh); GST registration under CGST Section 22 generally triggers above ₹20 lakh aggregate turnover (₹10 lakh in special category states, with higher goods-only thresholds where notified).",
+    "legal_text": "Section 234F of the Income-tax Act, 1961 prescribes a statutory late fee of ₹5,000 for furnishing an Income Tax Return under Section 139 after the due date, reduced to ₹1,000 where total income does not exceed ₹5,00,000. Under Section 22 of the CGST Act, 2017, every supplier making taxable supplies is liable for GST registration when aggregate turnover in a financial year exceeds ₹20 lakh (₹10 lakh for specified special category states, subject to notified ₹40 lakh goods-only enhancements).",
+    "penalties": {
+      "first_offense": "₹5,000 late ITR fee (₹1,000 if total income ≤ ₹5 lakh) under Sec 234F, plus applicable interest under Sec 234A/B/C",
+      "subsequent_offense": "Penalties under CGST Section 122 for failure to register when liable",
+      "imprisonment": "Prosecution only for severe wilful tax evasion beyond statutory thresholds"
+    },
+    "exceptions": "Individuals below basic exemption limit (unless covered by mandatory filing conditions under Section 139(1)) are not required to pay Section 234F fee.",
+    "judgments": [],
+    "keywords": ["income tax", "itr late fee", "234f", "gst registration", "cgst", "turnover", "taxation"],
+    "source": "India Code / Income Tax India",
+    "source_url": "https://www.indiacode.nic.in/",
+    "last_verified": "2026-12-19"
+  }
+]

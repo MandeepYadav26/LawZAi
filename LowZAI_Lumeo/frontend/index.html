@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LowZAI — Indian Legal AI Assistant</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+    <link rel="stylesheet" href="css/animations.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <!-- Narrow Left Icon Rail Sidebar (Lumeo Style) -->
+      <aside class="icon-rail" aria-label="Primary Navigation">
+        <button class="brand-mark" id="brandHomeBtn" title="LowZAI Home" aria-label="LowZAI Home">
+          <svg viewBox="0 0 36 36" fill="none" class="sunburst-svg" aria-hidden="true">
+            <circle cx="18" cy="18" r="16.5" fill="#111318" />
+            <g stroke="#ffffff" stroke-width="2" stroke-linecap="round">
+              <line x1="18" y1="6.5" x2="18" y2="11.5" />
+              <line x1="18" y1="24.5" x2="18" y2="29.5" />
+              <line x1="6.5" y1="18" x2="11.5" y2="18" />
+              <line x1="24.5" y1="18" x2="29.5" y2="18" />
+              <line x1="9.9" y1="9.9" x2="13.4" y2="13.4" />
+              <line x1="22.6" y1="22.6" x2="26.1" y2="26.1" />
+              <line x1="26.1" y1="9.9" x2="22.6" y2="13.4" />
+              <line x1="13.4" y1="22.6" x2="9.9" y2="26.1" />
+              <line x1="13.6" y1="7.4" x2="15.5" y2="12" />
+              <line x1="20.5" y1="24" x2="22.4" y2="28.6" />
+              <line x1="7.4" y1="22.4" x2="12" y2="20.5" />
+              <line x1="24" y1="15.5" x2="28.6" y2="13.6" />
+              <line x1="7.4" y1="13.6" x2="12" y2="15.5" />
+              <line x1="24" y1="20.5" x2="28.6" y2="22.4" />
+              <line x1="22.4" y1="7.4" x2="20.5" y2="12" />
+              <line x1="15.5" y1="24" x2="13.6" y2="28.6" />
+            </g>
+            <circle cx="18" cy="18" r="2.8" fill="#111318" />
+          </svg>
+        </button>
+
+        <nav class="rail-nav">
+          <button class="rail-btn is-active" data-view="home" data-tooltip="Home" aria-label="Home">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M3 10.5L12 3l9 7.5" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M5.5 9.5V20a1 1 0 001 1h11a1 1 0 001-1V9.5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+
+          <button class="rail-btn" data-view="chat" data-tooltip="Legal Chat" aria-label="Legal Chat">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M21 12a8 8 0 01-8 8H7l-4 2 1.2-4.4A8 8 0 1121 12z" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+
+          <button class="rail-btn" id="historyDrawerBtn" data-tooltip="History" aria-label="Chat History">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M3 12a9 9 0 109-9 9.75 9.75 0 00-6.74 2.74L3 8" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M3 3v5h5M12 7v5l3 2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+
+          <button class="rail-btn" data-view="traffic" data-tooltip="Traffic Laws (Module A)" aria-label="Traffic Laws">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <rect x="4" y="8" width="16" height="11" rx="3" />
+              <path d="M12 4v4M9 13h.01M15 13h.01M9 16.5h6" stroke-linecap="round" />
+            </svg>
+          </button>
+
+          <button class="rail-btn" data-view="laws" data-tooltip="Indian Laws (20 Categories)" aria-label="Indian Laws">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V7z" stroke-linejoin="round" />
+            </svg>
+          </button>
+
+          <button class="rail-btn" data-view="about" data-tooltip="Official Sources" aria-label="Official Sources">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <circle cx="18" cy="5" r="2.5" />
+              <circle cx="6" cy="12" r="2.5" />
+              <circle cx="18" cy="19" r="2.5" />
+              <path d="M8.2 10.8l7.6-4.6M8.2 13.2l7.6 4.6" stroke-linecap="round" />
+            </svg>
+          </button>
+
+          <button class="rail-btn" data-view="dataset" data-tooltip="Dataset Inventory" aria-label="Dataset Inventory">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <ellipse cx="12" cy="5.5" rx="7.5" ry="2.8" />
+              <path d="M4.5 5.5v6.5c0 1.55 3.36 2.8 7.5 2.8s7.5-1.25 7.5-2.8V5.5" />
+              <path d="M4.5 12v6.5c0 1.55 3.36 2.8 7.5 2.8s7.5-1.25 7.5-2.8V12" />
+            </svg>
+          </button>
+        </nav>
+
+        <div class="rail-bottom">
+          <button class="rail-btn" id="disclaimerBtn" data-tooltip="Legal Disclaimer" aria-label="Legal Disclaimer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M4 14v-2a8 8 0 0116 0v2" stroke-linecap="round" />
+              <rect x="3" y="13" width="4" height="6" rx="1.5" />
+              <rect x="17" y="13" width="4" height="6" rx="1.5" />
+            </svg>
+          </button>
+
+          <button class="rail-btn" id="settingsBtn" data-tooltip="Settings" aria-label="Settings">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <circle cx="12" cy="12" r="3" />
+              <path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 11-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 11-4 0v-.09a1.65 1.65 0 00-1-1.51 1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 11-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 110-4h.09a1.65 1.65 0 001.51-1 1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 112.83-2.83l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 114 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 112.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 110 4h-.09c-.66 0-1.25.4-1.51 1z" stroke-linejoin="round" />
+            </svg>
+          </button>
+
+          <button class="avatar-btn" id="authBtn" title="Sign in / Profile" aria-label="Account">
+            <span id="avatarInitials">C</span>
+          </button>
+        </div>
+      </aside>
+
+      <!-- Main Workspace Column -->
+      <div class="workspace">
+        <!-- Minimal Top Bar -->
+        <header class="topbar">
+          <div class="topbar-left">
+            <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round" />
+              </svg>
+            </button>
+
+            <div class="dropdown-wrap">
+              <button class="pill-btn model-pill" id="modelDropdownBtn" aria-haspopup="menu" aria-expanded="false">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="pill-icon">
+                  <circle cx="12" cy="5" r="2" />
+                  <circle cx="5" cy="18" r="2" />
+                  <circle cx="19" cy="18" r="2" />
+                  <path d="M12 7v4m0 0l-5.5 5.5M12 11l5.5 5.5" stroke-linecap="round" />
+                </svg>
+                <span id="selectedModelLabel">LowZAI Legal RAG</span>
+                <svg viewBox="0 0 20 20" fill="currentColor" class="chevron-icon">
+                  <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+                </svg>
+              </button>
+
+              <div class="popover-menu" id="modelDropdownMenu" role="menu">
+                <button class="menu-item is-selected" data-module="">
+                  <strong>LowZAI Legal RAG</strong>
+                  <span>Auto-detect Traffic &amp; Indian Law</span>
+                </button>
+                <button class="menu-item" data-module="traffic_law">
+                  <strong>Traffic Law AI (Module A)</strong>
+                  <span>MV Act 1988, CMVR &amp; fines</span>
+                </button>
+                <button class="menu-item" data-module="indian_law">
+                  <strong>Indian Law AI (Module B)</strong>
+                  <span>All 20 central legal categories</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="topbar-right">
+            <button class="pill-btn" id="searchThreadBtn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" class="pill-icon">
+                <circle cx="11" cy="11" r="7" />
+                <path d="M20 20l-3.5-3.5" stroke-linecap="round" />
+              </svg>
+              <span class="hide-sm">Search thread</span>
+            </button>
+
+            <div class="dropdown-wrap">
+              <button class="pill-btn" id="jurisdictionBtn" aria-haspopup="menu" aria-expanded="false">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="pill-icon">
+                  <path d="M12 21s7-4.5 7-11a7 7 0 10-14 0c0 6.5 7 11 7 11z" />
+                  <circle cx="12" cy="10" r="2.5" />
+                </svg>
+                <span id="selectedJurisdictionLabel">India</span>
+              </button>
+              <div class="popover-menu popover-right" id="jurisdictionMenu" role="menu">
+                <button class="menu-item is-selected" data-jurisdiction="India">India (Central)</button>
+                <button class="menu-item" data-jurisdiction="Delhi">Delhi</button>
+                <button class="menu-item" data-jurisdiction="Maharashtra">Maharashtra</button>
+                <button class="menu-item" data-jurisdiction="Karnataka">Karnataka</button>
+                <button class="menu-item" data-jurisdiction="Uttar Pradesh">Uttar Pradesh</button>
+                <button class="menu-item" data-jurisdiction="Tamil Nadu">Tamil Nadu</button>
+                <button class="menu-item" data-jurisdiction="Gujarat">Gujarat</button>
+              </div>
+            </div>
+
+            <button class="pill-btn-dark" id="newThreadBtn">
+              <span class="plus-glyph">+</span>
+              <span>New Thread</span>
+            </button>
+          </div>
+        </header>
+
+        <!-- Primary View Container -->
+        <main class="main-canvas">
+          <!-- Home / Chat View -->
+          <section class="view-section is-active" id="view-chat">
+            <div class="chat-stage" id="chatStage">
+              <!-- Welcome Hero (hidden once messages exist) -->
+              <div class="welcome-hero" id="welcomeHero">
+                <div class="orb-wrap" aria-hidden="true">
+                  <div class="orb-halo"></div>
+                  <div class="ai-orb">
+                    <div class="orb-sheen"></div>
+                  </div>
+                </div>
+
+                <h1 class="greeting-title">
+                  <span id="greetingLine">Good Afternoon, Citizen</span>
+                  <span class="greeting-sub">What’s on <span class="gradient-word">your mind?</span></span>
+                </h1>
+              </div>
+
+              <!-- Live Conversation Thread -->
+              <div class="thread-container" id="threadContainer" hidden></div>
+
+              <!-- Composer Card (Always centered cleanly in Lumeo style) -->
+              <div class="composer-shell" id="composerShell">
+                <form class="composer-card" id="chatForm">
+                  <div class="composer-input-row">
+                    <span class="sparkle-icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 2l1.6 5.4L19 9l-5.4 1.6L12 16l-1.6-5.4L5 9l5.4-1.6L12 2zM19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15z" />
+                      </svg>
+                    </span>
+                    <textarea
+                      id="promptInput"
+                      rows="2"
+                      placeholder="Ask AI a legal question, traffic fine, or IPC/BNS section..."
+                    ></textarea>
+                  </div>
+
+                  <div class="attached-chip-row" id="attachedChipRow" hidden></div>
+
+                  <div class="composer-toolbar">
+                    <div class="toolbar-left">
+                      <input type="file" id="attachFileInput" accept=".txt,.md,.json,.csv" hidden />
+                      <button type="button" class="tool-pill" id="attachBtn">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+                          <path d="M21.44 11.05l-9.19 9.19a6 6 0 01-8.49-8.49l9.19-9.19a4 4 0 015.66 5.66l-9.2 9.19a2 2 0 01-2.83-2.83l8.49-8.48" stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                        <span>Attach</span>
+                      </button>
+
+                      <div class="dropdown-wrap">
+                        <button type="button" class="tool-pill" id="styleDropdownBtn" aria-expanded="false">
+                          <span id="selectedStyleLabel">Simple English</span>
+                          <svg viewBox="0 0 20 20" fill="currentColor" class="chevron-icon">
+                            <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+                          </svg>
+                        </button>
+                        <div class="popover-menu popover-up" id="styleDropdownMenu">
+                          <button type="button" class="menu-item is-selected" data-style="Simple English">Simple English</button>
+                          <button type="button" class="menu-item" data-style="Hinglish Friendly">Hinglish Friendly</button>
+                          <button type="button" class="menu-item" data-style="Detailed Statutory">Detailed Statutory</button>
+                          <button type="button" class="menu-item" data-style="Quick Summary">Quick Summary</button>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="toolbar-right">
+                      <label class="citation-toggle" title="Show statutory breakdown & official source citations">
+                        <input type="checkbox" id="citationToggle" checked />
+                        <span class="toggle-track">
+                          <span class="toggle-thumb"></span>
+                        </span>
+                        <span class="toggle-label">Citation</span>
+                      </label>
+
+                      <button type="submit" class="send-btn" id="sendBtn" aria-label="Send message">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+                          <path d="M12 19V5M6 11l6-6 6 6" stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                      </button>
+                    </div>
+                  </div>
+                </form>
+
+                <!-- 4 Example Cards (Lumeo Bottom Row) -->
+                <div class="examples-block" id="examplesBlock">
+                  <p class="examples-label">GET STARTED WITH AN EXAMPLE BELOW</p>
+                  <div class="examples-grid">
+                    <button type="button" class="example-card" data-prompt="What is the fine for black film on car windows?">
+                      <span class="example-text">Fine for black film on car windows under CMVR</span>
+                      <span class="example-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                          <circle cx="12" cy="8" r="3.5" />
+                          <path d="M5 19c1.5-3 4-4.5 7-4.5s5.5 1.5 7 4.5" stroke-linecap="round" />
+                        </svg>
+                      </span>
+                    </button>
+
+                    <button type="button" class="example-card" data-prompt="Bina helmet bike chalane pe kitna challan hai?">
+                      <span class="example-text">Bina helmet bike chalane pe kitna challan hai?</span>
+                      <span class="example-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                          <rect x="3" y="5" width="18" height="14" rx="2" />
+                          <path d="M3 7l9 6 9-6" stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                      </span>
+                    </button>
+
+                    <button type="button" class="example-card" data-prompt="Can police refuse to register a Zero FIR?">
+                      <span class="example-text">Can police refuse to register a Zero FIR?</span>
+                      <span class="example-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                          <path d="M21 12a8 8 0 01-8 8H7l-4 2 1.2-4.4A8 8 0 1121 12z" stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                      </span>
+                    </button>
+
+                    <button type="button" class="example-card" data-prompt="What is the punishment for cheque bounce under Section 138?">
+                      <span class="example-text">Punishment for cheque bounce under Section 138</span>
+                      <span class="example-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                          <path d="M8 9l-3 3 3 3M16 9l3 3-3 3M14 6l-4 12" stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                      </span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Module A: Traffic Laws View -->
+          <section class="view-section" id="view-traffic" hidden>
+            <div class="explorer-container">
+              <div class="explorer-header">
+                <div>
+                  <span class="eyebrow">MODULE A • MOTOR VEHICLES ACT &amp; CMVR</span>
+                  <h2>Comprehensive Traffic Law Explorer</h2>
+                  <p>Browse verified Indian traffic rules, penalties, and vehicle-specific provisions across 14 categories.</p>
+                </div>
+              </div>
+
+              <div class="explorer-filters">
+                <input type="text" id="trafficSearchInput" class="text-input" placeholder="Search helmet, black film, HSRP, PUC, drunk driving..." />
+                <select id="trafficVehicleSelect" class="select-input">
+                  <option value="All">Vehicle: All</option>
+                  <option value="Two-Wheeler">Vehicle: Two-Wheeler</option>
+                  <option value="Four-Wheeler">Vehicle: Four-Wheeler</option>
+                  <option value="Commercial">Vehicle: Commercial</option>
+                </select>
+              </div>
+
+              <div class="chip-bar" id="trafficCategoryChips"></div>
+              <div class="cards-grid" id="trafficRecordsGrid"></div>
+            </div>
+          </section>
+
+          <!-- Module B: 20 Indian Legal Categories View -->
+          <section class="view-section" id="view-laws" hidden>
+            <div class="explorer-container">
+              <div class="explorer-header">
+                <div>
+                  <span class="eyebrow">MODULE B • 20 LEGAL CATEGORIES</span>
+                  <h2>Complete Indian Legal Intelligence</h2>
+                  <p>Verified central Indian statutes covering criminal, family, property, tax, labour, cyber, and constitutional rights.</p>
+                </div>
+              </div>
+
+              <div class="explorer-filters">
+                <input type="text" id="lawsSearchInput" class="text-input" placeholder="Search BNS, BNSS, BSA, RTI, GST, Gratuity, RTE, IT Act..." />
+              </div>
+
+              <div class="category-grid" id="indianCategoriesGrid"></div>
+              <h3 class="sub-heading">Indexed Provisions (<span id="lawsCount">0</span>)</h3>
+              <div class="cards-grid" id="indianRecordsGrid"></div>
+            </div>
+          </section>
+
+          <!-- Official Sources / About View -->
+          <section class="view-section" id="view-about" hidden>
+            <div class="explorer-container">
+              <div class="explorer-header">
+                <span class="eyebrow">TRANSPARENCY &amp; VERIFICATION</span>
+                <h2>About LowZAI &amp; Official Data Sources</h2>
+                <p>LowZAI uses Retrieval-Augmented Generation (RAG) grounded strictly in public Indian statutes and official government portals. It provides legal information, not professional legal representation.</p>
+              </div>
+              <div class="cards-grid" id="officialSourcesGrid"></div>
+            </div>
+          </section>
+
+          <!-- Dataset Inventory View -->
+          <section class="view-section" id="view-dataset" hidden>
+            <div class="explorer-container">
+              <div class="explorer-header">
+                <span class="eyebrow">KNOWLEDGE BASE STATUS</span>
+                <h2>Legal Dataset Inventory</h2>
+                <p id="datasetNote">Loading live index summary...</p>
+              </div>
+              <div class="stats-row" id="datasetStatsRow"></div>
+              <div class="inventory-list" id="datasetInventoryList"></div>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <!-- Mobile Backdrop -->
+    <div class="backdrop" id="backdrop" hidden></div>
+
+    <!-- History Slide-Over Drawer -->
+    <aside class="drawer" id="historyDrawer" aria-hidden="true">
+      <div class="drawer-header">
+        <h3>Recent Legal Threads</h3>
+        <button class="icon-close-btn" data-close="historyDrawer" aria-label="Close history">✕</button>
+      </div>
+      <div class="drawer-body" id="historyList"></div>
+    </aside>
+
+    <!-- Search Modal -->
+    <div class="modal" id="searchModal" role="dialog" aria-modal="true" hidden>
+      <div class="modal-card">
+        <div class="modal-header">
+          <h3>Search Threads &amp; Indian Laws</h3>
+          <button class="icon-close-btn" data-close="searchModal" aria-label="Close">✕</button>
+        </div>
+        <input type="text" id="globalSearchInput" class="text-input" placeholder="Search past questions, Acts, or sections..." />
+        <div class="modal-results" id="globalSearchResults"></div>
+      </div>
+    </div>
+
+    <!-- Auth / Profile Modal -->
+    <div class="modal" id="authModal" role="dialog" aria-modal="true" hidden>
+      <div class="modal-card modal-sm">
+        <div class="modal-header">
+          <h3 id="authModalTitle">Sign in to LowZAI</h3>
+          <button class="icon-close-btn" data-close="authModal" aria-label="Close">✕</button>
+        </div>
+        <div id="authModalBody"></div>
+      </div>
+    </div>
+
+    <!-- Settings / Disclaimer Modal -->
+    <div class="modal" id="infoModal" role="dialog" aria-modal="true" hidden>
+      <div class="modal-card modal-sm">
+        <div class="modal-header">
+          <h3 id="infoModalTitle">Settings</h3>
+          <button class="icon-close-btn" data-close="infoModal" aria-label="Close">✕</button>
+        </div>
+        <div id="infoModalBody"></div>
+      </div>
+    </div>
+
+    <!-- Toast Notification Stack -->
+    <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+
+    <script src="js/api.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>

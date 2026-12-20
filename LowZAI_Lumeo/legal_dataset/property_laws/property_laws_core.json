@@ -1,0 +1,80 @@
+[
+  {
+    "id": "tpa-1882-sec-54-106",
+    "module": "indian_law",
+    "category": "Property & Land Laws",
+    "category_slug": "property_laws",
+    "topic": "Property Sale, Lease Notice & Compulsory Registration",
+    "act": "Transfer of Property Act, 1882 & Registration Act, 1908",
+    "section": "TPA Sections 54 & 106; Registration Act Section 17",
+    "subsections": ["Section 54: Sale of immovable property", "Section 106: Lease notice periods", "Registration Act Sec 17: Compulsory registration"],
+    "jurisdiction": "India",
+    "state_specific_rules": "Stamp duty and registration fees are fixed by respective State Governments; state Rent Control Acts may modify eviction/lease rules.",
+    "vehicle_type": "N/A",
+    "summary": "Sale of tangible immovable property valued at ₹100 or more requires a registered instrument (TPA Sec 54 & Registration Act Sec 17); an agreement to sell alone does not transfer title. Month-to-month leases without written contract require 15 days' notice (TPA Sec 106).",
+    "legal_text": "Under Section 54 of the Transfer of Property Act, 1882, transfer of ownership in immovable property of ₹100 or upwards can only be made by a registered instrument, and a contract for sale does not create an interest or charge on the property. Section 17 of the Registration Act, 1908 mandates registration of gifts of immovable property, sales/non-testamentary instruments ≥ ₹100, and leases exceeding one year. Section 106 of TPA prescribes 15 days' termination notice for monthly leases and 6 months' notice for agricultural/manufacturing leases unless contracted otherwise.",
+    "penalties": {
+      "first_offense": "Unregistered documents requiring compulsory registration cannot confer title or be received as evidence of transfer (Registration Act)",
+      "subsequent_offense": "N/A",
+      "imprisonment": "None (civil statutory effect)"
+    },
+    "exceptions": "State Rent Control enactments and specific local tenancy laws override general Section 106 notice rules where applicable.",
+    "judgments": [],
+    "keywords": ["property sale", "registry", "registration act", "agreement to sell", "lease notice", "tenant notice", "land law", "transfer of property"],
+    "source": "India Code",
+    "source_url": "https://www.indiacode.nic.in/",
+    "last_verified": "2026-12-19"
+  },
+  {
+    "id": "hsa-1956-sec-6",
+    "module": "indian_law",
+    "category": "Property & Land Laws",
+    "category_slug": "property_laws",
+    "topic": "Daughter's Equal Birthright in Ancestral Coparcenary Property",
+    "act": "Hindu Succession Act, 1956 (as amended in 2005)",
+    "section": "Section 6",
+    "subsections": ["Equal coparcenary right by birth for daughters in Mitakshara joint family property"],
+    "jurisdiction": "India",
+    "state_specific_rules": "Applies nationwide to Hindus, Buddhists, Jains, and Sikhs governed by Mitakshara law.",
+    "vehicle_type": "N/A",
+    "summary": "Under amended Section 6, daughters have equal coparcenary rights by birth in ancestral joint-family property just like sons—even if the father passed away before the 2005 amendment.",
+    "legal_text": "Section 6 of the Hindu Succession Act, 1956 (amended w.e.f. 9 September 2005) makes the daughter of a coparcener a coparcener by birth in her own right in the same manner as a son. In Vineeta Sharma v. Rakesh Sharma (2020), the Supreme Court held that this right is conferred by birth regardless of whether the father was alive on 9 September 2005.",
+    "penalties": {
+      "first_offense": "Civil partition and succession right enforceable in civil courts",
+      "subsequent_offense": "N/A",
+      "imprisonment": "N/A"
+    },
+    "exceptions": "Prior registered partitions or dispositions/alienations validly executed before 20 December 2004 are saved under Section 6(1) proviso and Section 6(5).",
+    "judgments": ["Vineeta Sharma v. Rakesh Sharma (2020), Supreme Court of India"],
+    "keywords": ["ancestral property", "daughter property rights", "hindu succession", "coparcenary", "inheritance", "vineeta sharma"],
+    "source": "India Code / Supreme Court of India",
+    "source_url": "https://www.sci.gov.in/",
+    "last_verified": "2026-12-19"
+  },
+  {
+    "id": "rfctlarr-2013-compensation",
+    "module": "indian_law",
+    "category": "Property & Land Laws",
+    "category_slug": "property_laws",
+    "topic": "Fair Compensation for Government Land Acquisition",
+    "act": "Right to Fair Compensation and Transparency in Land Acquisition, Rehabilitation and Resettlement Act, 2013 (RFCTLARR)",
+    "section": "Compensation & Solatium Framework (Sections 26–30 & First Schedule)",
+    "subsections": ["Market value multiplier (up to 2x urban / 4x rural)", "100% mandatory solatium"],
+    "jurisdiction": "India",
+    "state_specific_rules": "State Governments notify exact rural multiplier factors (between 1 and 2, resulting with solatium in up to 4x market value).",
+    "vehicle_type": "N/A",
+    "summary": "Landowners whose land is acquired by the government are entitled to market-value compensation multiplied by statutory urban/rural factors plus 100% solatium and Rehabilitation & Resettlement (R&R).",
+    "legal_text": "The RFCTLARR Act, 2013 ensures transparent land acquisition with Social Impact Assessment, consent requirements for PPP/private projects, market value determination multiplied by up to 2x in urban areas and up to 4x in rural areas (including statutory 100% solatium), and Rehabilitation & Resettlement benefits.",
+    "penalties": {
+      "first_offense": "Statutory right to enhanced compensation before the LARR Authority",
+      "subsequent_offense": "N/A",
+      "imprisonment": "N/A"
+    },
+    "exceptions": "Acquisitions under specific exempted Central Acts listed in the Fourth Schedule follow separate schedules unless extended by notification.",
+    "judgments": [],
+    "keywords": ["land acquisition", "compensation", "solatium", "rfctlarr", "muawza", "zameen"],
+    "source": "India Code",
+    "source_url": "https://www.indiacode.nic.in/",
+    "last_verified": "2026-12-19"
+  }
+]

@@ -1,0 +1,28 @@
+[
+  {
+    "id": "cpa-2019-sec-35",
+    "module": "indian_law",
+    "category": "Consumer Protection Laws",
+    "category_slug": "consumer_laws",
+    "topic": "Filing a Consumer Complaint (District Commission & E-Filing)",
+    "act": "Consumer Protection Act, 2019 (Act No. 35 of 2019)",
+    "section": "Section 35 (with Chapters III–VI)",
+    "subsections": ["Section 35: Manner of filing complaint", "CCPA powers (Sec 9–27)", "District, State & National Commissions"],
+    "jurisdiction": "India",
+    "state_specific_rules": "District Consumer Commissions operate across districts in India; online filing supported via e-Daakhil / Jagriti portals and National Consumer Helpline.",
+    "vehicle_type": "N/A",
+    "summary": "Consumers, recognized consumer associations, or government authorities can file complaints (including electronically) before the District Consumer Disputes Redressal Commission against defective goods, deficient services, or unfair trade practices.",
+    "legal_text": "The Consumer Protection Act, 2019 (107 sections across 8 chapters) replaces the 1986 Act and covers e-commerce, misleading ads, and product liability. Under Section 35, a complaint regarding goods or services may be filed by the consumer, a recognized consumer association, multiple consumers with common interest, or the Central/State Government/CCPA, including via electronic filing.",
+    "penalties": {
+      "first_offense": "Compensation, refund, replacement, discontinuation of unfair practices, or product liability awards ordered by Consumer Commission",
+      "subsequent_offense": "Penalties under Chapter VII for non-compliance or misleading advertisements",
+      "imprisonment": "Provided under Chapter VII for non-compliance with Commission orders or hazardous/adulterated goods offences"
+    },
+    "exceptions": "Goods bought for resale or purely commercial purpose (except self-employment for livelihood) do not qualify as 'consumer' transactions.",
+    "judgments": [],
+    "keywords": ["consumer complaint", "defective product", "refund", "e-commerce", "consumer court", "consumerhelpline", "unfair trade"],
+    "source": "India Code / National Consumer Helpline",
+    "source_url": "https://consumerhelpline.gov.in/",
+    "last_verified": "2026-12-17"
+  }
+]

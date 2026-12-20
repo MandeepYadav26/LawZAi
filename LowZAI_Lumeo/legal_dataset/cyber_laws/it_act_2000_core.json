@@ -1,0 +1,28 @@
+[
+  {
+    "id": "it-2000-sec-66-66e",
+    "module": "indian_law",
+    "category": "Cybercrime & IT Laws",
+    "category_slug": "cyber_laws",
+    "topic": "Hacking, Identity Theft, Online Impersonation & Privacy Violation",
+    "act": "Information Technology Act, 2000 (Act No. 21 of 2000)",
+    "section": "Sections 66, 66C, 66D & 66E",
+    "subsections": ["Section 66: Computer related offences", "Section 66C: Identity theft", "Section 66D: Cheating by personation", "Section 66E: Violation of privacy"],
+    "jurisdiction": "India",
+    "state_specific_rules": "Applies across India; incidents can be reported via cybercrime.gov.in or helpline 1930.",
+    "vehicle_type": "N/A",
+    "summary": "Covers hacking/unauthorized system damage (Sec 66), password/signature identity theft (Sec 66C), online impersonation scams (Sec 66D), and capturing/publishing private images without consent (Sec 66E).",
+    "legal_text": "Section 66 punishes dishonest/fraudulent computer offences under Sec 43 (up to 3 years imprisonment and/or ₹5 lakh fine). Section 66C punishes fraudulent use of another's electronic signature, password, or unique ID (up to 3 years imprisonment and ₹1 lakh fine). Section 66D punishes cheating by personation using computer resources/communication devices (up to 3 years and ₹1 lakh fine). Section 66E punishes intentional non-consensual capture/publication of private area images (up to 3 years and/or ₹2 lakh fine).",
+    "penalties": {
+      "first_offense": "Sec 66: up to 3 yrs / ₹5 lakh fine; Sec 66C & 66D: up to 3 yrs & ₹1 lakh fine; Sec 66E: up to 3 yrs / ₹2 lakh fine",
+      "subsequent_offense": "Higher judicial sentences as applicable",
+      "imprisonment": "Up to 3 years"
+    },
+    "exceptions": "Authorized security testing or lawful consent under statutory mandates.",
+    "judgments": [],
+    "keywords": ["cyber crime", "hacking", "identity theft", "online scam", "fake profile", "impersonation", "privacy", "it act", "cybercrime.gov.in"],
+    "source": "India Code / National Cyber Crime Reporting Portal",
+    "source_url": "https://cybercrime.gov.in/",
+    "last_verified": "2026-12-17"
+  }
+]

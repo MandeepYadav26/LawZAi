@@ -1,0 +1,28 @@
+[
+  {
+    "id": "rte-2009-sec-12-13",
+    "module": "indian_law",
+    "category": "Education Laws",
+    "category_slug": "education_laws",
+    "topic": "Free Elementary Education, 25% EWS Quota & Ban on Capitation Fee",
+    "act": "Right of Children to Free and Compulsory Education Act, 2009 (RTE Act)",
+    "section": "Sections 12(1)(c) & 13",
+    "subsections": ["Section 12(1)(c): 25% free seats for EWS/disadvantaged children in private unaided schools", "Section 13: Ban on capitation fees & admission screening"],
+    "jurisdiction": "India",
+    "state_specific_rules": "State Education Departments notify income thresholds and online lottery admission portals for the 25% EWS quota.",
+    "vehicle_type": "N/A",
+    "summary": "Private unaided schools must reserve at least 25% entry-level seats for disadvantaged/EWS children (Sec 12(1)(c)), and charging capitation fees or conducting parent/child screening interviews is strictly illegal (Sec 13).",
+    "legal_text": "Section 12(1)(c) of the RTE Act, 2009 mandates private unaided schools (other than minority institutions) to admit at least 25% of entry-level strength from children belonging to weaker sections and disadvantaged groups and provide free and compulsory elementary education. Section 13 prohibits collecting any capitation fee or subjecting a child or parent to any screening procedure for admission.",
+    "penalties": {
+      "first_offense": "Capitation fee violation: fine up to 10 times the capitation fee charged; Screening procedure: up to ₹25,000 fine (first contravention)",
+      "subsequent_offense": "Screening procedure: up to ₹50,000 for each subsequent contravention",
+      "imprisonment": "None (monetary penalties & recognition risk)"
+    },
+    "exceptions": "Unaided minority educational institutions are excluded from the Section 12(1)(c) 25% quota requirement.",
+    "judgments": [],
+    "keywords": ["rte", "school admission", "capitation fee", "donation", "25 percent", "ews", "education law", "screening"],
+    "source": "India Code / Ministry of Education",
+    "source_url": "https://www.indiacode.nic.in/",
+    "last_verified": "2026-12-19"
+  }
+]
