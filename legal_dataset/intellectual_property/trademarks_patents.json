@@ -1,0 +1,28 @@
+[
+  {
+    "id": "trademarks-1999-patents-1970",
+    "module": "indian_law",
+    "category": "Intellectual Property Laws",
+    "category_slug": "intellectual_property",
+    "topic": "Trademark Protection & 20-Year Patent Term",
+    "act": "Trade Marks Act, 1999 & Patents Act, 1970",
+    "section": "Trade Marks Act Framework & Patents Act (20-Year Term)",
+    "subsections": ["Trade Marks Act 1999: Brand/logo registration & infringement protection", "Patents Act 1970: 20-year uniform patent protection from filing date"],
+    "jurisdiction": "India",
+    "state_specific_rules": "Administered nationwide by the Office of the Controller General of Patents, Designs and Trade Marks (IP India).",
+    "vehicle_type": "N/A",
+    "summary": "The Trade Marks Act, 1999 protects registered brands, logos, and marks against infringement and fraudulent use; the Patents Act, 1970 grants a uniform 20-year patent term from the date of filing for eligible inventions.",
+    "legal_text": "The Trade Marks Act, 1999 governs registration, protection, and remedies against infringement and passing off of trademarks/brands in India. The Patents Act, 1970 governs patentability, licensing, and grants a uniform 20-year protection term from the filing date of the patent application for all qualifying inventions.",
+    "penalties": {
+      "first_offense": "Civil injunctions, damages, and criminal penalties for applying false trademarks",
+      "subsequent_offense": "Enhanced penalties for repeat trademark counterfeiting",
+      "imprisonment": "Prescribed for falsifying/falsely applying trademarks under the 1999 Act"
+    },
+    "exceptions": "Prior honest concurrent user and non-patentable subject matter exclusions under Section 3 of the Patents Act.",
+    "judgments": [],
+    "keywords": ["trademark", "brand name", "logo registration", "patent", "20 years", "intellectual property", "ip india"],
+    "source": "India Code",
+    "source_url": "https://www.indiacode.nic.in/",
+    "last_verified": "2026-12-20"
+  }
+]

@@ -1,0 +1,28 @@
+[
+  {
+    "id": "child-marriage-2006-labour-1986",
+    "module": "indian_law",
+    "category": "Children's Rights",
+    "category_slug": "childrens_rights",
+    "topic": "Prohibition of Child Marriage & Ban on Child Labour",
+    "act": "Prohibition of Child Marriage Act, 2006 & Child and Adolescent Labour (Prohibition and Regulation) Act, 1986",
+    "section": "PCMA 2006 (18F / 21M age rule) & Child Labour Act 1986",
+    "subsections": ["Legal minimum marriage age: 18 (female), 21 (male)", "Child labour banned below 14 yrs; hazardous occupations banned for ages 14–18"],
+    "jurisdiction": "India",
+    "state_specific_rules": "Child Marriage Prohibition Officers and Labour Inspectors enforce both Acts across states.",
+    "vehicle_type": "N/A",
+    "summary": "Marriages where the female is under 18 or male under 21 are voidable and penalize adults performing/abetting them (PCMA 2006). Employing children under 14 is banned, and adolescents aged 14–18 are barred from hazardous occupations (Child Labour Act 1986).",
+    "legal_text": "The Prohibition of Child Marriage Act, 2006 defines a child as a male under 21 years and female under 18 years, makes child marriages voidable at the option of the child party, and penalizes adults solemnizing or abetting such marriages. The Child and Adolescent Labour (Prohibition and Regulation) Act, 1986 bans employing children below 14 years in all occupations and bars adolescents (14–18) from hazardous occupations and processes.",
+    "penalties": {
+      "first_offense": "Imprisonment and fines on adults solemnizing/abetting child marriage or illegally employing children",
+      "subsequent_offense": "Enhanced statutory penalties",
+      "imprisonment": "Prescribed under both Acts"
+    },
+    "exceptions": "Under the Child Labour Act, children may assist in non-hazardous family enterprises or audio-visual entertainment outside school hours under strict safety safeguards.",
+    "judgments": [],
+    "keywords": ["child marriage", "marriage age", "bal vivah", "child labour", "bal majdoori", "under 14", "hazardous work"],
+    "source": "India Code",
+    "source_url": "https://www.indiacode.nic.in/",
+    "last_verified": "2026-12-20"
+  }
+]

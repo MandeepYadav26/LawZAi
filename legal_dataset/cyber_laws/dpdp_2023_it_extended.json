@@ -1,0 +1,54 @@
+[
+  {
+    "id": "dpdp-2023-core",
+    "module": "indian_law",
+    "category": "Cybercrime & IT Laws",
+    "category_slug": "cyber_laws",
+    "topic": "Digital Personal Data Protection (DPDP Act, 2023) & Breach Penalties",
+    "act": "Digital Personal Data Protection Act, 2023 (DPDPA)",
+    "section": "Schedule of Penalties & Data Fiduciary Duties",
+    "subsections": ["Up to ₹250 crore for failing reasonable security safeguards", "Up to ₹200 crore for failing to notify data breach or child data violations"],
+    "jurisdiction": "India",
+    "state_specific_rules": "Administered nationwide by the Data Protection Board of India (DPB).",
+    "vehicle_type": "N/A",
+    "summary": "The DPDP Act, 2023 protects digital personal data in India. Data Fiduciaries failing to maintain reasonable security safeguards to prevent data breaches face penalties up to ₹250 crore (and up to ₹200 crore for breach notification or children's data defaults).",
+    "legal_text": "The Digital Personal Data Protection Act, 2023 governs consent-based processing of digital personal data in India. Under its penalty schedule, the Data Protection Board of India may impose fines up to ₹250 crore for failing to take reasonable security safeguards to prevent a personal data breach, and up to ₹200 crore for failing to notify a breach or breaching obligations concerning children's personal data.",
+    "penalties": {
+      "first_offense": "Up to ₹250 crore (security safeguard failure) or ₹200 crore (breach notification / children's data violation)",
+      "subsequent_offense": "Assessed per breach/contravention by Data Protection Board",
+      "imprisonment": "None (civil monetary penalties)"
+    },
+    "exceptions": "Exemptions for personal/domestic use and publicly available data made public by the individual or under legal obligation.",
+    "judgments": [],
+    "keywords": ["dpdp", "dpdpa", "data protection", "data breach", "250 crore", "privacy law", "personal data"],
+    "source": "India Code / MeitY",
+    "source_url": "https://www.indiacode.nic.in/",
+    "last_verified": "2026-12-20"
+  },
+  {
+    "id": "it-2000-66f-67-79",
+    "module": "indian_law",
+    "category": "Cybercrime & IT Laws",
+    "category_slug": "cyber_laws",
+    "topic": "Cyber Terrorism, Obscene Content, CSAM & Intermediary Safe Harbour",
+    "act": "Information Technology Act, 2000",
+    "section": "Sections 66F, 67, 67A, 67B & 79",
+    "subsections": ["Section 66F: Cyber terrorism (up to life imprisonment)", "Section 67: Obscene content", "Section 67A: Sexually explicit material", "Section 67B: Child sexual abuse material (CSAM)", "Section 79: Intermediary liability exemption"],
+    "jurisdiction": "India",
+    "state_specific_rules": "Applies across India; report offences on cybercrime.gov.in or helpline 1930.",
+    "vehicle_type": "N/A",
+    "summary": "IT Act Section 66F punishes cyber terrorism (up to life imprisonment); Sections 67, 67A, and 67B punish publishing/transmitting obscene material, sexually explicit acts, and child sexual abuse material; Section 79 gives safe harbour to compliant platforms/intermediaries.",
+    "legal_text": "Section 66F penalizes cyber terrorism threatening sovereignty, integrity, security, or critical infrastructure with punishment up to imprisonment for life. Sections 67, 67A, and 67B penalize publishing or transmitting obscene material, sexually explicit material, and child sexual abuse material (CSAM) in electronic form. Section 79 shields intermediaries (social media, ISPs, hosts) from liability for third-party content provided they observe due diligence under IT Rules.",
+    "penalties": {
+      "first_offense": "Sec 66F: up to life imprisonment; Secs 67/67A/67B: stringent imprisonment and fines",
+      "subsequent_offense": "Enhanced imprisonment and fines on repeat conviction",
+      "imprisonment": "Up to life imprisonment under Section 66F"
+    },
+    "exceptions": "Intermediary exemption under Section 79 applies only if the platform does not initiate/select/modify the transmission and complies with due diligence rules.",
+    "judgments": [],
+    "keywords": ["66f", "cyber terrorism", "67", "67a", "67b", "csam", "obscene content", "section 79", "intermediary", "safe harbour"],
+    "source": "India Code / MeitY",
+    "source_url": "https://www.indiacode.nic.in/",
+    "last_verified": "2026-12-20"
+  }
+]

@@ -1,0 +1,54 @@
+[
+  {
+    "id": "senior-citizens-2007-sec-4-23",
+    "module": "indian_law",
+    "category": "Marriage & Divorce Laws",
+    "category_slug": "family_laws",
+    "topic": "Parents & Senior Citizens Maintenance and Gift-Deed Cancellation",
+    "act": "Maintenance and Welfare of Parents and Senior Citizens Act, 2007",
+    "section": "Sections 4 & 23",
+    "subsections": ["Section 4: Right of parents/seniors (60+) to monthly maintenance", "Section 23: Cancellation of conditional property/gift transfer if neglected"],
+    "jurisdiction": "India",
+    "state_specific_rules": "Administered through District Maintenance Tribunals appointed by each State Government.",
+    "vehicle_type": "N/A",
+    "summary": "Parents and senior citizens (60+) unable to maintain themselves can claim monthly maintenance from adult children or property-inheriting relatives (Sec 4), and can have property/gift transfers cancelled if the transferee neglects to provide basic care (Sec 23).",
+    "legal_text": "Section 4 of the Maintenance and Welfare of Parents and Senior Citizens Act, 2007 entitles parents and senior citizens (aged 60 or above) unable to maintain themselves to claim monthly maintenance from adult children (or relatives inheriting property if childless). Under Section 23, a property transfer (by gift or otherwise) conditioned on providing basic amenities and physical needs can be declared void by the Maintenance Tribunal if the transferee neglects or refuses to provide care.",
+    "penalties": {
+      "first_offense": "Maintenance allowance order and/or declaration cancelling conditional gift/property transfer",
+      "subsequent_offense": "Abandonment of senior citizens is punishable under Section 24",
+      "imprisonment": "Prescribed for abandonment under Section 24"
+    },
+    "exceptions": "Under Section 23, the transfer document/conditions must reflect the obligation of care as construed under the Act.",
+    "judgments": [],
+    "keywords": ["senior citizen", "parents maintenance", "gift deed cancel", "section 23", "old age", "maa baap"],
+    "source": "India Code",
+    "source_url": "https://www.indiacode.nic.in/",
+    "last_verified": "2026-12-20"
+  },
+  {
+    "id": "muslim-women-2019-triple-talaq",
+    "module": "indian_law",
+    "category": "Marriage & Divorce Laws",
+    "category_slug": "family_laws",
+    "topic": "Ban on Instant Triple Talaq (Talaq-e-Biddat)",
+    "act": "Muslim Women (Protection of Rights on Marriage) Act, 2019",
+    "section": "Sections 3 & 4",
+    "subsections": ["Instant triple talaq declared void & illegal", "Cognizable offence punishable up to 3 years & fine"],
+    "jurisdiction": "India",
+    "state_specific_rules": "Applies nationwide across India.",
+    "vehicle_type": "N/A",
+    "summary": "Pronouncing instant and irrevocable triple talaq (spoken, written, or electronic) is illegal and void, and is a cognizable offence punishable with up to 3 years imprisonment and a fine.",
+    "legal_text": "The Muslim Women (Protection of Rights on Marriage) Act, 2019 declares any pronouncement of instant irrevocable talaq (talaq-e-biddat) by a Muslim husband—whether spoken, written, or electronic—to be void and illegal, and makes it a cognizable offence punishable with imprisonment up to 3 years and a fine, alongside subsistence allowance rights.",
+    "penalties": {
+      "first_offense": "Imprisonment up to 3 years and fine (cognizable offence)",
+      "subsequent_offense": "Criminal prosecution",
+      "imprisonment": "Up to 3 years"
+    },
+    "exceptions": "Applies specifically to instant irrevocable talaq (talaq-e-biddat).",
+    "judgments": [],
+    "keywords": ["triple talaq", "talaq e biddat", "muslim women act 2019", "instant talaq"],
+    "source": "India Code",
+    "source_url": "https://www.indiacode.nic.in/",
+    "last_verified": "2026-12-20"
+  }
+]

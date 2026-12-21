@@ -1,0 +1,28 @@
+[
+  {
+    "id": "legal-metrology-2009-fssai-2006",
+    "module": "indian_law",
+    "category": "Consumer Protection Laws",
+    "category_slug": "consumer_laws",
+    "topic": "Charging Above MRP, Weights/Measures & Food Safety (FSSAI)",
+    "act": "Legal Metrology Act, 2009 & Food Safety and Standards Act, 2006",
+    "section": "Legal Metrology Act (MRP & Packages Rules) & FSSAI Act, 2006",
+    "subsections": ["Legal Metrology: Mandatory MRP declarations & accurate weights/measures", "FSSAI 2006: Food safety standards, licensing & adulteration regulation"],
+    "jurisdiction": "India",
+    "state_specific_rules": "Enforced via State Legal Metrology Departments and State Food Safety Commissioners.",
+    "vehicle_type": "N/A",
+    "summary": "The Legal Metrology Act, 2009 regulates weights, measures, and mandatory MRP declarations on pre-packaged goods; the Food Safety and Standards Act, 2006 (FSSAI) sets science-based food safety standards and regulates food manufacture, storage, and sale.",
+    "legal_text": "The Legal Metrology Act, 2009 and Packaged Commodities Rules regulate weights and measures and mandate accurate Maximum Retail Price (MRP) and net-quantity declarations on pre-packaged products. The Food Safety and Standards Act, 2006 establishes FSSAI to enforce food safety standards across manufacture, storage, distribution, sale, and import of food.",
+    "penalties": {
+      "first_offense": "Statutory fines/compounding for short weight, MRP violations, or unsafe/misbranded food under the respective Acts",
+      "subsequent_offense": "Higher fines, licence suspension, and prosecution for unsafe food",
+      "imprisonment": "Prescribed for severe/unsafe food adulteration offences under FSSAI"
+    },
+    "exceptions": "Specific exemptions for bulk/industrial packaged commodities not meant for retail sale.",
+    "judgments": [],
+    "keywords": ["mrp", "above mrp", "overcharging", "legal metrology", "short weight", "fssai", "food safety", "adulteration"],
+    "source": "India Code",
+    "source_url": "https://www.indiacode.nic.in/",
+    "last_verified": "2026-12-20"
+  }
+]

@@ -1,0 +1,28 @@
+[
+  {
+    "id": "essential-commodities-1955-fra-2006",
+    "module": "indian_law",
+    "category": "Agricultural Laws",
+    "category_slug": "agricultural_laws",
+    "topic": "Essential Commodities Supply Control & Forest Rights (FRA)",
+    "act": "Essential Commodities Act, 1955 & Forest Rights Act, 2006",
+    "section": "EC Act (Act No. 10 of 1955) & FRA (Act No. 2 of 2007)",
+    "subsections": ["Essential Commodities Act: Government regulation of food, fuel & essential supplies", "Forest Rights Act: Vesting forest land rights in ST & traditional forest dwellers"],
+    "jurisdiction": "India",
+    "state_specific_rules": "State Governments implement stock-limit orders (EC Act) and Gram Sabha verification (FRA).",
+    "vehicle_type": "N/A",
+    "summary": "The Essential Commodities Act, 1955 empowers government control over production, supply, distribution, and pricing of essential goods (foodstuffs, fuel, medicines) to curb hoarding. The Forest Rights Act, 2006 recognizes traditional forest land and resource rights of forest-dwelling Scheduled Tribes and other traditional forest dwellers.",
+    "legal_text": "The Essential Commodities Act, 1955 empowers the government to regulate production, supply, distribution, and trade in essential commodities (food, fuel, drugs) to secure equitable availability at fair prices. The Scheduled Tribes and Other Traditional Forest Dwellers (Recognition of Forest Rights) Act, 2006 recognizes and vests individual and community forest land occupation and resource rights in forest-dwelling communities.",
+    "penalties": {
+      "first_offense": "Confiscation of hoarded goods and statutory prosecution under Essential Commodities Act",
+      "subsequent_offense": "Enhanced penalties for repeat hoarding/black-marketing",
+      "imprisonment": "Prescribed under Essential Commodities Act, 1955"
+    },
+    "exceptions": "Statutory stock-limit exemptions for processors/exporters where notified.",
+    "judgments": [],
+    "keywords": ["essential commodities", "hoarding", "black marketing", "forest rights act", "fra", "tribal land rights", "gram sabha"],
+    "source": "India Code",
+    "source_url": "https://www.indiacode.nic.in/",
+    "last_verified": "2026-12-20"
+  }
+]

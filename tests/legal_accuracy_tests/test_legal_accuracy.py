@@ -92,6 +92,29 @@ def test_multi_turn_follow_up_context(rag_pipeline: LowZAIRAGPipeline):
     assert len(follow_up.follow_up_suggestions) >= 1
 
 
+def test_broad_keyword_queries_return_dynamic_suggestions(rag_pipeline: LowZAIRAGPipeline):
+    police = rag_pipeline.answer("police")
+    assert police.grounded is False
+    assert police.engine_mode == "topic_suggestions"
+    assert len(police.follow_up_suggestions) >= 3
+    assert any("fir" in q.lower() or "arrest" in q.lower() for q in police.follow_up_suggestions)
+
+    prop = rag_pipeline.answer("property")
+    assert prop.grounded is False
+    assert prop.engine_mode == "topic_suggestions"
+    assert any("property" in q.lower() or "rera" in q.lower() for q in prop.follow_up_suggestions)
+
+    car = rag_pipeline.answer("car")
+    assert car.grounded is False
+    assert car.engine_mode == "topic_suggestions"
+    # Ensure short word "car" does not falsely match "cartel" / Competition Act
+    assert all("competition" not in q.lower() for q in car.follow_up_suggestions)
+
+    unknown = rag_pipeline.answer("banana")
+    assert unknown.grounded is False
+    assert unknown.engine_mode == "uncertainty_fallback"
+
+
 def test_out_of_scope_query_triggers_uncertainty_fallback(rag_pipeline: LowZAIRAGPipeline):
     res = rag_pipeline.answer("What is the municipal property tax rate in Mars colony?")
     assert res.grounded is False

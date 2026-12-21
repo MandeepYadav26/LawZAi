@@ -1,0 +1,28 @@
+[
+  {
+    "id": "mental-healthcare-2017-pcpndt-1994",
+    "module": "indian_law",
+    "category": "Medical & Healthcare Laws",
+    "category_slug": "medical_laws",
+    "topic": "Mental Healthcare Rights (Sec 115) & Ban on Sex Determination (PCPNDT)",
+    "act": "Mental Healthcare Act, 2017 & PCPNDT Act, 1994",
+    "section": "Mental Healthcare Act Section 115 & PCPNDT Act (Act No. 57 of 1994)",
+    "subsections": ["Section 115: Presumption of severe stress in suicide attempts (care & rehabilitation)", "PCPNDT Act: Complete prohibition of sex selection & pre-natal sex determination"],
+    "jurisdiction": "India",
+    "state_specific_rules": "Enforced across states through Appropriate Authorities, Mental Health Review Boards, and healthcare regulators.",
+    "vehicle_type": "N/A",
+    "summary": "Under Section 115 of the Mental Healthcare Act, 2017, a person attempting suicide is presumed to be under severe stress and is not tried or punished—instead the government must provide care and rehabilitation. The PCPNDT Act, 1994 strictly prohibits sex selection and pre-natal sex determination.",
+    "legal_text": "Section 115 of the Mental Healthcare Act, 2017 establishes that any person attempting suicide is presumed to experience severe stress and shall not be tried or punished, requiring the government to provide care, treatment, and rehabilitation. The Pre-Conception and Pre-Natal Diagnostic Techniques (Prohibition of Sex Selection) Act, 1994 prohibits sex selection before or after conception and regulates ultrasound/genetic clinics to prevent misuse for sex determination.",
+    "penalties": {
+      "first_offense": "PCPNDT sex determination violations carry imprisonment, fines, and medical registration suspension",
+      "subsequent_offense": "Enhanced statutory punishment and clinic sealing",
+      "imprisonment": "Prescribed under PCPNDT Act, 1994"
+    },
+    "exceptions": "Lawful pre-natal diagnostic testing strictly for detecting specified medical abnormalities (without disclosing fetal sex).",
+    "judgments": [],
+    "keywords": ["mental healthcare", "section 115", "suicide decriminalized", "pcpndt", "sex determination", "ultrasound law", "female foeticide"],
+    "source": "India Code",
+    "source_url": "https://www.indiacode.nic.in/",
+    "last_verified": "2026-12-20"
+  }
+]

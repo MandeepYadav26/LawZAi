@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import os
+import re
 from collections.abc import Sequence
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -21,6 +22,18 @@ from ai_engine.text_processing.processor import (
     normalize_hinglish_query,
 )
 from ai_engine.vector_store.store import VectorStore
+
+_TOKEN_RE = re.compile(r"[a-z0-9]+")
+_SUGGESTION_STOPWORDS = frozenset(
+    {
+        "a", "an", "and", "are", "as", "at", "be", "by", "can", "do", "does",
+        "for", "from", "get", "how", "i", "if", "in", "is", "it", "law", "laws",
+        "me", "my", "no", "not", "of", "on", "or", "pe", "rule", "rules", "tell",
+        "that", "the", "this", "to", "under", "what", "when", "where", "which",
+        "who", "why", "with", "you", "your", "hai", "kya", "kitna", "ka", "ke",
+        "ki", "ko", "mein", "par", "se", "about", "explain", "india", "indian",
+    }
+)
 
 _FOLLOW_UP_TRIGGERS = (
     "exception",
@@ -210,6 +223,109 @@ class LowZAIRAGPipeline:
             conversation_history=conversation_history,
         )
 
+    def _analyze_and_suggest_questions(
+        self,
+        query: str,
+        normalized: str,
+        classification: QueryClassification,
+        max_suggestions: int = 5,
+    ) -> list[str]:
+        """Analyze query terms against all indexed Indian laws to generate relevant questions."""
+        raw_tokens = _TOKEN_RE.findall(query.lower())
+        meaningful_tokens = [t for t in raw_tokens if t not in _SUGGESTION_STOPWORDS and len(t) >= 2]
+        if not meaningful_tokens:
+            return []
+
+        norm_tokens = [
+            t
+            for t in _TOKEN_RE.findall(normalized.lower())
+            if t not in _SUGGESTION_STOPWORDS and len(t) >= 2
+        ]
+        search_terms = list(dict.fromkeys(meaningful_tokens + norm_tokens))
+
+        # Vector similarity boost (soft ranking even when below strict grounding threshold)
+        sim_by_id: dict[str, float] = {}
+        if self.vector_store and self.vector_store.chunks:
+            try:
+                q_vec = self.embedder.embed_query(normalized)
+                for hit in self.vector_store.search(q_vec, top_k=len(self.vector_store.chunks)):
+                    doc_id = str(hit.metadata.get("id", ""))
+                    if doc_id and hit.score > sim_by_id.get(doc_id, 0.0):
+                        sim_by_id[doc_id] = hit.score
+            except Exception:
+                pass
+
+        scored: list[tuple[float, LegalDocument]] = []
+        for doc in self.documents:
+            topic_l = doc.topic.lower()
+            category_l = doc.category.lower()
+            act_l = doc.act.lower()
+            section_l = doc.section.lower()
+            kw_l = " ".join(doc.keywords).lower()
+            summary_l = f"{doc.summary} {doc.legal_text}".lower()
+
+            score = 0.0
+            direct_term_hit = False
+            for term in search_terms:
+                pat = (
+                    rf"(?<![a-z0-9]){re.escape(term)}(?![a-z0-9])"
+                    if len(term) <= 4
+                    else rf"(?<![a-z0-9]){re.escape(term)}"
+                )
+                if re.search(pat, kw_l):
+                    score += 4.0
+                    direct_term_hit = True
+                if re.search(pat, topic_l):
+                    score += 3.5
+                    direct_term_hit = True
+                if re.search(pat, category_l):
+                    score += 2.5
+                    direct_term_hit = True
+                if re.search(pat, act_l) or re.search(pat, section_l):
+                    score += 2.0
+                    direct_term_hit = True
+                if re.search(pat, summary_l):
+                    score += 1.2
+                    direct_term_hit = True
+
+            if (
+                classification.category_slug
+                and doc.category_slug == classification.category_slug
+                and direct_term_hit
+            ):
+                score += 1.5
+
+            if direct_term_hit:
+                score += sim_by_id.get(doc.doc_id, 0.0) * 3.0
+                scored.append((score, doc))
+
+        scored.sort(key=lambda item: item[0], reverse=True)
+
+        suggestions: list[str] = []
+        seen_questions: set[str] = set()
+        for _, doc in scored:
+            question = self._format_suggestion_question(doc)
+            if question.lower() in seen_questions:
+                continue
+            seen_questions.add(question.lower())
+            suggestions.append(question)
+            if len(suggestions) >= max_suggestions:
+                break
+        return suggestions
+
+    @staticmethod
+    def _format_suggestion_question(doc: LegalDocument) -> str:
+        """Turn a matched LegalDocument into a concise, natural user question."""
+        topic = doc.topic.strip()
+        if doc.module == "traffic_law" and doc.penalties.get("first_offense"):
+            return f"What is the fine and rule for {topic}?"
+        short_act = doc.act.split("(")[0].split("&")[0].strip()
+        if "safeguard" in topic.lower() or "right" in topic.lower() or "protection" in topic.lower():
+            return f"What are my rights regarding {topic}?"
+        if doc.section and len(doc.section) <= 28:
+            return f"Explain {topic} ({doc.section}) under {short_act}?"
+        return f"What does Indian law say about {topic}?"
+
     def _build_ungrounded_response(
         self,
         query: str,
@@ -217,6 +333,40 @@ class LowZAIRAGPipeline:
         classification: QueryClassification,
         jurisdiction: str,
     ) -> RAGResponse:
+        raw_tokens = _TOKEN_RE.findall(query.lower())
+        meaningful_tokens = [t for t in raw_tokens if t not in _SUGGESTION_STOPWORDS and len(t) >= 2]
+        is_broad_keyword_query = 1 <= len(meaningful_tokens) <= 2
+
+        related_questions = (
+            self._analyze_and_suggest_questions(query, normalized, classification)
+            if is_broad_keyword_query
+            else []
+        )
+
+        if related_questions:
+            bullet_list = "\n".join(f"- {q}" for q in related_questions)
+            return RAGResponse(
+                query=query,
+                normalized_query=normalized,
+                module=classification.module,
+                category=classification.category,
+                jurisdiction=jurisdiction,
+                grounded=False,
+                answer_summary=(
+                    f"Your query **\"{query.strip()}\"** is broad. Based on analyzing Indian laws "
+                    f"matching **\"{query.strip()}\"**, here are specific questions you can ask:\n\n"
+                    f"{bullet_list}\n\n"
+                    "Click any suggested question below, or type more details for a verified legal answer."
+                ),
+                official_sources=[
+                    {"source": "India Code (Central & State Acts)", "url": "https://www.indiacode.nic.in/"},
+                    {"source": "Ministry of Road Transport & Highways", "url": "https://morth.nic.in/"},
+                    {"source": "e-Gazette of India", "url": "https://egazette.gov.in/"},
+                ],
+                follow_up_suggestions=related_questions,
+                engine_mode="topic_suggestions",
+            )
+
         return RAGResponse(
             query=query,
             normalized_query=normalized,
@@ -244,18 +394,42 @@ class LowZAIRAGPipeline:
             engine_mode="uncertainty_fallback",
         )
 
-    def _build_follow_ups(self, primary: dict[str, Any]) -> list[str]:
+    def _build_follow_ups(
+        self,
+        primary: dict[str, Any],
+        query: str = "",
+        normalized: str = "",
+        classification: QueryClassification | None = None,
+    ) -> list[str]:
         topic = str(primary.get("topic") or primary.get("section") or "this rule")
         suggestions: list[str] = []
         if primary.get("exceptions"):
             suggestions.append(f"What are the exceptions for {topic}?")
         if primary.get("penalties", {}).get("subsequent_offense") not in (None, "", "N/A"):
             suggestions.append(f"What is the repeat offence penalty for {topic}?")
+
+        # If query is a short/broad keyword, also surface related Indian law questions
+        meaningful = [
+            t
+            for t in _TOKEN_RE.findall(query.lower())
+            if t not in _SUGGESTION_STOPWORDS and len(t) >= 2
+        ]
+        if len(meaningful) <= 2 and classification is not None:
+            related_qs = self._analyze_and_suggest_questions(
+                query, normalized, classification, max_suggestions=5
+            )
+            primary_q_lower = topic.lower()
+            for rq in related_qs:
+                if primary_q_lower not in rq.lower() and rq not in suggestions:
+                    suggestions.append(rq)
+                    if len(suggestions) >= 4:
+                        return suggestions
+
         if primary.get("module") == "traffic_law":
             suggestions.append("Are DigiLocker and mParivahan documents legally valid during checks?")
         else:
             suggestions.append("How can a citizen file a complaint or seek remedy under this law?")
-        return suggestions[:3]
+        return suggestions[:4]
 
     def _build_grounded_response(
         self,
@@ -353,7 +527,12 @@ class LowZAIRAGPipeline:
             exceptions=exceptions,
             state_specific_rules=state_rules,
             official_sources=sources,
-            follow_up_suggestions=self._build_follow_ups(primary),
+            follow_up_suggestions=self._build_follow_ups(
+                primary,
+                query=query,
+                normalized=normalized,
+                classification=classification,
+            ),
             last_verified=max(verified_dates) if verified_dates else None,
             citations=citations,
             engine_mode=engine_mode,

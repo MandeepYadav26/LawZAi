@@ -251,8 +251,13 @@
     let html = state.messages
       .map((entry, idx) => {
         const r = entry.result;
-        const badgeCls = r.grounded ? "badge-verified" : "badge-fallback";
-        const badgeText = r.grounded ? "Verified Source Grounded" : "Outside Indexed Coverage";
+        const isSuggestions = r.engine_mode === "topic_suggestions";
+        const badgeCls = r.grounded || isSuggestions ? "badge-verified" : "badge-fallback";
+        const badgeText = r.grounded
+          ? "Verified Source Grounded"
+          : isSuggestions
+            ? "Suggested Questions"
+            : "Outside Indexed Coverage";
 
         const cardsHtml = r.grounded
           ? `<div class="citation-grid">
@@ -279,7 +284,7 @@
 
         const followUpsHtml = r.follow_up_suggestions?.length
           ? `<div class="followup-row">
-              <span class="row-label">Follow-up:</span>
+              <span class="row-label">${isSuggestions ? "Try asking:" : "Follow-up:"}</span>
               ${r.follow_up_suggestions
                 .map(
                   (q) =>

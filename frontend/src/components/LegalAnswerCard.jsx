@@ -67,6 +67,8 @@ export default function LegalAnswerCard({ result, onFollowUp }) {
     setTimeout(() => setCopied(false), 1800);
   };
 
+  const isSuggestions = result.engine_mode === "topic_suggestions";
+
   return (
     <div className="rounded-2xl border border-white/[0.07] bg-obsidian-900/55 p-5 shadow-glow backdrop-blur-md sm:p-6">
       {/* Subtle Status Header */}
@@ -76,11 +78,17 @@ export default function LegalAnswerCard({ result, onFollowUp }) {
             className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-medium ${
               result.grounded
                 ? "border-gold-400/35 bg-gold-500/10 text-gold-300"
-                : "border-rosegold-400/35 bg-rosegold-500/10 text-rosegold-300"
+                : isSuggestions
+                  ? "border-sky-300/35 bg-sky-500/10 text-sky-200"
+                  : "border-rosegold-400/35 bg-rosegold-500/10 text-rosegold-300"
             }`}
           >
             <span className="h-1.5 w-1.5 rounded-full bg-current" />
-            {result.grounded ? "Verified Indian Law" : "Outside Indexed Coverage"}
+            {result.grounded
+              ? "Verified Indian Law"
+              : isSuggestions
+                ? "Suggested Questions"
+                : "Outside Indexed Coverage"}
           </span>
           <span className="rounded-full border border-white/[0.08] bg-midnight-900/80 px-3 py-1 text-xs font-medium text-slate-200">
             {result.category}
@@ -142,7 +150,9 @@ export default function LegalAnswerCard({ result, onFollowUp }) {
       {/* Suggested Follow-up Prompts */}
       {result.follow_up_suggestions?.length > 0 && onFollowUp && (
         <div className="mt-4 flex flex-wrap items-center gap-2 pt-1">
-          <span className="mr-1 text-xs font-medium text-slate-400">Follow-up:</span>
+          <span className="mr-1 text-xs font-medium text-slate-400">
+            {isSuggestions ? "Try asking:" : "Follow-up:"}
+          </span>
           {result.follow_up_suggestions.map((q) => (
             <button
               key={q}
