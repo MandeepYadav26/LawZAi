@@ -1,15 +1,25 @@
 # LowZAI – AI-Powered Indian Legal Intelligence Platform
 
-**LowZAI** is a Retrieval-Augmented Generation (RAG) legal information platform designed to help Indian citizens understand Indian laws, traffic regulations, penalties, legal rights, and legal procedures in plain language—supporting simple English as well as Hindi and Hinglish queries.
+**LowZAI** is a Retrieval-Augmented Generation (RAG) legal information platform designed to help Indian citizens understand Indian laws, traffic regulations, penalties, legal rights, and legal procedures in plain language—supporting simple English as well as Hindi/Hinglish queries.
 
 > **Disclaimer:** LowZAI provides general legal information grounded in official Indian legal sources for educational and informational purposes. It is **not** a substitute for professional legal advice or representation.
 
 ---
 
-## Project Modules
-- **Module A — Traffic Law AI:** 14 core traffic and motor vehicle categories (Motor Vehicles Act, 1988, CMVR, 1989, state rules, and court judgments).
-- **Module B — Complete Indian Legal AI:** 20 Indian legal categories prioritizing central legislation first, with progressive state-level expansion.
-- **Module C — Future Scope:** Voice assistant, full regional-language UI, legal document analyzer, case law search, and automated legal updates.
+## Key Capabilities
+- **Refined Hybrid RAG Engine (`ai_engine/`):**
+  - **Hybrid Retrieval:** Combines L2-normalized stemmed TF-IDF / SentenceTransformer vector similarity (`0.42`) + normalized **BM25** (`0.30`) + field-weighted metadata overlap (`0.28`) + exact phrase bonus + **Act-qualified statutory boosts** (prevents cross-Act collisions such as `BNS Section 106` vs. `Transfer of Property Act Section 106`).
+  - **Typo, Stemming & Hinglish Support:** Normalizes common spelling mistakes (`helmut`, `insurence`, `blak flim`, `divorse`, `cheq`), strips English/Hinglish stopwords, stems legal inflections (`driving`/`drive`, `penalties`/`penalty`), and expands colloquial Hindi/Hinglish and legacy IPC/CrPC/IEA codes (`498A`, `420`, `482`, `65B`, `304A`, `379`, etc.).
+  - **Cross-Category Multi-Law Retrieval:** Automatically retrieves across intersecting modules (e.g., `"rash driving accident death"` surfaces both **BNS Sections 281 & 106(1)** and **MV Act Section 184**).
+  - **Intent Detection & Confidence Calibration:** Detects user intent (`penalty`, `rights`, `procedure`, `exceptions`, `state_rules`, `comparison`, `definition`, `general`) to reorder deterministic answers and guide Gemini prompts, returning a calibrated `confidence` score (`0.25–0.98`).
+  - **Dynamic Topic Suggestions & Anti-Hallucination:** Broad single-word or misspelled queries (`police`, `property`, `car`, `arrested`, `divorsed`, `helmut`) return analyzed clickable question suggestions (`topic_suggestions`); out-of-scope queries trigger a strict `uncertainty_fallback` instead of fabricating laws.
+- **Verified Legal Dataset (`69` Records):**
+  - **Module A — Traffic Law AI:** `20` records across all **14** motor vehicle categories (MV Act 1988/2019, CMVR 1989, Supreme Court rulings).
+  - **Module B — Complete Indian Legal AI:** `49` records across all **20** Indian legal categories (BNS, BNSS, BSA, Constitution, CPA 2019, IT Act/DPDP, NI Act, Property, Family, Labour, Tax, RTI, etc.).
+  - **Module C — Future Scope:** Voice assistant, full regional-language UI, legal document analyzer, case law search, and automated legal updates.
+- **Two Frontend Editions:**
+  - **React + Tailwind Dark Edition (`frontend/`):** Obsidian/midnight-blue fade theme with gold & rose-gold accents, foldable sidebar (`Ctrl+B`), snowfall canvas toggle, inline composer dropdowns, and structured citation cards.
+  - **Lumeo HTML/CSS Edition (`LowZAI_Lumeo/`):** Standalone light-theme pure HTML5/CSS3/Vanilla JS interface served directly by FastAPI (zero Node/npm build required).
 
 ---
 
@@ -18,7 +28,7 @@
 LowZAI/
 ├── frontend/               # React.js + Tailwind CSS dark AI workspace
 │   └── src/
-│       ├── components/     # Sidebar, Footer, LegalAnswerCard
+│       ├── components/     # Sidebar, SnowCap/effects, LegalAnswerCard, Footer
 │       ├── pages/          # AI Chat (default), Traffic Law, Indian Law, Auth, About
 │       └── services/       # Backend API client & auth session storage
 ├── backend/                # FastAPI REST API, JWT auth, SQLite/MySQL & RAG controller
@@ -27,21 +37,22 @@ LowZAI/
 │   ├── database/           # MySQL (production) & SQLite (local dev) connection manager
 │   ├── models/             # Parameterized user & chat history repositories
 │   ├── routes/             # /auth, /chat, /traffic, /laws endpoints
-│   ├── schemas/            # Pydantic request/response contracts
+│   ├── schemas/            # Pydantic request/response contracts (incl. intent & confidence)
 │   ├── config.py           # Environment configuration
 │   └── main.py             # FastAPI app entrypoint & /health
-├── ai_engine/              # Document loading, Hinglish NLP, embeddings, FAISS/NumPy RAG
-│   ├── classification/     # Module A/B, state jurisdiction & vehicle type router
-│   ├── document_loader/    # Structured JSON dataset & PyMuPDF/PyPDF2 PDF loaders
-│   ├── embeddings/         # SentenceTransformers + offline TF-IDF fallback
-│   ├── prompts/            # Grounded zero-hallucination prompt templates
+├── ai_engine/              # Refined hybrid RAG, BM25, NLP & vector search engine
+│   ├── classification/     # Module A/B, cross-module, state & vehicle type router
+│   ├── document_loader/    # Structured JSON dataset & India Code PDF importer
+│   ├── embeddings/         # SentenceTransformers + stemmed TF-IDF fallback
+│   ├── prompts/            # Intent-aware, zero-hallucination prompt templates
 │   ├── rag_pipeline/       # End-to-end RAG pipeline (Gemini API + deterministic fallback)
-│   ├── retrieval/          # Hybrid semantic + keyword/phrase retriever
-│   ├── text_processing/    # Cleaner, section regex parser, Hinglish normalizer, chunker
+│   ├── retrieval/          # BM25 + vector + Act-qualified statute hybrid retriever
+│   ├── text_processing/    # Cleaner, stemmer, typo fixer, Hinglish & statute extractor
 │   └── vector_store/       # FAISS IndexFlatIP + pure-NumPy fallback
-├── legal_dataset/          # Categorized Indian legal JSON records + dataset_inventory.json
+├── legal_dataset/          # 69 verified Indian legal JSON records + dataset_inventory.json
 ├── database/               # MySQL schema.sql & seed migrations
-├── tests/                  # Organized ai_tests, api_tests, and legal_accuracy_tests
+├── LowZAI_Lumeo/           # Standalone HTML/CSS/JS Lumeo edition (synced AI engine & data)
+├── tests/                  # ai_tests, api_tests, and legal_accuracy_tests (19 tests)
 ├── documentation/          # SRS (REQUIREMENTS.md) & 16-week ROADMAP.md
 ├── requirements.txt        # Python backend & AI dependencies
 ├── .env.example            # Environment variable template
@@ -53,25 +64,35 @@ LowZAI/
 ## Quick Start
 
 ### 1. Environment Configuration
-Copy `.env.example` to `.env` and add your `GEMINI_API_KEY` and `JWT_SECRET_KEY` (optional for local offline deterministic RAG testing; SQLite `database/lowzai_local.db` is used automatically when `USE_MYSQL=false`).
+Copy `.env.example` to `.env` and add your `GEMINI_API_KEY` and `JWT_SECRET_KEY` (optional for offline deterministic RAG mode; SQLite `database/lowzai_local.db` is used automatically when `USE_MYSQL=false`).
 
-### 2. Run Backend API
+### 2. Run Root Project (React + FastAPI)
+Start the backend API:
 ```powershell
 python -m uvicorn backend.main:app --reload --port 8000
 ```
-API docs will be available at `http://localhost:8000/docs` and health status at `http://localhost:8000/health`.
-
-### 3. Run Frontend Web App
+Start the React frontend in a second terminal:
 ```powershell
 cd frontend
 npm install
 npm run dev
 ```
+- Frontend UI: `http://localhost:5173`
+- API Docs: `http://localhost:8000/docs` | Health: `http://localhost:8000/health`
 
-### 4. Run Automated Tests
+### 3. Run Standalone Lumeo HTML/CSS Edition
 ```powershell
+cd LowZAI_Lumeo
+python -m uvicorn backend.main:app --reload --port 8000
+```
+- UI + API (same origin): `http://localhost:8000`
+
+### 4. Run Lint & Automated Tests
+```powershell
+python -m ruff check ai_engine backend tests
 python -m pytest -v
 ```
+Latest verified status: **19 passed** (`ruff`: all checks passed) in both the root project and `LowZAI_Lumeo/`, and **28/28 (Top-1: 28/28)** on the curated retrieval benchmark covering typos, Hinglish, exact sections, cross-category queries, broad topic suggestions, and out-of-scope rejection.
 
 ### 5. MySQL Production Setup
 Run [schema.sql](database/schema.sql) and [001_seed_reference_data.sql](database/migrations/001_seed_reference_data.sql) in MySQL 8.0+, then set `USE_MYSQL=true` and your `MYSQL_*` credentials in `.env`.
