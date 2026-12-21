@@ -93,6 +93,8 @@ class ChatQueryResponse(BaseModel):
     disclaimer: str
     citations: list[CitationItem]
     engine_mode: str
+    intent: str = "general"
+    confidence: float = 0.0
 
 
 class ChatHistoryItem(BaseModel):

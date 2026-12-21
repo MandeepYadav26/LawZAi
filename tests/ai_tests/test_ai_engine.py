@@ -7,8 +7,12 @@ from ai_engine.document_loader import load_json_dataset
 from ai_engine.embeddings import TfidfEmbedder
 from ai_engine.text_processing import (
     chunk_legal_document,
+    detect_query_intent,
     extract_sections_from_text,
+    extract_statute_refs,
     normalize_hinglish_query,
+    normalize_typos,
+    stem_token,
 )
 from ai_engine.vector_store import VectorStore
 
@@ -89,3 +93,24 @@ def test_all_twenty_indian_law_and_traffic_categories_seeded():
     indian_slugs = {d.category_slug for d in docs if d.module == "indian_law"}
     assert len(traffic_slugs) == 14
     assert len(indian_slugs) == 20
+
+
+def test_stemming_typos_statute_refs_and_intent():
+    assert stem_token("driving") == stem_token("drive")
+    assert stem_token("penalties") == stem_token("penalty")
+    assert stem_token("194d") == "194d"
+    assert normalize_typos("helmut insurence blak flim divorsed") == "helmet insurance black film divorce"
+
+    bns_refs = extract_statute_refs("BNS Section 106 negligence")
+    assert "bns_106" in bns_refs
+    assert "106" in bns_refs
+    assert "tpa_106" not in bns_refs
+
+    rule_refs = extract_statute_refs("CMVR Rule 100")
+    assert "rule_100" in rule_refs
+    assert "cmvr_100" in rule_refs
+
+    assert detect_query_intent("What is the fine for black film?") == "penalty"
+    assert detect_query_intent("Are there any exceptions?") == "exceptions"
+    assert detect_query_intent("What are my arrest rights?") == "rights"
+    assert detect_query_intent("How to file a Zero FIR?") == "procedure"

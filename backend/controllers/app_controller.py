@@ -190,10 +190,7 @@ class AppController:
                 counts[doc.category_slug] += 1
 
         if module == "traffic_law":
-            rules = [
-                *TRAFFIC_CATEGORY_RULES,
-                ("Other Violations", "other-violations", ()),
-            ]
+            rules = TRAFFIC_CATEGORY_RULES
         else:
             rules = INDIAN_LAW_RULES
 

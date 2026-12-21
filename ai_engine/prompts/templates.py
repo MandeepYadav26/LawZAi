@@ -22,14 +22,27 @@ STRICT SAFETY RULES:
 5. Use clear formatting with short paragraphs, **bold key statutes/penalties**, and bullet points so any citizen can understand quickly.
 """
 
+_INTENT_INSTRUCTIONS: dict[str, str] = {
+    "penalty": "Lead immediately with the exact penalty / fine / imprisonment (first and repeat offence if present), then briefly explain the rule and exceptions.",
+    "rights": "Lead with the citizen's legal rights and protections, then list the governing statute, remedy, and key Supreme Court safeguards.",
+    "procedure": "Present clear step-by-step actions a citizen should take based strictly on the retrieved provisions, followed by applicable authorities and timelines.",
+    "exceptions": "Lead directly with the exceptions, exemptions, or statutory conditions under which the rule or penalty does not apply.",
+    "state_rules": "Highlight jurisdiction / state-specific variations upfront and clearly distinguish central baseline provisions from state notifications.",
+    "comparison": "Briefly compare the old/legacy provision and the current applicable statute clearly using only facts in the context.",
+    "definition": "Give a crisp plain-English definition first, followed by the governing section and practical effect.",
+    "general": "Write a clear, structured plain-English legal answer grounded strictly in the sources above.",
+}
+
 
 def build_rag_prompt(
     user_query: str,
     normalized_query: str,
     results: Sequence[RetrievalResult],
     conversation_history: Sequence[dict[str, str]] | None = None,
+    intent: str = "general",
+    cross_category_note: str = "",
 ) -> str:
-    """Format retrieved legal chunks and optional recent history into a grounded LLM prompt."""
+    """Format retrieved legal chunks, intent guidance, and optional history into a grounded LLM prompt."""
     context_blocks: list[str] = []
     for idx, hit in enumerate(results, start=1):
         meta = hit.metadata
@@ -62,12 +75,17 @@ def build_rag_prompt(
         if recent_turns:
             history_block = "Recent Conversation Context:\n" + "\n".join(recent_turns) + "\n\n"
 
+    intent_guide = _INTENT_INSTRUCTIONS.get(intent, _INTENT_INSTRUCTIONS["general"])
+    cross_note = f"\nCross-Category Context: {cross_category_note}\n" if cross_category_note else ""
     joined_context = "\n\n---\n\n".join(context_blocks)
     return (
         f"{SYSTEM_PROMPT}\n\n"
         f"{history_block}"
         f"User Query: {user_query}\n"
-        f"Normalized Query: {normalized_query}\n\n"
+        f"Normalized Query: {normalized_query}\n"
+        f"Detected Intent: {intent}\n"
+        f"Answer Focus: {intent_guide}\n"
+        f"{cross_note}\n"
         f"Retrieved Legal Context:\n{joined_context}\n\n"
-        "Write a clear, structured plain-English legal answer grounded strictly in the sources above."
+        f"{intent_guide}"
     )

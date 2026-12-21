@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import math
 import os
 import re
 from collections.abc import Sequence
@@ -18,21 +19,19 @@ from ai_engine.embeddings.embedder import BaseEmbedder, create_embedder
 from ai_engine.prompts.templates import LEGAL_DISCLAIMER, build_rag_prompt
 from ai_engine.retrieval.retriever import HybridLegalRetriever, RetrievalResult
 from ai_engine.text_processing.processor import (
+    LEGAL_STOPWORDS,
     chunk_legal_document,
+    detect_query_intent,
+    extract_statute_refs,
     normalize_hinglish_query,
+    normalize_typos,
+    stem_token,
 )
 from ai_engine.vector_store.store import VectorStore
 
 _TOKEN_RE = re.compile(r"[a-z0-9]+")
-_SUGGESTION_STOPWORDS = frozenset(
-    {
-        "a", "an", "and", "are", "as", "at", "be", "by", "can", "do", "does",
-        "for", "from", "get", "how", "i", "if", "in", "is", "it", "law", "laws",
-        "me", "my", "no", "not", "of", "on", "or", "pe", "rule", "rules", "tell",
-        "that", "the", "this", "to", "under", "what", "when", "where", "which",
-        "who", "why", "with", "you", "your", "hai", "kya", "kitna", "ka", "ke",
-        "ki", "ko", "mein", "par", "se", "about", "explain", "india", "indian",
-    }
+_SUGGESTION_STOPWORDS = LEGAL_STOPWORDS | frozenset(
+    {"explain", "india", "indian", "law", "laws", "rule", "rules"}
 )
 
 _FOLLOW_UP_TRIGGERS = (
@@ -81,6 +80,8 @@ class RAGResponse:
     disclaimer: str = LEGAL_DISCLAIMER
     citations: list[dict[str, Any]] = field(default_factory=list)
     engine_mode: str = "deterministic_rag"
+    intent: str = "general"
+    confidence: float = 0.0
 
     def to_dict(self) -> dict[str, Any]:
         return {
@@ -103,6 +104,8 @@ class RAGResponse:
             "disclaimer": self.disclaimer,
             "citations": self.citations,
             "engine_mode": self.engine_mode,
+            "intent": self.intent,
+            "confidence": self.confidence,
         }
 
 
@@ -185,12 +188,18 @@ class LowZAIRAGPipeline:
         """Run query understanding, classification, retrieval, and grounded synthesis."""
         contextual_query = self._expand_with_history(query, conversation_history)
         normalized = normalize_hinglish_query(contextual_query)
+        intent = detect_query_intent(query)
         classification: QueryClassification = self.classifier.classify(normalized)
 
         target_jurisdiction = jurisdiction_override or classification.jurisdiction
-        target_module = module_override or (
-            classification.module if classification.module != "general" else None
-        )
+        # Allow cross-module retrieval automatically when the query spans Traffic + Indian Law
+        # (unless the caller explicitly pinned a module filter).
+        if module_override:
+            target_module: str | None = module_override
+        elif classification.cross_module or classification.module == "general":
+            target_module = None
+        else:
+            target_module = classification.module
 
         assert self.retriever is not None
         hits = self.retriever.retrieve(
@@ -202,6 +211,7 @@ class LowZAIRAGPipeline:
             jurisdiction=target_jurisdiction,
         )
 
+        # Fallback: relax module/category/vehicle filters if strictly scoped search came up empty
         if not hits and (target_module or category_override or vehicle_type_override):
             hits = self.retriever.retrieve(
                 normalized,
@@ -209,9 +219,36 @@ class LowZAIRAGPipeline:
                 jurisdiction=target_jurisdiction,
             )
 
+        # If a cross-module query was dominated by one module in top_k, pull the best hit
+        # from the opposite module if it genuinely matches so citizens see both laws together.
+        if (
+            hits
+            and classification.cross_module
+            and not module_override
+            and not category_override
+            and top_k >= 2
+        ):
+            represented_modules = {str(h.metadata.get("module")) for h in hits}
+            other_module = (
+                "indian_law" if classification.module == "traffic_law" else "traffic_law"
+            )
+            if other_module not in represented_modules:
+                extra_hits = self.retriever.retrieve(
+                    normalized,
+                    top_k=1,
+                    module_filter=other_module,
+                    jurisdiction=target_jurisdiction,
+                )
+                if extra_hits and extra_hits[0].combined_score >= 0.28:
+                    hits = sorted(
+                        [*hits[: top_k - 1], extra_hits[0]],
+                        key=lambda h: h.combined_score,
+                        reverse=True,
+                    )
+
         if not hits:
             return self._build_ungrounded_response(
-                query, normalized, classification, target_jurisdiction
+                query, normalized, classification, target_jurisdiction, intent=intent
             )
 
         return self._build_grounded_response(
@@ -221,6 +258,7 @@ class LowZAIRAGPipeline:
             target_jurisdiction,
             hits,
             conversation_history=conversation_history,
+            intent=intent,
         )
 
     def _analyze_and_suggest_questions(
@@ -230,18 +268,22 @@ class LowZAIRAGPipeline:
         classification: QueryClassification,
         max_suggestions: int = 5,
     ) -> list[str]:
-        """Analyze query terms against all indexed Indian laws to generate relevant questions."""
-        raw_tokens = _TOKEN_RE.findall(query.lower())
-        meaningful_tokens = [t for t in raw_tokens if t not in _SUGGESTION_STOPWORDS and len(t) >= 2]
+        """Analyze query terms (with typo & stem awareness) to generate relevant questions."""
+        fixed_query = normalize_typos(query.lower())
+        raw_tokens = _TOKEN_RE.findall(fixed_query)
+        meaningful_tokens = [
+            t for t in raw_tokens if t not in _SUGGESTION_STOPWORDS and len(t) >= 2
+        ]
         if not meaningful_tokens:
             return []
 
         norm_tokens = [
             t
-            for t in _TOKEN_RE.findall(normalized.lower())
+            for t in _TOKEN_RE.findall(normalize_typos(normalized.lower()))
             if t not in _SUGGESTION_STOPWORDS and len(t) >= 2
         ]
         search_terms = list(dict.fromkeys(meaningful_tokens + norm_tokens))
+        stemmed_search = {stem_token(t) for t in search_terms if len(t) >= 4}
 
         # Vector similarity boost (soft ranking even when below strict grounding threshold)
         sim_by_id: dict[str, float] = {}
@@ -288,6 +330,18 @@ class LowZAIRAGPipeline:
                     score += 1.2
                     direct_term_hit = True
 
+            # Stem fallback for longer words (e.g. "arrested" -> "arrest", "properties" -> "property")
+            if not direct_term_hit and stemmed_search:
+                high_stems = {
+                    stem_token(tok)
+                    for tok in _TOKEN_RE.findall(f"{topic_l} {category_l} {kw_l}")
+                    if len(tok) >= 4
+                }
+                stem_overlap = len(stemmed_search & high_stems)
+                if stem_overlap > 0:
+                    score += 2.6 * stem_overlap
+                    direct_term_hit = True
+
             if (
                 classification.category_slug
                 and doc.category_slug == classification.category_slug
@@ -332,10 +386,15 @@ class LowZAIRAGPipeline:
         normalized: str,
         classification: QueryClassification,
         jurisdiction: str,
+        intent: str = "general",
     ) -> RAGResponse:
-        raw_tokens = _TOKEN_RE.findall(query.lower())
-        meaningful_tokens = [t for t in raw_tokens if t not in _SUGGESTION_STOPWORDS and len(t) >= 2]
-        is_broad_keyword_query = 1 <= len(meaningful_tokens) <= 2
+        fixed_lower = normalize_typos(query.lower())
+        raw_tokens = _TOKEN_RE.findall(fixed_lower)
+        meaningful_tokens = [
+            t for t in raw_tokens if t not in _SUGGESTION_STOPWORDS and len(t) >= 2
+        ]
+        has_statute = bool(extract_statute_refs(fixed_lower))
+        is_broad_keyword_query = 1 <= len(meaningful_tokens) <= 2 and not has_statute
 
         related_questions = (
             self._analyze_and_suggest_questions(query, normalized, classification)
@@ -365,6 +424,8 @@ class LowZAIRAGPipeline:
                 ],
                 follow_up_suggestions=related_questions,
                 engine_mode="topic_suggestions",
+                intent=intent,
+                confidence=0.0,
             )
 
         return RAGResponse(
@@ -392,6 +453,8 @@ class LowZAIRAGPipeline:
                 "What is the penalty for driving without PUC or insurance?",
             ],
             engine_mode="uncertainty_fallback",
+            intent=intent,
+            confidence=0.0,
         )
 
     def _build_follow_ups(
@@ -411,7 +474,7 @@ class LowZAIRAGPipeline:
         # If query is a short/broad keyword, also surface related Indian law questions
         meaningful = [
             t
-            for t in _TOKEN_RE.findall(query.lower())
+            for t in _TOKEN_RE.findall(normalize_typos(query.lower()))
             if t not in _SUGGESTION_STOPWORDS and len(t) >= 2
         ]
         if len(meaningful) <= 2 and classification is not None:
@@ -439,6 +502,7 @@ class LowZAIRAGPipeline:
         jurisdiction: str,
         hits: list[RetrievalResult],
         conversation_history: Sequence[dict[str, str]] | None = None,
+        intent: str = "general",
     ) -> RAGResponse:
         applicable_law: list[str] = []
         provisions: list[str] = []
@@ -505,12 +569,31 @@ class LowZAIRAGPipeline:
             )
 
         primary = hits[0].metadata
+        cross_note = ""
+        distinct_modules = {str(h.metadata.get("module")) for h in hits}
+        if len(distinct_modules) > 1:
+            cross_note = (
+                "This query spans multiple Indian legal domains (both Traffic Law and General/Criminal Law). "
+                "Briefly cover each applicable provision separately."
+            )
+
         summary_text, engine_mode = self._generate_answer_text(
-            query, normalized, hits, primary, conversation_history=conversation_history
+            query,
+            normalized,
+            hits,
+            primary,
+            conversation_history=conversation_history,
+            intent=intent,
+            cross_category_note=cross_note,
         )
 
         detected_module = str(primary.get("module") or classification.module)
         detected_category = str(primary.get("category") or classification.category)
+        # Smoothly calibrate hybrid combined_score into [0.25, 0.98] without pinning at 0.99
+        confidence = round(
+            min(0.98, max(0.25, 1.0 - math.exp(-1.75 * hits[0].combined_score))),
+            2,
+        )
 
         return RAGResponse(
             query=query,
@@ -536,6 +619,8 @@ class LowZAIRAGPipeline:
             last_verified=max(verified_dates) if verified_dates else None,
             citations=citations,
             engine_mode=engine_mode,
+            intent=intent,
+            confidence=confidence,
         )
 
     def _generate_answer_text(
@@ -545,6 +630,8 @@ class LowZAIRAGPipeline:
         hits: list[RetrievalResult],
         primary: dict[str, Any],
         conversation_history: Sequence[dict[str, str]] | None = None,
+        intent: str = "general",
+        cross_category_note: str = "",
     ) -> tuple[str, str]:
         if self.gemini_api_key and not self.gemini_api_key.startswith("replace-"):
             prompt = build_rag_prompt(
@@ -552,6 +639,8 @@ class LowZAIRAGPipeline:
                 normalized,
                 hits,
                 conversation_history=conversation_history,
+                intent=intent,
+                cross_category_note=cross_category_note,
             )
             try:
                 from google import genai
@@ -578,28 +667,37 @@ class LowZAIRAGPipeline:
                 except Exception:
                     pass
 
-        # Rich, formatted, strictly-grounded deterministic synthesis
+        # Intent-aware, strictly-grounded deterministic markdown synthesis
         act = str(primary.get("act") or "")
         sec = str(primary.get("section") or "")
         summary = str(primary.get("summary") or primary.get("legal_text") or "")
 
         blocks = [f"**{act} — {sec}**\n{summary}"]
-        bullets: list[str] = []
+        bullet_items: dict[str, str] = {}
 
         penalties = primary.get("penalties") or {}
         if penalties.get("first_offense"):
-            bullets.append(f"- **Penalty / Legal Effect:** {penalties['first_offense']}")
+            bullet_items["penalty"] = f"- **Penalty / Legal Effect:** {penalties['first_offense']}"
         if penalties.get("subsequent_offense") not in (None, "", "N/A"):
-            bullets.append(f"- **Subsequent Offence:** {penalties['subsequent_offense']}")
+            bullet_items["subsequent"] = f"- **Subsequent Offence:** {penalties['subsequent_offense']}"
         if primary.get("judgments"):
-            bullets.append(f"- **Supreme Court Ruling:** {'; '.join(primary['judgments'])}")
+            bullet_items["judgments"] = f"- **Supreme Court Ruling:** {'; '.join(primary['judgments'])}"
         if primary.get("exceptions"):
-            bullets.append(f"- **Exceptions:** {primary['exceptions']}")
+            bullet_items["exceptions"] = f"- **Exceptions:** {primary['exceptions']}"
         if primary.get("state_specific_rules"):
-            bullets.append(f"- **Jurisdiction / State Note:** {primary['state_specific_rules']}")
+            bullet_items["state"] = f"- **Jurisdiction / State Note:** {primary['state_specific_rules']}"
 
-        if bullets:
-            blocks.append("\n".join(bullets))
+        # Prioritize the bullet the user actually asked about
+        intent_order = {
+            "exceptions": ("exceptions", "penalty", "subsequent", "judgments", "state"),
+            "state_rules": ("state", "penalty", "subsequent", "exceptions", "judgments"),
+            "rights": ("judgments", "exceptions", "penalty", "subsequent", "state"),
+            "penalty": ("penalty", "subsequent", "exceptions", "judgments", "state"),
+        }.get(intent, ("penalty", "subsequent", "judgments", "exceptions", "state"))
+
+        ordered_bullets = [bullet_items[key] for key in intent_order if key in bullet_items]
+        if ordered_bullets:
+            blocks.append("\n".join(ordered_bullets))
 
         if len(hits) > 1:
             related = [
@@ -608,6 +706,11 @@ class LowZAIRAGPipeline:
                 if h.metadata.get("id") != primary.get("id")
             ]
             if related:
-                blocks.append(f"**Related Provisions Retrieved:** {', '.join(related)}")
+                label = (
+                    "**Additional Applicable Laws (Cross-Category):**"
+                    if cross_category_note
+                    else "**Related Provisions Retrieved:**"
+                )
+                blocks.append(f"{label} {', '.join(related)}")
 
         return "\n\n".join(blocks), "deterministic_rag"

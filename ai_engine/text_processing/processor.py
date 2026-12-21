@@ -1,59 +1,195 @@
-"""Legal text cleaning, section extraction, Hinglish normalization, and chunking."""
+"""Legal text cleaning, section extraction, Hinglish/typo normalization, stemming, and chunking."""
 
 from __future__ import annotations
 
 import re
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
-from ai_engine.document_loader.loader import LegalDocument
+if TYPE_CHECKING:
+    from ai_engine.document_loader.loader import LegalDocument
 
-# Map common Hindi / Hinglish & legacy IPC/CrPC/IEA terms to canonical Indian legal search terms
+# Shared grammatical/conversational stopwords (English + Hinglish fillers).
+# Intentionally keeps legal intent terms like "fine", "penalty", "section", "rule", "article".
+LEGAL_STOPWORDS: frozenset[str] = frozenset(
+    {
+        "a", "about", "am", "an", "and", "any", "are", "as", "at", "be", "been",
+        "being", "by", "can", "could", "did", "do", "does", "for", "from", "get",
+        "got", "had", "has", "have", "he", "her", "here", "him", "his", "how",
+        "i", "if", "in", "into", "is", "it", "its", "just", "know", "like", "me",
+        "more", "my", "need", "no", "not", "of", "on", "or", "our", "please",
+        "say", "says", "she", "should", "so", "some", "tell", "than", "that",
+        "the", "their", "them", "then", "there", "these", "they", "this", "to",
+        "under", "us", "very", "want", "was", "we", "were", "what", "when",
+        "where", "which", "who", "why", "will", "with", "would", "you", "your",
+        # Hinglish conversational particles
+        "batao", "bataiye", "hai", "hain", "ho", "hota", "hoti", "ka", "kab",
+        "kaise", "ke", "ki", "kitna", "kitni", "ko", "kya", "kyun", "mein",
+        "mera", "mere", "meri", "par", "pe", "se", "wala", "wali",
+    }
+)
+
+# Common Indian citizen typos / spelling variants (single-token exact replacements)
+TYPO_CORRECTION_MAP: dict[str, str] = {
+    "helmut": "helmet",
+    "helmat": "helmet",
+    "helment": "helmet",
+    "insurence": "insurance",
+    "insuranse": "insurance",
+    "insurans": "insurance",
+    "license": "licence",
+    "licens": "licence",
+    "lisence": "licence",
+    "lisense": "licence",
+    "divorse": "divorce",
+    "divorsed": "divorce",
+    "divorsees": "divorce",
+    "cheq": "cheque",
+    "cheqe": "cheque",
+    "chalan": "challan",
+    "chalaan": "challan",
+    "penality": "penalty",
+    "penelty": "penalty",
+    "advocat": "advocate",
+    "polic": "police",
+    "accidnt": "accident",
+    "axident": "accident",
+    "blak": "black",
+    "flim": "film",
+    "windiow": "window",
+    "windos": "windows",
+    "securty": "security",
+    "compalint": "complaint",
+    "complain": "complaint",
+    "goverment": "government",
+    "govt": "government",
+    "marrige": "marriage",
+    "marraige": "marriage",
+    "maintanance": "maintenance",
+    "maintanence": "maintenance",
+    "gratuty": "gratuity",
+    "gratuaty": "gratuity",
+    "maternit": "maternity",
+    "cybar": "cyber",
+    "drunck": "drunk",
+    "drunken": "drunk",
+    "overseed": "overspeed",
+    "silensor": "silencer",
+    "exaust": "exhaust",
+    "digiloker": "digilocker",
+    "mparivahan": "mparivahan",
+    "parivahan": "mparivahan",
+    "guilty": "offence",
+    "offense": "offence",
+    "offenses": "offences",
+    "harasment": "harassment",
+    "harrasment": "harassment",
+    "defamaton": "defamation",
+    "propety": "property",
+    "propery": "property",
+    "tenent": "tenant",
+    "salery": "salary",
+    "alimony": "alimony",
+    "seetbelt": "seatbelt",
+    "tinting": "tinted",
+    "tints": "tinted",
+    "tint": "tinted",
+}
+
+# Map common Hindi / Hinglish, synonym & legacy IPC/CrPC/IEA terms to canonical Indian legal search terms
 HINGLISH_TERM_MAP: dict[str, str] = {
     "bina helmet": "without helmet protective headgear section 194D",
     "helmet nahi": "without helmet protective headgear section 194D",
     "kaali film": "black film tinted glass window CMVR rule 100",
     "kali film": "black film tinted glass window CMVR rule 100",
     "black film": "black film tinted glass sun control film CMVR rule 100",
+    "sun film": "black film tinted glass sun control film CMVR rule 100",
     "tinted glass": "tinted glass black film CMVR rule 100",
     "bina licence": "driving without licence section 181",
     "bina license": "driving without licence section 181",
     "bina insurance": "driving without insurance section 196",
     "bina puc": "without PUC pollution control CMVR rule 115 section 190(2)",
+    "bina seat belt": "without seatbelt seat belt section 194B",
+    "bina seatbelt": "without seatbelt seat belt section 194B",
+    "seatbelt nahi": "without seatbelt seat belt section 194B",
     "teen sawari": "triple riding two wheeler overloading section 194C",
+    "triple seat": "triple riding two wheeler section 194C",
     "daaru": "drunk driving alcohol blood limit section 185",
     "sharab": "drunk driving alcohol blood limit section 185",
     "nasha": "driving under influence drugs alcohol section 185",
+    "drink and drive": "drunk driving alcohol blood limit section 185",
     "galat side": "wrong side driving dangerous driving section 184",
+    "wrong way": "wrong side driving dangerous driving section 184",
     "lal batti": "red light jumping traffic signal section 184",
+    "signal jump": "red light jumping traffic signal section 184",
     "tez chalana": "overspeeding speed limit section 183",
+    "over speed": "overspeeding speed limit section 183",
     "challan": "traffic penalty fine motor vehicles act",
     "chalan": "traffic penalty fine motor vehicles act",
     "silencer": "modified exhaust noise pollution section 190(2)",
     "pataka": "modified exhaust silencer noise pollution section 190(2)",
+    "loud horn": "pressure horn noise pollution modified vehicle section 190(2)",
+    "pressure horn": "pressure horn noise pollution section 190(2)",
+    "fancy plate": "fancy number plate HSRP CMVR rule 50",
+    "number plate nahi": "missing fancy number plate HSRP CMVR rule 50",
     "minor driving": "juvenile driving guardian liability section 199A 25000",
     "baccha drive": "juvenile driving guardian liability section 199A 25000",
+    "hit and run": "hit and run accident duty section 134 187 BNS 106",
+    "road accident": "accident duty good samaritan rash driving section 134A 184 BNS 281 106",
+    "accident death": "rash driving causing death negligence BNS section 106 281 MV Act 184",
     "towing": "wrong parking vehicle removal section 122 127 177A",
+    "gadi tow": "wrong parking vehicle removal towing section 122 127 177A",
     "no parking": "wrong parking section 122 127 177A",
     "dahej": "dowry prohibition act section 3 4",
     "gharelu hinsa": "domestic violence protection residence order PWDVA",
     "police complaint": "FIR Zero FIR e-FIR cognizable offence BNSS section 173",
+    "fir nahi likh": "refuse FIR Zero FIR e-FIR BNSS section 173",
     "giraftar": "arrest rights magistrate 24 hours article 22 BNSS section 35",
+    "jamanat": "bail anticipatory bail BNSS section 482",
     "chori": "theft BNS section 303",
+    "stolen": "theft BNS section 303",
+    "robbed": "robbery BNS section 309",
+    "snatched": "snatching BNS section 304",
     "dhamki": "criminal intimidation BNS section 351",
     "dhokha": "cheating fraud BNS section 318 cyber personation",
+    "online thagi": "cyber fraud online scam phishing IT Act section 66C 66D",
+    "otp fraud": "cyber fraud phishing identity theft IT Act section 66C 66D",
+    "upi fraud": "cyber fraud online scam IT Act banking rbi ombudsman",
+    "hatya": "murder BNS section 103",
+    "balatkar": "rape sexual assault BNS section 64",
+    "marpeet": "voluntarily causing hurt BNS section 115 117",
+    "salary nahi mili": "unpaid salary wages employment labour law",
+    "naukri se nikal": "wrongful termination employment labour law gratuity",
+    "kirayedar": "tenant lease notice transfer of property act section 106",
+    "makan malik": "landlord tenant lease eviction transfer of property act",
+    "builder delay": "RERA builder delay flat possession section 18",
+    "hospital laparwahi": "medical negligence hospital doctor jacob mathew",
+    "guzara bhatta": "maintenance alimony BNSS section 144",
+    "talaq": "divorce mutual consent HMA 13B muslim women act",
+    "kisan": "farmer agriculture PPVFR seed rights",
+    "check bounce": "cheque bounce dishonour section 138 NI Act",
     "498a": "BNS section 85 matrimonial cruelty Arnesh Kumar BNSS 35",
     "420": "BNS section 318 cheating fraud",
+    "420 ipc": "BNS section 318 cheating fraud",
     "482": "BNSS section 528 quash FIR inherent powers",
+    "482 crpc": "BNSS section 528 quash FIR inherent powers",
     "65b": "BSA section 63 electronic evidence certificate",
     "154 crpc": "BNSS section 173 FIR Zero FIR",
     "125 crpc": "BNSS section 144 maintenance",
     "279 ipc": "BNS section 281 rash driving",
     "304a": "BNS section 106 negligence death",
+    "304a ipc": "BNS section 106 negligence death",
+    "379 ipc": "BNS section 303 theft",
+    "375 ipc": "BNS section 63 64 rape",
+    "354d": "stalking BNS section 78",
+    "506 ipc": "criminal intimidation BNS section 351",
+    "499 ipc": "defamation BNS section 356",
+    "500 ipc": "defamation BNS section 356",
     "zameen": "property sale registration land acquisition RFCTLARR",
     "muawza": "land acquisition compensation solatium RFCTLARR",
     "whatsapp proof": "BSA section 63 electronic evidence digital records",
     "nakli": "impersonation copyright infringement",
     "302": "murder BNS section 103",
+    "302 ipc": "murder BNS section 103",
     "307": "attempt to murder BNS section 109",
     "323": "voluntarily causing hurt BNS section 115",
     "325": "grievous hurt BNS section 117",
@@ -75,9 +211,65 @@ HINGLISH_TERM_MAP: dict[str, str] = {
     "divyang": "rpwd disability quota 4 percent 5 percent",
 }
 
+_TOKEN_RE = re.compile(r"[a-z0-9]+")
+
 _SECTION_PATTERN = re.compile(
     r"(?:^|\n)\s*(?:Section|Sec\.?|Rule|Article)\s+(\d+[A-Za-z]*(?:\(\d+\))?)\s*[:.\-–]?\s*([^\n]+)",
     re.IGNORECASE,
+)
+
+# Extracts statutory references such as "Section 138", "194D", "CMVR Rule 100", "Article 21", "BNS 304"
+_EXPLICIT_STATUTE_RE = re.compile(
+    r"\b(?:section|sec\.?|article|art\.?|rule|bns|bnss|bsa|ipc|crpc|cmvr|tpa|mv\s*act|ni\s*act|it\s*act)\s*"
+    r"(\d{1,3}[a-z]?(?:\(\d+\))?)\b",
+    re.IGNORECASE,
+)
+_ACT_QUALIFIED_RE = re.compile(
+    r"\b(bns|bnss|bsa|ipc|crpc|cmvr|tpa|article|art\.?|rule|motor\s+vehicles|mv\s+act|negotiable\s+instruments|ni\s+act|information\s+technology|it\s+act|income[- ]tax|hindu\s+marriage|hma|rte|sarfaesi|transfer\s+of\s+property|senior\s+citizens)\b"
+    r"[^.;\n]{0,40}?\b(\d{1,3}[a-z]?)(?:\(\d+\))?\b",
+    re.IGNORECASE,
+)
+_ACT_FAMILY_MAP: dict[str, str] = {
+    "bns": "bns",
+    "bnss": "bnss",
+    "bsa": "bsa",
+    "ipc": "ipc",
+    "crpc": "crpc",
+    "cmvr": "cmvr",
+    "rule": "rule",
+    "tpa": "tpa",
+    "transfer of property": "tpa",
+    "article": "art",
+    "art": "art",
+    "art.": "art",
+    "motor vehicles": "mv",
+    "mv act": "mv",
+    "negotiable instruments": "ni",
+    "ni act": "ni",
+    "information technology": "it",
+    "it act": "it",
+    "income tax": "itax",
+    "income-tax": "itax",
+    "hindu marriage": "hma",
+    "hma": "hma",
+    "rte": "rte",
+    "sarfaesi": "sarfaesi",
+    "senior citizens": "senior",
+}
+_STANDALONE_STATUTE_CODE_RE = re.compile(
+    r"\b(\d{2,3}[a-z]|194[a-f]|66[a-f]|67[ab]|13b|234f|199a|177a|134a|498a|304a|354d)\b",
+    re.IGNORECASE,
+)
+_EXPLICIT_RULE_RE = re.compile(r"\brule\s+(\d{1,3}[a-z]?)\b", re.IGNORECASE)
+_EXPLICIT_ARTICLE_RE = re.compile(r"\b(?:article|art\.?)\s+(\d{1,3}[a-z]?)\b", re.IGNORECASE)
+
+_INTENT_PATTERNS: tuple[tuple[str, tuple[str, ...]], ...] = (
+    ("exceptions", ("exception", "exceptions", "exempt", "exempted", "exemption", "allowed if", "when legal")),
+    ("state_rules", ("state rule", "state specific", "state-specific", "in delhi", "in maharashtra", "in karnataka", "in up", "in tamil nadu", "in mumbai", "in bengaluru", "in gujarat", "in rajasthan", "in haryana", "in punjab", "in kerala", "in telangana", "which state")),
+    ("procedure", ("how to", "procedure", "process", "file", "register", "apply", "steps", "kaise kare", "complaint kaise", "claim", "where to report")),
+    ("rights", ("my rights", "legal rights", "police rights", "arrest rights", "rights", "what are my", "can police", "can a", "can school", "can employer", "can bank", "can landlord", "is it legal", "am i eligible", "safeguard", "protection")),
+    ("penalty", ("fine", "penalty", "penalties", "challan", "chalan", "punishment", "jail", "imprisonment", "kitna", "how much", "late fee", "repeat offence", "subsequent")),
+    ("comparison", ("difference between", "vs", "versus", "compare", "old ipc", "replaced ipc", "new law")),
 )
 
 
@@ -87,6 +279,136 @@ def clean_legal_text(text: str) -> str:
     cleaned = re.sub(r"[ \t]+", " ", cleaned)
     cleaned = re.sub(r"\n{3,}", "\n\n", cleaned)
     return cleaned.strip()
+
+
+def normalize_typos(text: str) -> str:
+    """Correct common Indian legal/traffic spelling mistakes without altering statutes."""
+    def _replace(match: re.Match[str]) -> str:
+        word = match.group(0)
+        return TYPO_CORRECTION_MAP.get(word.lower(), word)
+
+    return re.sub(r"\b[A-Za-z]{3,}\b", _replace, text)
+
+
+def stem_token(token: str) -> str:
+    """Lightweight deterministic stemmer tuned for English legal terms.
+
+    Preserves short words (<=3 chars) and statutory alphanumeric codes (e.g., 194d, 66c).
+    """
+    t = token.lower()
+    if len(t) <= 3 or any(ch.isdigit() for ch in t):
+        return t
+
+    # Handle -ies / -ied endings cleanly (penalties -> penalt, married -> marr)
+    if t.endswith("ies") and len(t) > 5:
+        return t[:-3] + "y"
+    if t.endswith("ied") and len(t) > 5:
+        return t[:-3] + "y"
+
+    # Ordered derivational / inflectional suffix stripping
+    for suffix, min_len in (
+        ("ational", 10),
+        ("ization", 10),
+        ("ication", 10),
+        ("ations", 9),
+        ("ation", 8),
+        ("ement", 8),
+        ("ments", 8),
+        ("ment", 7),
+        ("ness", 7),
+        ("able", 7),
+        ("ible", 7),
+        ("ities", 8),
+        ("ity", 6),
+        ("ing", 6),
+        ("ers", 6),
+        ("ies", 6),
+        ("ion", 6),
+    ):
+        if t.endswith(suffix) and len(t) >= min_len:
+            t = t[: -len(suffix)]
+            break
+    else:
+        if t.endswith("ed") and len(t) >= 5:
+            t = t[:-2]
+        elif t.endswith("es") and len(t) >= 5 and t[-3] in "sxzho":
+            t = t[:-2]
+        elif t.endswith("s") and len(t) >= 4 and not t.endswith(("ss", "us", "is")):
+            t = t[:-1]
+
+    # Collapse doubled trailing consonant after -ing/-ed (e.g., stopping -> stop)
+    if len(t) >= 4 and t[-1] == t[-2] and t[-1] not in "lsz":
+        t = t[:-1]
+
+    # Strip trailing silent 'e' only on longer stems (keeps "care"/"case" distinct from "car")
+    if len(t) >= 5 and t.endswith("e") and t[-2] not in "aeiou":
+        t = t[:-1]
+
+    return t
+
+
+def tokenize_legal(text: str, stem: bool = True, drop_stopwords: bool = True) -> list[str]:
+    """Tokenize legal text into normalized tokens (preserving statutory alphanumeric codes)."""
+    normalized = normalize_typos(text.lower())
+    raw_tokens = _TOKEN_RE.findall(normalized)
+    tokens: list[str] = []
+    for tok in raw_tokens:
+        if drop_stopwords and tok in LEGAL_STOPWORDS:
+            continue
+        if len(tok) < 2 and not tok.isdigit():
+            continue
+        tokens.append(stem_token(tok) if stem else tok)
+    return tokens
+
+
+def extract_statute_refs(text: str) -> list[str]:
+    """Extract canonical statutory codes (both bare and Act-qualified) from text."""
+    lowered = text.lower()
+    refs: set[str] = set()
+
+    for match in _EXPLICIT_RULE_RE.finditer(lowered):
+        refs.add(f"rule_{match.group(1)}")
+        refs.add(match.group(1))
+
+    for match in _EXPLICIT_ARTICLE_RE.finditer(lowered):
+        refs.add(f"article_{match.group(1)}")
+        refs.add(f"art_{match.group(1)}")
+        refs.add(match.group(1))
+
+    for match in _ACT_QUALIFIED_RE.finditer(lowered):
+        raw_fam = re.sub(r"\s+", " ", match.group(1).strip().lower())
+        family = _ACT_FAMILY_MAP.get(raw_fam)
+        code = match.group(2).lower()
+        if family:
+            refs.add(f"{family}_{code}")
+        refs.add(code)
+
+    for match in _EXPLICIT_STATUTE_RE.finditer(lowered):
+        code = match.group(1).lower()
+        refs.add(code)
+        base = re.sub(r"\(\d+\)$", "", code)
+        if base:
+            refs.add(base)
+
+    for match in _STANDALONE_STATUTE_CODE_RE.finditer(lowered):
+        code = match.group(1).lower()
+        refs.add(code)
+
+    return sorted(refs)
+
+
+def detect_query_intent(query: str) -> str:
+    """Detect the citizen's primary intent to tailor synthesis and prompt instructions."""
+    lowered = normalize_typos(query.lower())
+    for intent_name, triggers in _INTENT_PATTERNS:
+        if any(
+            re.search(rf"(?<![a-z0-9]){re.escape(trigger)}(?![a-z0-9])", lowered)
+            for trigger in triggers
+        ):
+            return intent_name
+    if re.search(r"\b(what is|define|meaning of|explain)\b", lowered):
+        return "definition"
+    return "general"
 
 
 def extract_sections_from_text(text: str) -> list[dict[str, str]]:
@@ -109,16 +431,20 @@ def extract_sections_from_text(text: str) -> list[dict[str, str]]:
 
 
 def normalize_hinglish_query(query: str) -> str:
-    """Expand colloquial Hindi/Hinglish and legacy IPC/CrPC/IEA terms into canonical keywords."""
+    """Fix common typos and expand Hindi/Hinglish/legacy IPC-CrPC-IEA terms into canonical keywords."""
     original = clean_legal_text(query)
-    lowered = original.lower()
+    typo_fixed = normalize_typos(original)
+    lowered = typo_fixed.lower()
     expansions: list[str] = []
+    if typo_fixed.lower() != original.lower():
+        expansions.append(typo_fixed)
     for phrase, canonical in HINGLISH_TERM_MAP.items():
         if re.search(rf"(?<![a-z0-9]){re.escape(phrase)}(?![a-z0-9])", lowered):
             expansions.append(canonical)
     if not expansions:
         return original
-    return f"{original} | {' '.join(expansions)}"
+    # Preserve unique canonical additions while keeping original user query intact
+    return f"{original} | {' '.join(dict.fromkeys(expansions))}"
 
 
 def _split_text_fallback(text: str, chunk_size: int, overlap: int) -> list[str]:

@@ -3,7 +3,9 @@
 from __future__ import annotations
 
 import re
-from dataclasses import dataclass
+from dataclasses import dataclass, field
+
+from ai_engine.text_processing.processor import normalize_typos
 
 
 @dataclass
@@ -16,44 +18,47 @@ class QueryClassification:
     jurisdiction: str
     vehicle_type: str | None
     confidence: float
+    secondary_categories: list[str] = field(default_factory=list)
+    cross_module: bool = False
 
 
 TRAFFIC_CATEGORY_RULES: list[tuple[str, str, tuple[str, ...]]] = [
-    ("Helmet & Safety", "helmet-safety", ("helmet", "headgear", "pillion", "bina helmet", "turban", "child helmet", "safety harness", "cmvr 138")),
-    ("Glass & Visibility", "glass-visibility", ("black film", "tinted", "sun control", "curtain", "kaali film", "kali film", "windshield", "vlt")),
-    ("Number Plates", "number-plates", ("hsrp", "number plate", "fancy plate", "registration plate", "fuel sticker")),
-    ("Vehicle Modifications", "vehicle-modifications", ("exhaust", "silencer", "horn", "headlight", "led", "suspension", "tyre", "modified", "modification")),
-    ("Driving Violations", "driving-violations", ("wrong side", "rash driving", "overspeed", "speed", "drunk", "alcohol", "daaru", "sharab", "galat side")),
-    ("Parking", "parking", ("parking", "no parking", "footpath", "towing", "tow away", "clamping")),
-    ("Traffic Signals", "traffic-signals", ("red light", "signal", "u-turn", "u turn", "lane", "lal batti", "179")),
-    ("Vehicle Documents", "vehicle-documents", ("licence", "license", "dl", "rc", "bina rc", "section 192", "insurance", "digilocker", "mparivahan")),
-    ("Pollution", "pollution", ("smoke", "emission", "noise", "pollution", "puc", "cmvr 115")),
-    ("Motorcycle Rules", "motorcycle-rules", ("triple riding", "teen sawari", "motorcycle", "bike", "two wheeler")),
-    ("Car Rules", "car-rules", ("seat belt", "seatbelt", "car", "four wheeler")),
+    ("Helmet & Safety", "helmet-safety", ("helmet", "headgear", "pillion", "bina helmet", "turban", "child helmet", "safety harness", "cmvr 138", "194d")),
+    ("Glass & Visibility", "glass-visibility", ("black film", "tinted", "sun control", "sun film", "curtain", "kaali film", "kali film", "windshield", "vlt", "rule 100")),
+    ("Number Plates", "number-plates", ("hsrp", "number plate", "fancy plate", "registration plate", "fuel sticker", "rule 50")),
+    ("Vehicle Modifications", "vehicle-modifications", ("exhaust", "silencer", "horn", "pressure horn", "headlight", "led", "suspension", "tyre", "modified", "modification")),
+    ("Driving Violations", "driving-violations", ("wrong side", "wrong way", "rash driving", "overspeed", "overspeeding", "speed", "drunk", "drink and drive", "alcohol", "daaru", "sharab", "galat side", "183", "184", "185")),
+    ("Parking", "parking", ("parking", "no parking", "footpath", "towing", "tow away", "clamping", "122", "127", "177a")),
+    ("Traffic Signals", "traffic-signals", ("red light", "signal", "signal jump", "u-turn", "u turn", "lane", "lal batti", "179")),
+    ("Vehicle Documents", "vehicle-documents", ("licence", "license", "dl", "rc", "bina rc", "section 192", "section 181", "section 196", "insurance", "digilocker", "mparivahan")),
+    ("Pollution", "pollution", ("smoke", "emission", "noise", "pollution", "puc", "cmvr 115", "rule 115", "190")),
+    ("Motorcycle Rules", "motorcycle-rules", ("triple riding", "triple seat", "teen sawari", "motorcycle", "bike", "two wheeler", "194c")),
+    ("Car Rules", "car-rules", ("seat belt", "seatbelt", "car", "four wheeler", "194b")),
     ("Commercial Vehicles", "commercial-vehicles", ("commercial", "truck", "bus", "overload", "overloading", "extra tonne", "excess passengers", "fitness certificate", "goods vehicle", "permit", "section 194")),
-    ("Road Safety", "road-safety", ("mobile", "phone", "overtaking", "racing", "street racing", "section 189", "ambulance", "emergency vehicle", "good samaritan", "juvenile driving", "199a", "134a")),
+    ("Road Safety", "road-safety", ("mobile", "phone", "overtaking", "racing", "street racing", "section 189", "ambulance", "emergency vehicle", "194e", "194f", "good samaritan", "juvenile driving", "minor drives", "199a", "134a")),
+    ("Other Violations", "other-violations", ("hit and run", "accident duty", "section 134", "section 187", "traffic obstruction")),
 ]
 
 INDIAN_LAW_RULES: list[tuple[str, str, tuple[str, ...]]] = [
-    ("Criminal Laws", "criminal_laws", ("bns", "ipc", "murder", "302", "attempt to murder", "307", "organised crime", "snatching", "robbery", "ndps", "drugs", "arms act", "theft", "chori", "cheating", "420", "defamation", "intimidation", "dhamki", "negligence", "criminal", "section 281", "section 106", "section 303", "section 304", "section 309", "section 316", "section 318", "section 356", "section 85")),
-    ("Women's Rights", "womens_rights", ("domestic violence", "dowry", "dahej", "posh", "harassment", "women", "stridhan", "pwdva")),
+    ("Criminal Laws", "criminal_laws", ("bns", "ipc", "murder", "hatya", "302", "attempt to murder", "307", "organised crime", "snatching", "chain snatching", "robbery", "loot", "ndps", "drugs", "arms act", "theft", "chori", "cheating", "420", "defamation", "intimidation", "dhamki", "negligence", "accident death", "criminal", "stalking", "rape", "balatkar", "section 281", "section 106", "section 103", "section 109", "section 111", "section 115", "section 117", "section 64", "section 74", "section 78", "section 303", "section 304", "section 309", "section 316", "section 318", "section 351", "section 356", "section 85")),
+    ("Women's Rights", "womens_rights", ("domestic violence", "gharelu hinsa", "dowry", "dahej", "posh", "harassment", "women", "stridhan", "pwdva")),
     ("Men's Rights", "mens_rights", ("men's rights", "false fir", "498a", "arnesh kumar", "quash fir", "482 crpc", "bnss 528", "maintenance", "alimony", "arrest safeguard")),
-    ("Children's Rights", "childrens_rights", ("child", "pocso", "juvenile justice", "minor", "cwc", "jjb")),
-    ("Consumer Protection Laws", "consumer_laws", ("consumer", "defective", "refund", "ecommerce", "e-commerce", "service deficiency", "consumer complaint")),
-    ("Property & Land Laws", "property_laws", ("property sale", "registry", "registration act", "rera", "builder delay", "flat possession", "kabza", "illegal possession", "specific relief", "ancestral property", "hindu succession", "coparcenary", "land acquisition", "solatium", "rfctlarr", "tenant", "lease notice", "zameen")),
-    ("Cybercrime & IT Laws", "cyber_laws", ("cyber", "dpdp", "dpdpa", "data protection", "data breach", "66f", "csam", "section 79", "hack", "hacked", "hacking", "phishing", "online fraud", "identity theft", "impersonation", "fake profile", "password", "it act", "privacy", "otp scam")),
+    ("Children's Rights", "childrens_rights", ("child", "pocso", "juvenile justice", "child marriage", "bal vivah", "child labour", "bal majdoori", "cwc", "jjb")),
+    ("Consumer Protection Laws", "consumer_laws", ("consumer", "defective", "refund", "ecommerce", "e-commerce", "service deficiency", "consumer complaint", "fssai", "legal metrology", "mrp")),
+    ("Property & Land Laws", "property_laws", ("property sale", "registry", "registration act", "rera", "builder delay", "flat possession", "kabza", "illegal possession", "specific relief", "ancestral property", "hindu succession", "coparcenary", "land acquisition", "solatium", "rfctlarr", "tenant", "kirayedar", "landlord", "makan malik", "lease notice", "zameen")),
+    ("Cybercrime & IT Laws", "cyber_laws", ("cyber", "dpdp", "dpdpa", "data protection", "data breach", "66c", "66d", "66f", "67a", "67b", "csam", "section 79", "hack", "hacked", "hacking", "phishing", "online fraud", "online scam", "online thagi", "identity theft", "impersonation", "fake profile", "password", "it act", "privacy", "otp scam", "otp fraud")),
     ("Constitutional Rights", "constitutional_laws", ("constitution", "article 14", "article 19", "article 21", "article 22", "article 32", "article 226", "fundamental right", "writ", "habeas corpus", "mandamus")),
-    ("Employment & Labour Laws", "employment_laws", ("salary", "wages", "gratuity", "maternity leave", "26 weeks", "5 years", "pf", "termination", "labour", "employment")),
-    ("Banking & Financial Laws", "banking_laws", ("cheque bounce", "section 138", "sarfaesi", "npa", "rbi ombudsman", "bank", "loan", "rbi", "upi", "ni act")),
-    ("Marriage & Divorce Laws", "family_laws", ("marriage", "divorce", "mutual consent", "13b", "special marriage", "court marriage", "hindu marriage", "triple talaq", "senior citizen", "parents maintenance", "gift deed")),
+    ("Employment & Labour Laws", "employment_laws", ("salary", "unpaid salary", "wages", "gratuity", "maternity leave", "26 weeks", "5 years", "pf", "termination", "wrongful termination", "labour", "employment")),
+    ("Banking & Financial Laws", "banking_laws", ("cheque bounce", "cheque", "section 138", "sarfaesi", "npa", "rbi ombudsman", "bank", "loan", "rbi", "upi fraud", "ni act")),
+    ("Marriage & Divorce Laws", "family_laws", ("marriage", "divorce", "mutual consent", "13b", "special marriage", "court marriage", "hindu marriage", "triple talaq", "talaq", "senior citizen", "parents maintenance", "gift deed", "section 23")),
     ("Education Laws", "education_laws", ("education", "rte", "capitation fee", "school admission", "ews", "ragging", "college", "university")),
     ("Intellectual Property Laws", "intellectual_property", ("copyright", "trademark", "patent", "piracy", "intellectual property", "section 63")),
-    ("Business & Corporate Laws", "corporate_laws", ("companies act", "director duty", "csr", "msme", "45 days", "udyam", "llp", "contract breach", "startup")),
+    ("Business & Corporate Laws", "corporate_laws", ("companies act", "director duty", "csr", "msme", "45 days", "udyam", "llp", "contract breach", "startup", "competition act")),
     ("Taxation Laws", "taxation_laws", ("income tax", "itr", "234f", "gst", "cgst", "tds", "taxation")),
-    ("Environmental Laws", "environmental_laws", ("environment", "ngt", "spcb", "cpcb", "epa 1986", "waste")),
-    ("Medical & Healthcare Laws", "medical_laws", ("medical negligence", "hospital", "doctor", "jacob mathew", "mtp", "abortion", "24 weeks", "patient rights")),
-    ("Agricultural Laws", "agricultural_laws", ("farmer", "agriculture", "ppvfr", "seed rights", "msp", "apmc", "crop", "kisan")),
-    ("Police & Legal Procedures", "legal_procedures", ("fir", "zero fir", "efir", "e-fir", "bail", "anticipatory bail", "bnss 482", "crpc 438", "dk basu", "lok adalat", "nalsa", "free legal aid", "arrest", "police", "bnss", "crpc", "bsa", "electronic evidence", "whatsapp proof", "65b", "magistrate", "24 hours")),
+    ("Environmental Laws", "environmental_laws", ("environment", "ngt", "spcb", "cpcb", "epa 1986", "wildlife", "waste")),
+    ("Medical & Healthcare Laws", "medical_laws", ("medical negligence", "hospital", "doctor", "jacob mathew", "mtp", "abortion", "24 weeks", "mental healthcare", "pcpndt", "patient rights")),
+    ("Agricultural Laws", "agricultural_laws", ("farmer", "agriculture", "ppvfr", "seed rights", "msp", "apmc", "crop", "kisan", "forest rights")),
+    ("Police & Legal Procedures", "legal_procedures", ("fir", "zero fir", "efir", "e-fir", "bail", "jamanat", "anticipatory bail", "bnss 482", "crpc 438", "dk basu", "lok adalat", "nalsa", "free legal aid", "arrest", "giraftar", "police", "bnss", "crpc", "bsa", "electronic evidence", "whatsapp proof", "65b", "magistrate", "24 hours")),
     ("Government & Public Services", "government_services", ("rti", "right to information", "pio", "cpio", "cic", "public authority", "lokpal", "lokayukta", "rpwd", "disability quota", "divyang")),
 ]
 
@@ -87,7 +92,7 @@ class LegalQueryClassifier:
     """Rule + keyword classifier for fast, transparent LowZAI routing."""
 
     def classify(self, query: str) -> QueryClassification:
-        lowered = query.lower()
+        lowered = normalize_typos(query.lower())
 
         jurisdiction = "India"
         for kw, state_name in STATE_KEYWORDS.items():
@@ -96,17 +101,31 @@ class LegalQueryClassifier:
                 break
 
         vehicle_type: str | None = None
-        if any(w in lowered for w in ("bike", "motorcycle", "scooter", "two wheeler", "two-wheeler", "helmet", "triple riding", "teen sawari")):
+        if any(
+            re.search(rf"(?<![a-z0-9]){re.escape(w)}(?![a-z0-9])", lowered)
+            for w in ("bike", "motorcycle", "scooter", "two wheeler", "two-wheeler", "helmet", "triple riding", "teen sawari")
+        ):
             vehicle_type = "Two-Wheeler"
-        elif any(w in lowered for w in ("car", "four wheeler", "four-wheeler", "seat belt", "seatbelt", "black film", "tinted")):
+        elif any(
+            re.search(rf"(?<![a-z0-9]){re.escape(w)}(?![a-z0-9])", lowered)
+            for w in ("car", "four wheeler", "four-wheeler", "seat belt", "seatbelt", "black film", "tinted")
+        ):
             vehicle_type = "Four-Wheeler"
-        elif any(w in lowered for w in ("truck", "bus", "commercial", "transport", "permit")):
+        elif any(
+            re.search(rf"(?<![a-z0-9]){re.escape(w)}(?![a-z0-9])", lowered)
+            for w in ("truck", "bus", "commercial", "transport", "permit")
+        ):
             vehicle_type = "Commercial"
 
-        best_traffic = self._best_match(lowered, TRAFFIC_CATEGORY_RULES)
-        best_indian = self._best_match(lowered, INDIAN_LAW_RULES)
+        traffic_matches = self._ranked_matches(lowered, TRAFFIC_CATEGORY_RULES)
+        indian_matches = self._ranked_matches(lowered, INDIAN_LAW_RULES)
+
+        best_traffic = traffic_matches[0] if traffic_matches else ("", "", 0)
+        best_indian = indian_matches[0] if indian_matches else ("", "", 0)
+        cross_module = best_traffic[2] > 0 and best_indian[2] > 0
 
         if best_traffic[2] > 0 and best_traffic[2] >= best_indian[2]:
+            secondary = [m[0] for m in traffic_matches[1:2]] + [m[0] for m in indian_matches[:2]]
             return QueryClassification(
                 module="traffic_law",
                 category=best_traffic[0],
@@ -114,9 +133,12 @@ class LegalQueryClassifier:
                 jurisdiction=jurisdiction,
                 vehicle_type=vehicle_type,
                 confidence=min(0.95, 0.55 + 0.15 * best_traffic[2]),
+                secondary_categories=secondary,
+                cross_module=cross_module,
             )
 
         if best_indian[2] > 0:
+            secondary = [m[0] for m in indian_matches[1:2]] + [m[0] for m in traffic_matches[:2]]
             return QueryClassification(
                 module="indian_law",
                 category=best_indian[0],
@@ -124,6 +146,8 @@ class LegalQueryClassifier:
                 jurisdiction=jurisdiction,
                 vehicle_type=None,
                 confidence=min(0.95, 0.55 + 0.15 * best_indian[2]),
+                secondary_categories=secondary,
+                cross_module=cross_module,
             )
 
         return QueryClassification(
@@ -136,17 +160,18 @@ class LegalQueryClassifier:
         )
 
     @staticmethod
-    def _best_match(
+    def _ranked_matches(
         lowered_query: str,
         rules: list[tuple[str, str, tuple[str, ...]]],
-    ) -> tuple[str, str, int]:
-        best_name, best_slug, best_hits = "", "", 0
+    ) -> list[tuple[str, str, int]]:
+        matched: list[tuple[str, str, int]] = []
         for name, slug, keywords in rules:
             hits = sum(
                 1
                 for kw in keywords
                 if re.search(rf"(?<![a-z0-9]){re.escape(kw)}(?![a-z0-9])", lowered_query)
             )
-            if hits > best_hits:
-                best_name, best_slug, best_hits = name, slug, hits
-        return best_name, best_slug, best_hits
+            if hits > 0:
+                matched.append((name, slug, hits))
+        matched.sort(key=lambda item: item[2], reverse=True)
+        return matched

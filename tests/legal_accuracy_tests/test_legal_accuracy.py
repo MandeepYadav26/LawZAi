@@ -121,3 +121,53 @@ def test_out_of_scope_query_triggers_uncertainty_fallback(rag_pipeline: LowZAIRA
     assert res.engine_mode == "uncertainty_fallback"
     assert res.relevant_provisions == []
     assert res.applicable_penalties == []
+
+
+def test_typo_tolerance_and_exact_statute_targeting(rag_pipeline: LowZAIRAGPipeline):
+    helmut = rag_pipeline.answer("helmut fine on bike")
+    assert helmut.grounded is True
+    assert "194D" in helmut.relevant_provisions[0]
+    assert helmut.intent == "penalty"
+    assert 0.5 <= helmut.confidence <= 0.98
+
+    blak_flim = rag_pipeline.answer("blak flim windiow penalty")
+    assert blak_flim.grounded is True
+    assert "Rule 100" in blak_flim.relevant_provisions[0]
+
+    divorse = rag_pipeline.answer("divorse mutual consent")
+    assert divorse.grounded is True
+    assert "13B" in divorse.relevant_provisions[0]
+
+    exact_138 = rag_pipeline.answer("Section 138")
+    assert exact_138.grounded is True
+    assert "138" in exact_138.relevant_provisions[0]
+
+    exact_art21 = rag_pipeline.answer("Article 21")
+    assert exact_art21.grounded is True
+    assert "Article 21" in exact_art21.relevant_provisions[0]
+
+    exact_bns304 = rag_pipeline.answer("BNS 304")
+    assert exact_bns304.grounded is True
+    assert "304" in exact_bns304.relevant_provisions[0]
+
+
+def test_cross_category_no_statute_collision_and_inflected_suggestions(
+    rag_pipeline: LowZAIRAGPipeline,
+):
+    accident = rag_pipeline.answer("rash driving accident death")
+    assert accident.grounded is True
+    joined = " | ".join(accident.relevant_provisions)
+    assert "Section 281" in joined or "Section 106" in joined
+    assert "Section 184" in joined
+    # Must NOT suffer cross-Act collision with Transfer of Property Act Section 106
+    assert "Transfer of Property Act" not in joined
+
+    arrest_rights = rag_pipeline.answer("got arrested police rights")
+    assert arrest_rights.grounded is True
+    assert arrest_rights.intent == "rights"
+
+    for broad_word in ("arrested", "divorsed", "helmut"):
+        res = rag_pipeline.answer(broad_word)
+        assert res.grounded is False
+        assert res.engine_mode == "topic_suggestions"
+        assert len(res.follow_up_suggestions) >= 1

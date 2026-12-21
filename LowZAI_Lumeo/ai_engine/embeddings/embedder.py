@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import math
 import pickle
-import re
 from abc import ABC, abstractmethod
 from collections import Counter
 from collections.abc import Sequence
@@ -12,7 +11,7 @@ from pathlib import Path
 
 import numpy as np
 
-_TOKEN_RE = re.compile(r"[a-z0-9]+")
+from ai_engine.text_processing.processor import extract_statute_refs, tokenize_legal
 
 
 class BaseEmbedder(ABC):
@@ -34,11 +33,16 @@ class BaseEmbedder(ABC):
 
 
 class TfidfEmbedder(BaseEmbedder):
-    """Lightweight deterministic L2-normalized TF-IDF embedder (unigrams + bigrams)."""
+    """Lightweight deterministic L2-normalized TF-IDF embedder.
+
+    Uses stopword-filtered, stemmed legal unigrams + bigrams plus canonical
+    statutory tokens (e.g. rule_100, 194d, 138) so morphological variants and
+    section-targeted queries match reliably with zero heavy ML dependencies.
+    """
 
     backend_name = "tfidf"
 
-    def __init__(self, max_features: int = 4096) -> None:
+    def __init__(self, max_features: int = 6144) -> None:
         self.max_features = max_features
         self.vocab: dict[str, int] = {}
         self.idf: np.ndarray = np.empty(0, dtype=np.float32)
@@ -46,9 +50,18 @@ class TfidfEmbedder(BaseEmbedder):
 
     @staticmethod
     def _tokenize(text: str) -> list[str]:
-        tokens = _TOKEN_RE.findall(text.lower())
+        tokens = tokenize_legal(text, stem=True, drop_stopwords=True)
         bigrams = [f"{tokens[i]} {tokens[i + 1]}" for i in range(len(tokens) - 1)]
-        return tokens + bigrams
+        statute_tokens = [f"__stat_{ref}" for ref in extract_statute_refs(text)]
+        return tokens + bigrams + statute_tokens
+
+    def get_vocabulary_terms(self) -> list[str]:
+        """Return raw unigram terms learned during fit (used for typo tolerance)."""
+        return [
+            term
+            for term in self.vocab
+            if " " not in term and not term.startswith("__stat_")
+        ]
 
     def fit(self, texts: Sequence[str]) -> None:
         if not texts:
@@ -72,8 +85,12 @@ class TfidfEmbedder(BaseEmbedder):
         counts = Counter(self._tokenize(text))
         for term, tf in counts.items():
             idx = self.vocab.get(term)
-            if idx is not None:
-                vec[idx] = (1.0 + math.log(tf)) * self.idf[idx]
+            if idx is None:
+                continue
+            weight = (1.0 + math.log(tf)) * self.idf[idx]
+            if term.startswith("__stat_"):
+                weight *= 1.35
+            vec[idx] = weight
         norm = float(np.linalg.norm(vec))
         if norm > 0.0:
             vec /= norm
