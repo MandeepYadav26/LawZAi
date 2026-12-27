@@ -181,11 +181,15 @@ HINGLISH_TERM_MAP: dict[str, str] = {
     "498a": "BNS section 85 matrimonial cruelty Arnesh Kumar BNSS 35",
     "420": "BNS section 318 cheating fraud",
     "420 ipc": "BNS section 318 cheating fraud",
-    "482": "BNSS section 528 quash FIR inherent powers",
+    "ipc 420": "BNS section 318 cheating fraud",
     "482 crpc": "BNSS section 528 quash FIR inherent powers",
+    "crpc 482": "BNSS section 528 quash FIR inherent powers",
+    "bnss 482": "anticipatory bail BNSS section 482",
     "65b": "BSA section 63 electronic evidence certificate",
     "154 crpc": "BNSS section 173 FIR Zero FIR",
+    "crpc 154": "BNSS section 173 FIR Zero FIR",
     "125 crpc": "BNSS section 144 maintenance",
+    "crpc 125": "BNSS section 144 maintenance",
     "279 ipc": "BNS section 281 rash driving",
     "304a": "BNS section 106 negligence death",
     "304a ipc": "BNS section 106 negligence death",
@@ -198,6 +202,16 @@ HINGLISH_TERM_MAP: dict[str, str] = {
     "zameen": "property sale registration land acquisition RFCTLARR",
     "muawza": "land acquisition compensation solatium RFCTLARR",
     "whatsapp proof": "BSA section 63 electronic evidence digital records",
+    "whatsapp chat": "BSA section 63 electronic evidence digital records",
+    "whatsapp": "BSA section 63 electronic evidence digital records",
+    "call recording": "BSA section 63 electronic evidence digital records",
+    "screenshot": "BSA section 63 electronic evidence digital records",
+    "cctv": "BSA section 63 electronic evidence digital records",
+    "email proof": "BSA section 63 electronic evidence digital records",
+    "echallan": "traffic penalty fine motor vehicles act",
+    "e-challan": "traffic penalty fine motor vehicles act",
+    "saza": "punishment penalty imprisonment",
+    "kanoon": "indian law act",
     "nakli": "impersonation copyright infringement",
     "302": "murder BNS section 103",
     "302 ipc": "murder BNS section 103",
@@ -209,6 +223,7 @@ HINGLISH_TERM_MAP: dict[str, str] = {
     "406": "criminal breach of trust BNS section 316",
     "438": "anticipatory bail BNSS section 482",
     "438 crpc": "anticipatory bail BNSS section 482",
+    "crpc 438": "anticipatory bail BNSS section 482",
     "kabza": "illegal possession forcible eviction specific relief act section 6",
     "bal vivah": "child marriage prohibition act",
     "bal majdoori": "child labour prohibition act",
@@ -270,11 +285,14 @@ _EXPLICIT_STATUTE_RE = re.compile(
     r"(\d{1,3}[a-z]?(?:\(\d+\))?)\b",
     re.IGNORECASE,
 )
-_ACT_QUALIFIED_RE = re.compile(
-    r"\b(bns|bnss|bsa|ipc|crpc|cmvr|tpa|article|art\.?|rule|motor\s+vehicles|mv\s+act|negotiable\s+instruments|ni\s+act|information\s+technology|it\s+act|income[- ]tax|hindu\s+marriage|hma|rte|sarfaesi|transfer\s+of\s+property|senior\s+citizens)\b"
-    r"[^.;\n]{0,40}?\b(\d{1,3}[a-z]?)(?:\(\d+\))?\b",
+_ACT_QUALIFIED_LIST_RE = re.compile(
+    r"\b(bns|bnss|bsa|ipc|crpc|cmvr|tpa|articles?|art\.?|rules?|motor\s+vehicles(?:\s+act)?|mv\s+act|negotiable\s+instruments(?:\s+act)?|ni\s+act|information\s+technology(?:\s+act)?|it\s+act|income[- ]tax(?:\s+act)?|hindu\s+marriage(?:\s+act)?|hma|rte|sarfaesi|transfer\s+of\s+property(?:\s+act)?|senior\s+citizens)\b"
+    r"(?:\s*,?\s*\d{4})?"
+    r"(?:\s*(?:sections?|secs?\.?|rules?))?\s*"
+    r"(\d{1,3}[a-z]?(?:\(\d+\))?(?:\s*(?:,|&|and)\s*\d{1,3}[a-z]?(?:\(\d+\))?)*)\b",
     re.IGNORECASE,
 )
+_NUM_CODE_RE = re.compile(r"\b(\d{1,3}[a-z]?)(?:\(\d+\))?\b", re.IGNORECASE)
 _ACT_FAMILY_MAP: dict[str, str] = {
     "bns": "bns",
     "bnss": "bnss",
@@ -283,39 +301,74 @@ _ACT_FAMILY_MAP: dict[str, str] = {
     "crpc": "crpc",
     "cmvr": "cmvr",
     "rule": "rule",
+    "rules": "rule",
     "tpa": "tpa",
     "transfer of property": "tpa",
+    "transfer of property act": "tpa",
     "article": "art",
+    "articles": "art",
     "art": "art",
     "art.": "art",
     "motor vehicles": "mv",
+    "motor vehicles act": "mv",
     "mv act": "mv",
     "negotiable instruments": "ni",
+    "negotiable instruments act": "ni",
     "ni act": "ni",
     "information technology": "it",
+    "information technology act": "it",
     "it act": "it",
     "income tax": "itax",
     "income-tax": "itax",
+    "income tax act": "itax",
+    "income-tax act": "itax",
     "hindu marriage": "hma",
+    "hindu marriage act": "hma",
     "hma": "hma",
     "rte": "rte",
     "sarfaesi": "sarfaesi",
     "senior citizens": "senior",
 }
+FOREIGN_JURISDICTION_MAP: dict[str, str] = {
+    "united kingdom": "United Kingdom",
+    "uk": "United Kingdom",
+    "england": "United Kingdom",
+    "london": "United Kingdom",
+    "united states": "United States",
+    "usa": "United States",
+    "us": "United States",
+    "california": "United States (California)",
+    "texas": "United States (Texas)",
+    "new york": "United States (New York)",
+    "canada": "Canada",
+    "ontario": "Canada",
+    "australia": "Australia",
+    "uae": "UAE",
+    "dubai": "UAE (Dubai)",
+    "singapore": "Singapore",
+    "europe": "Europe / EU",
+    "eu": "Europe / EU",
+    "germany": "Germany",
+    "france": "France",
+    "pakistan": "Pakistan",
+    "bangladesh": "Bangladesh",
+    "china": "China",
+    "japan": "Japan",
+}
 _STANDALONE_STATUTE_CODE_RE = re.compile(
     r"\b(\d{2,3}[a-z]|194[a-f]|66[a-f]|67[ab]|13b|234f|199a|177a|134a|498a|304a|354d)\b",
     re.IGNORECASE,
 )
-_EXPLICIT_RULE_RE = re.compile(r"\brule\s+(\d{1,3}[a-z]?)\b", re.IGNORECASE)
-_EXPLICIT_ARTICLE_RE = re.compile(r"\b(?:article|art\.?)\s+(\d{1,3}[a-z]?)\b", re.IGNORECASE)
+_EXPLICIT_RULE_RE = re.compile(r"\brules?\s+(\d{1,3}[a-z]?)\b", re.IGNORECASE)
+_EXPLICIT_ARTICLE_RE = re.compile(r"\b(?:articles?|art\.?)\s+(\d{1,3}[a-z]?)\b", re.IGNORECASE)
 
 _INTENT_PATTERNS: tuple[tuple[str, tuple[str, ...]], ...] = (
     ("exceptions", ("exception", "exceptions", "exempt", "exempted", "exemption", "allowed if", "when legal")),
     ("state_rules", ("state rule", "state specific", "state-specific", "in delhi", "in maharashtra", "in karnataka", "in up", "in tamil nadu", "in mumbai", "in bengaluru", "in gujarat", "in rajasthan", "in haryana", "in punjab", "in kerala", "in telangana", "which state")),
     ("procedure", ("how to", "procedure", "process", "file", "register", "apply", "steps", "kaise kare", "complaint kaise", "claim", "where to report")),
     ("rights", ("my rights", "legal rights", "police rights", "arrest rights", "rights", "what are my", "can police", "can a", "can school", "can employer", "can bank", "can landlord", "is it legal", "am i eligible", "safeguard", "protection")),
-    ("penalty", ("fine", "penalty", "penalties", "challan", "chalan", "punishment", "jail", "imprisonment", "kitna", "how much", "late fee", "repeat offence", "subsequent")),
-    ("comparison", ("difference between", "vs", "versus", "compare", "old ipc", "replaced ipc", "new law")),
+    ("penalty", ("fine", "penalty", "penalties", "challan", "chalan", "punishment", "jail", "imprisonment", "kitna", "how much", "late fee", "repeat offence", "subsequent", "saza")),
+    ("comparison", ("difference between", "vs", "versus", "compare", "old ipc", "replaced ipc", "new law", "new bns", "new bnss", "new bsa", "naya bns", "naya bnss", "ka naya")),
 )
 
 
@@ -407,8 +460,24 @@ def tokenize_legal(text: str, stem: bool = True, drop_stopwords: bool = True) ->
     return tokens
 
 
+def detect_foreign_jurisdiction(query: str) -> str | None:
+    """Detect explicit non-Indian jurisdiction queries (ignoring India/NRI comparisons)."""
+    lowered = query.lower()
+    if re.search(r"\b(india|indian|nri)\b", lowered):
+        return None
+    for token, label in sorted(FOREIGN_JURISDICTION_MAP.items(), key=lambda kv: len(kv[0]), reverse=True):
+        # Avoid false hit on lowercase English pronoun "us" (match uppercase "US" or full phrase)
+        if token == "us":
+            if re.search(r"(?<![A-Za-z0-9])US(?![A-Za-z0-9])", query):
+                return label
+            continue
+        if re.search(rf"(?<![a-z0-9]){re.escape(token)}(?![a-z0-9])", lowered):
+            return label
+    return None
+
+
 def extract_statute_refs(text: str) -> list[str]:
-    """Extract canonical statutory codes (both bare and Act-qualified) from text."""
+    """Extract canonical statutory codes (both bare and Act-qualified lists) from text."""
     lowered = text.lower()
     refs: set[str] = set()
 
@@ -421,13 +490,15 @@ def extract_statute_refs(text: str) -> list[str]:
         refs.add(f"art_{match.group(1)}")
         refs.add(match.group(1))
 
-    for match in _ACT_QUALIFIED_RE.finditer(lowered):
+    for match in _ACT_QUALIFIED_LIST_RE.finditer(lowered):
         raw_fam = re.sub(r"\s+", " ", match.group(1).strip().lower())
         family = _ACT_FAMILY_MAP.get(raw_fam)
-        code = match.group(2).lower()
-        if family:
-            refs.add(f"{family}_{code}")
-        refs.add(code)
+        codes_str = match.group(2)
+        for num_match in _NUM_CODE_RE.finditer(codes_str):
+            code = num_match.group(1).lower()
+            if family:
+                refs.add(f"{family}_{code}")
+            refs.add(code)
 
     for match in _EXPLICIT_STATUTE_RE.finditer(lowered):
         code = match.group(1).lower()
@@ -477,16 +548,27 @@ def extract_sections_from_text(text: str) -> list[dict[str, str]]:
 
 
 def normalize_hinglish_query(query: str) -> str:
-    """Fix common typos and expand Hindi/Hinglish/legacy IPC-CrPC-IEA terms into canonical keywords."""
+    """Fix typos and expand Hindi/Hinglish/legacy terms using longest-match-first spans."""
     original = clean_legal_text(query)
     typo_fixed = normalize_typos(original)
     lowered = typo_fixed.lower()
     expansions: list[str] = []
     if typo_fixed.lower() != original.lower():
         expansions.append(typo_fixed)
-    for phrase, canonical in HINGLISH_TERM_MAP.items():
-        if re.search(rf"(?<![a-z0-9]){re.escape(phrase)}(?![a-z0-9])", lowered):
-            expansions.append(canonical)
+
+    # Sort longest phrases first and block overlapping shorter matches
+    # (prevents e.g. "triple talaq" from also firing bare "talaq" -> HMA 13B).
+    used_spans: list[tuple[int, int]] = []
+    for phrase, canonical in sorted(HINGLISH_TERM_MAP.items(), key=lambda kv: len(kv[0]), reverse=True):
+        match = re.search(rf"(?<![a-z0-9]){re.escape(phrase)}(?![a-z0-9])", lowered)
+        if not match:
+            continue
+        start, end = match.span()
+        if any(start < ue and end > us for us, ue in used_spans):
+            continue
+        used_spans.append((start, end))
+        expansions.append(canonical)
+
     if not expansions:
         return original
     # Preserve unique canonical additions while keeping original user query intact

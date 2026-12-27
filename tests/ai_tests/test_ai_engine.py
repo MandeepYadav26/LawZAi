@@ -7,6 +7,7 @@ from ai_engine.document_loader import load_json_dataset
 from ai_engine.embeddings import TfidfEmbedder
 from ai_engine.text_processing import (
     chunk_legal_document,
+    detect_foreign_jurisdiction,
     detect_query_intent,
     extract_sections_from_text,
     extract_statute_refs,
@@ -114,3 +115,23 @@ def test_stemming_typos_statute_refs_and_intent():
     assert detect_query_intent("Are there any exceptions?") == "exceptions"
     assert detect_query_intent("What are my arrest rights?") == "rights"
     assert detect_query_intent("How to file a Zero FIR?") == "procedure"
+    assert detect_query_intent("IPC 420 ka naya BNS section kya hai") == "comparison"
+
+    # Multi-section list extraction without jumping across "(formerly CrPC ...)"
+    bnss_list = extract_statute_refs("BNSS Sections 35, 144 & 528 (with BNS Section 85)")
+    assert {"bnss_35", "bnss_144", "bnss_528", "bns_85"}.issubset(set(bnss_list))
+
+    bnss_482 = extract_statute_refs("BNSS Section 482 (formerly CrPC 438) & D.K. Basu")
+    assert {"bnss_482", "crpc_438"}.issubset(set(bnss_482))
+    assert "bnss_438" not in bnss_482
+
+    # Foreign jurisdiction guard must avoid matching lowercase pronoun "us"
+    assert detect_foreign_jurisdiction("UK divorce settlement law") == "United Kingdom"
+    assert detect_foreign_jurisdiction("US california speeding ticket") == "United States (California)"
+    assert detect_foreign_jurisdiction("India vs UK divorce law") is None
+    assert detect_foreign_jurisdiction("Can police arrest us without warrant?") is None
+
+    # Longest-match-first prevents "triple talaq" from triggering bare "talaq" -> HMA 13B
+    tt_norm = normalize_hinglish_query("triple talaq legal hai kya")
+    assert "muslim women" in tt_norm.lower()
+    assert "hma 13b" not in tt_norm.lower()

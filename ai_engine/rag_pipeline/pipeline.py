@@ -21,6 +21,7 @@ from ai_engine.retrieval.retriever import HybridLegalRetriever, RetrievalResult
 from ai_engine.text_processing.processor import (
     LEGAL_STOPWORDS,
     chunk_legal_document,
+    detect_foreign_jurisdiction,
     detect_query_intent,
     extract_statute_refs,
     normalize_hinglish_query,
@@ -186,6 +187,37 @@ class LowZAIRAGPipeline:
         conversation_history: Sequence[dict[str, str]] | None = None,
     ) -> RAGResponse:
         """Run query understanding, classification, retrieval, and grounded synthesis."""
+        foreign_country = detect_foreign_jurisdiction(query)
+        if foreign_country and not jurisdiction_override:
+            return RAGResponse(
+                query=query,
+                normalized_query=normalize_hinglish_query(query),
+                module="general",
+                category="Jurisdiction Notice",
+                jurisdiction=foreign_country,
+                grounded=False,
+                answer_summary=(
+                    f"LowZAI covers **Indian law** only. Your question appears to ask about "
+                    f"**{foreign_country}** law, so I have not cited Indian statutes to avoid giving "
+                    "misleading legal information.\n\n"
+                    "If you want to know the corresponding rule under **Indian law**, please rephrase "
+                    "your question specifying India (e.g., *\"What is the divorce law in India?\"*)."
+                ),
+                official_sources=[
+                    {"source": "India Code (Central & State Acts)", "url": "https://www.indiacode.nic.in/"},
+                    {"source": "Ministry of Road Transport & Highways", "url": "https://morth.nic.in/"},
+                    {"source": "e-Gazette of India", "url": "https://egazette.gov.in/"},
+                ],
+                follow_up_suggestions=[
+                    "What is mutual consent divorce law in India under Section 13B?",
+                    "What is the overspeeding fine in India under MV Act Section 183?",
+                    "Can police refuse to register a Zero FIR in India?",
+                ],
+                engine_mode="uncertainty_fallback",
+                intent=detect_query_intent(query),
+                confidence=0.0,
+            )
+
         contextual_query = self._expand_with_history(query, conversation_history)
         normalized = normalize_hinglish_query(contextual_query)
         intent = detect_query_intent(query)

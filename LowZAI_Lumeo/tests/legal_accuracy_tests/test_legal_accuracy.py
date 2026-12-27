@@ -212,3 +212,47 @@ def test_word_catch_gives_verified_info_and_everyday_queries(rag_pipeline: LowZA
         res = rag_pipeline.answer(oos)
         assert res.grounded is False
         assert res.engine_mode == "uncertainty_fallback"
+
+
+def test_disambiguation_hinglish_evidence_and_foreign_jurisdiction(
+    rag_pipeline: LowZAIRAGPipeline,
+):
+    # BNSS 482 (anticipatory bail) vs CrPC 482 (quash FIR = BNSS 528)
+    bnss_bail = rag_pipeline.answer("BNSS Section 482 anticipatory bail")
+    assert bnss_bail.grounded is True
+    assert "482" in bnss_bail.relevant_provisions[0]
+
+    crpc_quash = rag_pipeline.answer("CrPC 482 quash FIR")
+    assert crpc_quash.grounded is True
+    assert "528" in crpc_quash.relevant_provisions[0]
+
+    # Longest-match-first ensures Triple Talaq ranks Muslim Women Act #1 (not HMA 13B)
+    talaq = rag_pipeline.answer("triple talaq legal hai kya")
+    assert talaq.grounded is True
+    assert "Muslim Women" in talaq.applicable_law[0]
+
+    # Hinglish digital evidence queries hit BSA Section 63
+    for q in (
+        "whatsapp chat court mein valid hai kya",
+        "call recording proof court valid",
+        "screenshot admissible evidence court",
+    ):
+        res = rag_pipeline.answer(q)
+        assert res.grounded is True
+        assert "63" in res.relevant_provisions[0]
+
+    # Explicit foreign-law queries are politely declined instead of citing Indian statutes
+    for foreign_q in (
+        "UK divorce settlement law",
+        "US california speeding ticket fine",
+        "Dubai traffic fine overspeeding",
+    ):
+        res = rag_pipeline.answer(foreign_q)
+        assert res.grounded is False
+        assert res.category == "Jurisdiction Notice"
+        assert "Indian law" in res.answer_summary
+
+    # Lowercase pronoun "us" must NOT trigger foreign jurisdiction decline
+    pronoun_q = rag_pipeline.answer("Can police arrest us without warrant?")
+    assert pronoun_q.grounded is True
+    assert pronoun_q.intent == "rights"
