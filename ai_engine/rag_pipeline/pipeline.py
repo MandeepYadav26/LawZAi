@@ -261,14 +261,14 @@ class LowZAIRAGPipeline:
             intent=intent,
         )
 
-    def _analyze_and_suggest_questions(
+    def _analyze_and_match_docs(
         self,
         query: str,
         normalized: str,
         classification: QueryClassification,
-        max_suggestions: int = 5,
-    ) -> list[str]:
-        """Analyze query terms (with typo & stem awareness) to generate relevant questions."""
+        max_docs: int = 5,
+    ) -> list[tuple[float, LegalDocument, list[str]]]:
+        """Catch legal keywords/stems in a query and rank matching verified Indian law records."""
         fixed_query = normalize_typos(query.lower())
         raw_tokens = _TOKEN_RE.findall(fixed_query)
         meaningful_tokens = [
@@ -284,6 +284,7 @@ class LowZAIRAGPipeline:
         ]
         search_terms = list(dict.fromkeys(meaningful_tokens + norm_tokens))
         stemmed_search = {stem_token(t) for t in search_terms if len(t) >= 4}
+        raw_meaningful_set = set(meaningful_tokens)
 
         # Vector similarity boost (soft ranking even when below strict grounding threshold)
         sim_by_id: dict[str, float] = {}
@@ -297,7 +298,7 @@ class LowZAIRAGPipeline:
             except Exception:
                 pass
 
-        scored: list[tuple[float, LegalDocument]] = []
+        scored: list[tuple[float, LegalDocument, list[str]]] = []
         for doc in self.documents:
             topic_l = doc.topic.lower()
             category_l = doc.category.lower()
@@ -308,27 +309,35 @@ class LowZAIRAGPipeline:
 
             score = 0.0
             direct_term_hit = False
+            matched_words: list[str] = []
             for term in search_terms:
                 pat = (
                     rf"(?<![a-z0-9]){re.escape(term)}(?![a-z0-9])"
                     if len(term) <= 4
                     else rf"(?<![a-z0-9]){re.escape(term)}"
                 )
+                hit_this = False
                 if re.search(pat, kw_l):
                     score += 4.0
-                    direct_term_hit = True
+                    hit_this = True
                 if re.search(pat, topic_l):
                     score += 3.5
-                    direct_term_hit = True
+                    hit_this = True
                 if re.search(pat, category_l):
                     score += 2.5
-                    direct_term_hit = True
+                    hit_this = True
                 if re.search(pat, act_l) or re.search(pat, section_l):
                     score += 2.0
-                    direct_term_hit = True
+                    hit_this = True
                 if re.search(pat, summary_l):
                     score += 1.2
+                    hit_this = True
+                if hit_this:
                     direct_term_hit = True
+                    # Prefer echoing original user words first, then canonical legal terms
+                    if term in raw_meaningful_set or len(matched_words) < 3:
+                        if term not in matched_words:
+                            matched_words.append(term)
 
             # Stem fallback for longer words (e.g. "arrested" -> "arrest", "properties" -> "property")
             if not direct_term_hit and stemmed_search:
@@ -337,10 +346,13 @@ class LowZAIRAGPipeline:
                     for tok in _TOKEN_RE.findall(f"{topic_l} {category_l} {kw_l}")
                     if len(tok) >= 4
                 }
-                stem_overlap = len(stemmed_search & high_stems)
-                if stem_overlap > 0:
-                    score += 2.6 * stem_overlap
+                stem_overlap = stemmed_search & high_stems
+                if stem_overlap:
+                    score += 2.6 * len(stem_overlap)
                     direct_term_hit = True
+                    for raw_t in meaningful_tokens:
+                        if stem_token(raw_t) in stem_overlap and raw_t not in matched_words:
+                            matched_words.append(raw_t)
 
             if (
                 classification.category_slug
@@ -351,13 +363,25 @@ class LowZAIRAGPipeline:
 
             if direct_term_hit:
                 score += sim_by_id.get(doc.doc_id, 0.0) * 3.0
-                scored.append((score, doc))
+                scored.append((score, doc, matched_words))
 
         scored.sort(key=lambda item: item[0], reverse=True)
+        return scored[:max_docs]
 
+    def _analyze_and_suggest_questions(
+        self,
+        query: str,
+        normalized: str,
+        classification: QueryClassification,
+        max_suggestions: int = 5,
+    ) -> list[str]:
+        """Analyze query terms (with typo & stem awareness) to generate relevant questions."""
+        matches = self._analyze_and_match_docs(
+            query, normalized, classification, max_docs=max_suggestions
+        )
         suggestions: list[str] = []
         seen_questions: set[str] = set()
-        for _, doc in scored:
+        for _, doc, _ in matches:
             question = self._format_suggestion_question(doc)
             if question.lower() in seen_questions:
                 continue
@@ -380,6 +404,19 @@ class LowZAIRAGPipeline:
             return f"Explain {topic} ({doc.section}) under {short_act}?"
         return f"What does Indian law say about {topic}?"
 
+    @staticmethod
+    def _format_doc_brief(doc: LegalDocument) -> str:
+        """Build a concise 1-line verified summary + optional traffic fine for a matched law."""
+        short_act = doc.act.split("(")[0].strip()
+        summary = (doc.summary or doc.legal_text or "").strip()
+        if len(summary) > 195:
+            summary = summary[:192].rsplit(" ", 1)[0].rstrip(",;:") + "..."
+        line = f"- **{short_act} — {doc.section}:** {summary}"
+        first_pen = str((doc.penalties or {}).get("first_offense") or "").strip()
+        if doc.module == "traffic_law" and first_pen:
+            line += f" *(Penalty: {first_pen})*"
+        return line
+
     def _build_ungrounded_response(
         self,
         query: str,
@@ -395,33 +432,79 @@ class LowZAIRAGPipeline:
         ]
         has_statute = bool(extract_statute_refs(fixed_lower))
         is_broad_keyword_query = 1 <= len(meaningful_tokens) <= 2 and not has_statute
+        has_hinglish_expansion = "|" in normalized
 
-        related_questions = (
-            self._analyze_and_suggest_questions(query, normalized, classification)
-            if is_broad_keyword_query
-            else []
-        )
+        matched_entries: list[tuple[float, LegalDocument, list[str]]] = []
+        if is_broad_keyword_query:
+            matched_entries = self._analyze_and_match_docs(
+                query, normalized, classification, max_docs=5
+            )
+        elif meaningful_tokens and not has_statute and has_hinglish_expansion:
+            # For 3+ word citizen queries where everyday phrase/word expansion matched a real law
+            # (e.g., "someone threatening me on phone", "neighbor playing loud music"),
+            # share quick verified info from the matched statutes.
+            candidates = self._analyze_and_match_docs(
+                query, normalized, classification, max_docs=4
+            )
+            if candidates and candidates[0][0] >= 7.0:
+                matched_entries = candidates
 
-        if related_questions:
-            bullet_list = "\n".join(f"- {q}" for q in related_questions)
+        if matched_entries:
+            # Echo the user's caught words cleanly (preferring original tokens)
+            raw_set = set(meaningful_tokens)
+            caught_words: list[str] = []
+            for _, _, words in matched_entries[:3]:
+                for w in words:
+                    if w in raw_set and w not in caught_words:
+                        caught_words.append(w)
+            if not caught_words:
+                for w in matched_entries[0][2]:
+                    if w not in caught_words:
+                        caught_words.append(w)
+            caught_label = ", ".join(f"**{w}**" for w in caught_words[:3])
+
+            info_lines = "\n".join(
+                self._format_doc_brief(doc) for _, doc, _ in matched_entries[:3]
+            )
+
+            related_questions: list[str] = []
+            seen_questions: set[str] = set()
+            for _, doc, _ in matched_entries:
+                q_text = self._format_suggestion_question(doc)
+                if q_text.lower() in seen_questions:
+                    continue
+                seen_questions.add(q_text.lower())
+                related_questions.append(q_text)
+            q_bullets = "\n".join(f"- {q}" for q in related_questions)
+
+            # Collect authentic official sources from the matched verified records
+            matched_sources: list[dict[str, str]] = []
+            seen_src: set[str] = set()
+            for _, doc, _ in matched_entries[:3]:
+                key = f"{doc.source}|{doc.source_url}"
+                if doc.source and key not in seen_src:
+                    seen_src.add(key)
+                    matched_sources.append({"source": doc.source, "url": doc.source_url})
+            if not matched_sources:
+                matched_sources = [
+                    {"source": "India Code (Central & State Acts)", "url": "https://www.indiacode.nic.in/"},
+                    {"source": "Ministry of Road Transport & Highways", "url": "https://morth.nic.in/"},
+                ]
+
             return RAGResponse(
                 query=query,
                 normalized_query=normalized,
-                module=classification.module,
-                category=classification.category,
+                module=classification.module if classification.module != "general" else matched_entries[0][1].module,
+                category=classification.category if classification.module != "general" else matched_entries[0][1].category,
                 jurisdiction=jurisdiction,
                 grounded=False,
                 answer_summary=(
-                    f"Your query **\"{query.strip()}\"** is broad. Based on analyzing Indian laws "
-                    f"matching **\"{query.strip()}\"**, here are specific questions you can ask:\n\n"
-                    f"{bullet_list}\n\n"
-                    "Click any suggested question below, or type more details for a verified legal answer."
+                    f"I caught {caught_label} in your query. Here is quick verified information from Indian laws related to it:\n\n"
+                    f"{info_lines}\n\n"
+                    f"**Questions you can ask next:**\n{q_bullets}\n\n"
+                    "Click any suggested question below, or ask more specifically for full penalties, exceptions, and citations."
                 ),
-                official_sources=[
-                    {"source": "India Code (Central & State Acts)", "url": "https://www.indiacode.nic.in/"},
-                    {"source": "Ministry of Road Transport & Highways", "url": "https://morth.nic.in/"},
-                    {"source": "e-Gazette of India", "url": "https://egazette.gov.in/"},
-                ],
+                official_sources=matched_sources,
                 follow_up_suggestions=related_questions,
                 engine_mode="topic_suggestions",
                 intent=intent,

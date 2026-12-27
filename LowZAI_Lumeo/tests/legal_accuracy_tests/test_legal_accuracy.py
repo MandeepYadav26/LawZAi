@@ -170,4 +170,45 @@ def test_cross_category_no_statute_collision_and_inflected_suggestions(
         res = rag_pipeline.answer(broad_word)
         assert res.grounded is False
         assert res.engine_mode == "topic_suggestions"
+        assert "I caught" in res.answer_summary
         assert len(res.follow_up_suggestions) >= 1
+
+
+def test_word_catch_gives_verified_info_and_everyday_queries(rag_pipeline: LowZAIRAGPipeline):
+    police = rag_pipeline.answer("police")
+    assert police.grounded is False
+    assert police.engine_mode == "topic_suggestions"
+    assert "I caught **police**" in police.answer_summary
+    assert "Section 173" in police.answer_summary
+    assert len(police.official_sources) >= 1
+
+    helmet = rag_pipeline.answer("helmet")
+    assert helmet.grounded is False
+    assert helmet.engine_mode == "topic_suggestions"
+    assert "Section 194D" in helmet.answer_summary
+    assert "1,000" in helmet.answer_summary
+
+    threat = rag_pipeline.answer("someone threatening me on phone")
+    assert threat.grounded is True
+    assert any("351" in p for p in threat.relevant_provisions)
+
+    loud_music = rag_pipeline.answer("neighbor playing loud music")
+    assert loud_music.grounded is True
+    assert any("Section 15" in p or "EPA" in p for p in loud_music.relevant_provisions)
+
+    fake_online = rag_pipeline.answer("fake product online delivery")
+    assert fake_online.grounded is True
+    assert any("Consumer Protection" in law for law in fake_online.applicable_law)
+
+    expired_food = rag_pipeline.answer("expired food in shop")
+    assert expired_food.grounded is True
+    assert any("FSSAI" in p or "Food Safety" in law for p, law in zip(expired_food.relevant_provisions, expired_food.applicable_law, strict=False))
+
+    insta = rag_pipeline.answer("blackmail on instagram")
+    assert insta.grounded is True
+    assert any("Information Technology" in law for law in insta.applicable_law)
+
+    for oos in ("banana", "pizza recipe", "quantum physics black hole", "dog bite"):
+        res = rag_pipeline.answer(oos)
+        assert res.grounded is False
+        assert res.engine_mode == "uncertainty_fallback"
