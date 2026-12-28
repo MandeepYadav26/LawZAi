@@ -119,11 +119,14 @@ HINGLISH_TERM_MAP: dict[str, str] = {
     "bina license": "driving without licence section 181",
     "bina insurance": "driving without insurance section 196",
     "bina puc": "without PUC pollution control CMVR rule 115 section 190(2)",
+    "puc certificate": "PUC pollution under control CMVR rule 115 section 190(2)",
+    "puc": "PUC pollution under control CMVR rule 115 section 190(2)",
     "bina seat belt": "without seatbelt seat belt section 194B",
     "bina seatbelt": "without seatbelt seat belt section 194B",
     "seatbelt nahi": "without seatbelt seat belt section 194B",
     "teen sawari": "triple riding two wheeler overloading section 194C",
     "triple seat": "triple riding two wheeler section 194C",
+    "triple riding": "triple riding two wheeler overloading section 194C",
     "daaru": "drunk driving alcohol blood limit section 185",
     "sharab": "drunk driving alcohol blood limit section 185",
     "nasha": "driving under influence drugs alcohol section 185",
@@ -564,18 +567,45 @@ def detect_conversational_intent(query: str) -> str | None:
     return None
 
 
+_DEVANAGARI_SORTED: tuple[tuple[str, str], ...] = tuple(
+    sorted(DEVANAGARI_TERM_MAP.items(), key=lambda kv: len(kv[0]), reverse=True)
+)
+_HINGLISH_COMPILED: tuple[tuple[re.Pattern[str], str], ...] = tuple(
+    (re.compile(rf"(?<![a-z0-9]){re.escape(phrase)}(?![a-z0-9])"), canonical)
+    for phrase, canonical in sorted(HINGLISH_TERM_MAP.items(), key=lambda kv: len(kv[0]), reverse=True)
+)
+_FOREIGN_COMPILED: tuple[tuple[str, re.Pattern[str] | None, str], ...] = tuple(
+    (
+        token,
+        None if token == "us" else re.compile(rf"(?<![a-z0-9]){re.escape(token)}(?![a-z0-9])"),
+        label,
+    )
+    for token, label in sorted(FOREIGN_JURISDICTION_MAP.items(), key=lambda kv: len(kv[0]), reverse=True)
+)
+_US_TOKEN_RE = re.compile(r"(?<![A-Za-z0-9])US(?![A-Za-z0-9])")
+_INDIA_CONTEXT_RE = re.compile(r"\b(india|indian|nri)\b", re.IGNORECASE)
+_LEGACY_STATUTE_RE = re.compile(
+    r"\b(?:ipc|crpc|iea|indian\s+penal\s+code|evidence\s+act|498a|65b|304a|354d)\b",
+    re.IGNORECASE,
+)
+
+
+def has_legacy_statute_reference(query: str) -> bool:
+    """True when query cites a pre-July-2024 IPC / CrPC / Indian Evidence Act provision."""
+    return bool(_LEGACY_STATUTE_RE.search(query))
+
+
 def detect_foreign_jurisdiction(query: str) -> str | None:
     """Detect explicit non-Indian jurisdiction queries (ignoring India/NRI comparisons)."""
-    lowered = query.lower()
-    if re.search(r"\b(india|indian|nri)\b", lowered):
+    if _INDIA_CONTEXT_RE.search(query):
         return None
-    for token, label in sorted(FOREIGN_JURISDICTION_MAP.items(), key=lambda kv: len(kv[0]), reverse=True):
-        # Avoid false hit on lowercase English pronoun "us" (match uppercase "US" or full phrase)
+    lowered = query.lower()
+    for token, pattern, label in _FOREIGN_COMPILED:
         if token == "us":
-            if re.search(r"(?<![A-Za-z0-9])US(?![A-Za-z0-9])", query):
+            if _US_TOKEN_RE.search(query):
                 return label
             continue
-        if re.search(rf"(?<![a-z0-9]){re.escape(token)}(?![a-z0-9])", lowered):
+        if pattern and pattern.search(lowered):
             return label
     return None
 
@@ -662,7 +692,7 @@ def normalize_hinglish_query(query: str) -> str:
 
     # 1) Devanagari Hindi phrase expansion (longest match first, non-overlapping)
     dev_spans: list[tuple[int, int]] = []
-    for phrase, canonical in sorted(DEVANAGARI_TERM_MAP.items(), key=lambda kv: len(kv[0]), reverse=True):
+    for phrase, canonical in _DEVANAGARI_SORTED:
         idx = original.find(phrase)
         if idx == -1:
             continue
@@ -672,10 +702,10 @@ def normalize_hinglish_query(query: str) -> str:
         dev_spans.append((idx, end))
         expansions.append(canonical)
 
-    # 2) Hinglish / legacy IPC-CrPC-IEA phrase expansion (longest match first, non-overlapping)
+    # 2) Hinglish / legacy IPC-CrPC-IEA phrase expansion (pre-compiled, longest match first)
     used_spans: list[tuple[int, int]] = []
-    for phrase, canonical in sorted(HINGLISH_TERM_MAP.items(), key=lambda kv: len(kv[0]), reverse=True):
-        match = re.search(rf"(?<![a-z0-9]){re.escape(phrase)}(?![a-z0-9])", lowered)
+    for pattern, canonical in _HINGLISH_COMPILED:
+        match = pattern.search(lowered)
         if not match:
             continue
         start, end = match.span()

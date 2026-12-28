@@ -88,37 +88,59 @@ STATE_KEYWORDS: dict[str, str] = {
 }
 
 
+_STATE_COMPILED: tuple[tuple[re.Pattern[str], str], ...] = tuple(
+    (re.compile(rf"(?<![a-z0-9]){re.escape(kw)}(?![a-z0-9])"), state_name)
+    for kw, state_name in STATE_KEYWORDS.items()
+)
+_TRAFFIC_COMPILED: tuple[tuple[str, str, tuple[re.Pattern[str], ...]], ...] = tuple(
+    (
+        name,
+        slug,
+        tuple(re.compile(rf"(?<![a-z0-9]){re.escape(kw)}(?![a-z0-9])") for kw in kws),
+    )
+    for name, slug, kws in TRAFFIC_CATEGORY_RULES
+)
+_INDIAN_COMPILED: tuple[tuple[str, str, tuple[re.Pattern[str], ...]], ...] = tuple(
+    (
+        name,
+        slug,
+        tuple(re.compile(rf"(?<![a-z0-9]){re.escape(kw)}(?![a-z0-9])") for kw in kws),
+    )
+    for name, slug, kws in INDIAN_LAW_RULES
+)
+_TWO_WHEELER_RE = re.compile(
+    r"(?<![a-z0-9])(?:bike|motorcycle|scooter|two wheeler|two-wheeler|helmet|triple riding|teen sawari)(?![a-z0-9])"
+)
+_FOUR_WHEELER_RE = re.compile(
+    r"(?<![a-z0-9])(?:car|four wheeler|four-wheeler|seat belt|seatbelt|black film|tinted)(?![a-z0-9])"
+)
+_COMMERCIAL_RE = re.compile(
+    r"(?<![a-z0-9])(?:truck|bus|commercial|transport|permit)(?![a-z0-9])"
+)
+
+
 class LegalQueryClassifier:
-    """Rule + keyword classifier for fast, transparent LowZAI routing."""
+    """Pre-compiled rule + keyword classifier for fast, transparent LowZAI routing."""
 
     def classify(self, query: str) -> QueryClassification:
         lowered = normalize_typos(query.lower())
 
         jurisdiction = "India"
-        for kw, state_name in STATE_KEYWORDS.items():
-            if re.search(rf"(?<![a-z0-9]){re.escape(kw)}(?![a-z0-9])", lowered):
+        for pattern, state_name in _STATE_COMPILED:
+            if pattern.search(lowered):
                 jurisdiction = state_name
                 break
 
         vehicle_type: str | None = None
-        if any(
-            re.search(rf"(?<![a-z0-9]){re.escape(w)}(?![a-z0-9])", lowered)
-            for w in ("bike", "motorcycle", "scooter", "two wheeler", "two-wheeler", "helmet", "triple riding", "teen sawari")
-        ):
+        if _TWO_WHEELER_RE.search(lowered):
             vehicle_type = "Two-Wheeler"
-        elif any(
-            re.search(rf"(?<![a-z0-9]){re.escape(w)}(?![a-z0-9])", lowered)
-            for w in ("car", "four wheeler", "four-wheeler", "seat belt", "seatbelt", "black film", "tinted")
-        ):
+        elif _FOUR_WHEELER_RE.search(lowered):
             vehicle_type = "Four-Wheeler"
-        elif any(
-            re.search(rf"(?<![a-z0-9]){re.escape(w)}(?![a-z0-9])", lowered)
-            for w in ("truck", "bus", "commercial", "transport", "permit")
-        ):
+        elif _COMMERCIAL_RE.search(lowered):
             vehicle_type = "Commercial"
 
-        traffic_matches = self._ranked_matches(lowered, TRAFFIC_CATEGORY_RULES)
-        indian_matches = self._ranked_matches(lowered, INDIAN_LAW_RULES)
+        traffic_matches = self._ranked_matches(lowered, _TRAFFIC_COMPILED)
+        indian_matches = self._ranked_matches(lowered, _INDIAN_COMPILED)
 
         best_traffic = traffic_matches[0] if traffic_matches else ("", "", 0)
         best_indian = indian_matches[0] if indian_matches else ("", "", 0)
@@ -162,15 +184,11 @@ class LegalQueryClassifier:
     @staticmethod
     def _ranked_matches(
         lowered_query: str,
-        rules: list[tuple[str, str, tuple[str, ...]]],
+        rules: tuple[tuple[str, str, tuple[re.Pattern[str], ...]], ...],
     ) -> list[tuple[str, str, int]]:
         matched: list[tuple[str, str, int]] = []
-        for name, slug, keywords in rules:
-            hits = sum(
-                1
-                for kw in keywords
-                if re.search(rf"(?<![a-z0-9]){re.escape(kw)}(?![a-z0-9])", lowered_query)
-            )
+        for name, slug, patterns in rules:
+            hits = sum(1 for pat in patterns if pat.search(lowered_query))
             if hits > 0:
                 matched.append((name, slug, hits))
         matched.sort(key=lambda item: item[2], reverse=True)

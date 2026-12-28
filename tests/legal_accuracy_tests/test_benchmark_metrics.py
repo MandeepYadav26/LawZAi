@@ -1,0 +1,155 @@
+"""Persistent retrieval quality gate, helpline, and legacy crosswalk tests."""
+
+from __future__ import annotations
+
+from pathlib import Path
+
+import pytest
+
+from ai_engine.rag_pipeline import LowZAIRAGPipeline
+
+DATASET_DIR = Path(__file__).resolve().parents[2] / "legal_dataset"
+
+# (query, expected_substring_or_mode, should_be_grounded)
+GOLDEN_CASES: list[tuple[str, str, bool]] = [
+    ("helmet fine on two wheeler", "194D", True),
+    ("child pillion safety harness 40 kmph", "Rule 138", True),
+    ("black film on car windows fine", "Rule 100", True),
+    ("fancy number plate hsrp fine", "Rule 50", True),
+    ("modified exhaust loud horn fine", "190(2)", True),
+    ("wrong side driving punishment", "184", True),
+    ("drunk driving blood alcohol limit fine", "185", True),
+    ("overspeeding car fine", "183", True),
+    ("no parking towing vehicle rule", "127", True),
+    ("red light jumping disobeying traffic police", "179", True),
+    ("driving without licence or insurance", "181", True),
+    ("driving without rc certificate", "192", True),
+    ("puc certificate expired pollution fine", "Rule 115", True),
+    ("triple riding bike challan", "194C", True),
+    ("seat belt fine in car", "194B", True),
+    ("commercial truck overloading extra tonne", "194", True),
+    ("transport permit excess passengers", "194A", True),
+    ("good samaritan minor driving 25000", "199A", True),
+    ("unauthorized street racing fine", "189", True),
+    ("not giving way to ambulance emergency vehicle", "194E", True),
+    ("Section 194", "mv-1988-sec-194-overloading", True),
+    ("Section 194A", "194A", True),
+    ("Section 194B", "194B", True),
+    ("Section 194C", "194C", True),
+    ("Section 194D", "194D", True),
+    ("Section 194E", "194E", True),
+    ("Section 194F", "194F", True),
+    ("Section 63 BSA electronic evidence", "BSA", True),
+    ("Section 63 Copyright piracy", "Copyright", True),
+    ("Section 6 HSA daughter property", "Hindu Succession", True),
+    ("Section 6 Specific Relief illegal possession", "Specific Relief", True),
+    ("BNSS Section 482 anticipatory bail", "482", True),
+    ("CrPC 482 quash FIR", "528", True),
+    ("triple talaq legal hai kya", "Muslim Women", True),
+    ("rash driving accident death", "281", True),
+    ("helmut fine on bike", "194D", True),
+    ("blak flim windiow penalty", "Rule 100", True),
+    ("insurence challan car", "196", True),
+    ("divorse mutual consent", "13B", True),
+    ("cheq bounce punishment", "138", True),
+    ("bina helmet bike chalane pe kitna challan", "194D", True),
+    ("daaru pike gaadi chalane pe fine", "185", True),
+    ("gadi bina kagaz challan", "181", True),
+    ("हेलमेट चालान", "194D", True),
+    ("ब्लैक फिल्म जुर्माना", "Rule 100", True),
+    ("चेक बाउंस सजा", "138", True),
+    ("जीरो एफआईआर क्या है", "173", True),
+    ("तीन तलाक कानून", "Muslim Women", True),
+    ("दहेज की सजा", "Dowry", True),
+    ("गिरफ्तार अधिकार", "Article 22", True),
+    ("murder punishment bns", "103", True),
+    ("domestic violence protection residence order", "PWDVA", True),
+    ("posh workplace sexual harassment committee", "posh-2013-core", True),
+    ("arnesh kumar false 498a arrest safeguards", "Arnesh", True),
+    ("pocso mandatory reporting juvenile justice", "POCSO", True),
+    ("consumer complaint district commission e-filing", "Consumer Protection", True),
+    ("rera builder delay flat possession refund interest", "RERA", True),
+    ("dpdp data breach penalty 250 crore", "DPDP", True),
+    ("gratuity 5 years maternity leave 26 weeks", "Gratuity", True),
+    ("income tax 234f late fee gst registration", "234F", True),
+    ("rti right to information 30 days reply", "Right to Information", True),
+    ("police", "topic_suggestions", False),
+    ("helmet", "topic_suggestions", False),
+    ("arrested", "topic_suggestions", False),
+    ("hi", "assistant_greeting", False),
+    ("who are you", "assistant_info", False),
+    ("UK divorce settlement law", "Jurisdiction Notice", False),
+    ("US california speeding ticket fine", "Jurisdiction Notice", False),
+    ("banana", "uncertainty_fallback", False),
+    ("quantum physics black hole", "uncertainty_fallback", False),
+    ("What is the municipal property tax rate in Mars colony?", "uncertainty_fallback", False),
+    ("dog bite", "uncertainty_fallback", False),
+]
+
+
+@pytest.fixture(scope="module")
+def rag_pipeline() -> LowZAIRAGPipeline:
+    return LowZAIRAGPipeline(dataset_dir=DATASET_DIR, gemini_api_key="")
+
+
+def test_golden_benchmark_metrics(rag_pipeline: LowZAIRAGPipeline):
+    t1 = 0
+    t3 = 0
+    mrr = 0.0
+    n_pos = 0
+    n_neg = 0
+    neg_ok = 0
+
+    for query, expected, should_ground in GOLDEN_CASES:
+        res = rag_pipeline.answer(query)
+        if should_ground:
+            n_pos += 1
+            cands = [
+                f"{c.get('id', '')} {c.get('act', '')} {c.get('section', '')}"
+                for c in res.citations
+            ]
+            rank = 0
+            for idx, cand in enumerate(cands, start=1):
+                if expected.lower() in cand.lower():
+                    rank = idx
+                    break
+            assert rank > 0, f"Missed {query!r}: expected {expected}, got {cands[:1]}"
+            t3 += 1
+            mrr += 1.0 / rank
+            if rank == 1:
+                t1 += 1
+        else:
+            n_neg += 1
+            if expected == "Jurisdiction Notice":
+                ok = (not res.grounded) and res.category == expected
+            else:
+                ok = (not res.grounded) and res.engine_mode == expected
+            assert ok, f"Bad non-grounded {query!r}: expected {expected}, got {res.engine_mode}/{res.category}"
+            neg_ok += 1
+
+    assert t1 / n_pos >= 0.98
+    assert t3 == n_pos
+    assert mrr / n_pos >= 0.99
+    assert neg_ok == n_neg
+
+
+def test_official_helplines_and_legacy_crosswalk_note(rag_pipeline: LowZAIRAGPipeline):
+    cyber = rag_pipeline.answer("online otp fraud identity theft IT Act")
+    assert cyber.grounded is True
+    assert "1930" in cyber.answer_summary
+
+    women = rag_pipeline.answer("domestic violence protection order PWDVA")
+    assert women.grounded is True
+    assert "181" in women.answer_summary
+
+    child = rag_pipeline.answer("POCSO mandatory reporting child abuse")
+    assert child.grounded is True
+    assert "1098" in child.answer_summary
+
+    consumer = rag_pipeline.answer("consumer complaint defective product refund")
+    assert consumer.grounded is True
+    assert "1915" in consumer.answer_summary
+
+    legacy = rag_pipeline.answer("IPC 420 ka naya BNS section kya hai")
+    assert legacy.grounded is True
+    assert "1 July 2024" in legacy.answer_summary

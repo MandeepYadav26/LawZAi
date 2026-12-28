@@ -25,6 +25,7 @@ from ai_engine.text_processing.processor import (
     detect_foreign_jurisdiction,
     detect_query_intent,
     extract_statute_refs,
+    has_legacy_statute_reference,
     normalize_hinglish_query,
     normalize_typos,
     stem_token,
@@ -109,6 +110,24 @@ class RAGResponse:
             "intent": self.intent,
             "confidence": self.confidence,
         }
+
+
+_OFFICIAL_HELPLINES: dict[str, str] = {
+    "cyber_laws": "1930 (National Cyber Crime Helpline) / cybercrime.gov.in",
+    "womens_rights": "181 (Women Helpline) | 112 (Emergency)",
+    "childrens_rights": "1098 (Childline India) | 112 (Emergency)",
+    "consumer_laws": "1915 (National Consumer Helpline) / consumerhelpline.gov.in",
+    "legal_procedures": "112 (Emergency) | 15100 (NALSA Free Legal Aid Helpline)",
+}
+
+
+def _legacy_crosswalk_note(query: str) -> str:
+    if has_legacy_statute_reference(query):
+        return (
+            "*Legacy Law Note: India's new criminal laws — BNS, BNSS, and BSA 2023 — "
+            "replaced the IPC, CrPC, and Indian Evidence Act w.e.f. 1 July 2024.*"
+        )
+    return ""
 
 
 class LowZAIRAGPipeline:
@@ -886,14 +905,17 @@ class LowZAIRAGPipeline:
             bullet_items["exceptions"] = f"- **Exceptions:** {primary['exceptions']}"
         if primary.get("state_specific_rules"):
             bullet_items["state"] = f"- **Jurisdiction / State Note:** {primary['state_specific_rules']}"
+        helpline = _OFFICIAL_HELPLINES.get(str(primary.get("category_slug") or ""))
+        if helpline:
+            bullet_items["helpline"] = f"- **Official Helpline:** {helpline}"
 
         # Prioritize the bullet the user actually asked about
         intent_order = {
-            "exceptions": ("exceptions", "penalty", "subsequent", "judgments", "state"),
-            "state_rules": ("state", "penalty", "subsequent", "exceptions", "judgments"),
-            "rights": ("judgments", "exceptions", "penalty", "subsequent", "state"),
-            "penalty": ("penalty", "subsequent", "exceptions", "judgments", "state"),
-        }.get(intent, ("penalty", "subsequent", "judgments", "exceptions", "state"))
+            "exceptions": ("exceptions", "penalty", "subsequent", "judgments", "state", "helpline"),
+            "state_rules": ("state", "penalty", "subsequent", "exceptions", "judgments", "helpline"),
+            "rights": ("judgments", "exceptions", "penalty", "subsequent", "state", "helpline"),
+            "penalty": ("penalty", "subsequent", "exceptions", "judgments", "state", "helpline"),
+        }.get(intent, ("penalty", "subsequent", "judgments", "exceptions", "state", "helpline"))
 
         ordered_bullets = [bullet_items[key] for key in intent_order if key in bullet_items]
         if ordered_bullets:
@@ -912,5 +934,9 @@ class LowZAIRAGPipeline:
                     else "**Related Provisions Retrieved:**"
                 )
                 blocks.append(f"{label} {', '.join(related)}")
+
+        crosswalk = _legacy_crosswalk_note(query)
+        if crosswalk:
+            blocks.append(crosswalk)
 
         return "\n\n".join(blocks), "deterministic_rag"

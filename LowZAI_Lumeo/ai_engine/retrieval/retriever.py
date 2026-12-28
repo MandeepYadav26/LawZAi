@@ -46,6 +46,7 @@ class _ChunkIndexEntry:
     field_high: set[str]
     field_body: set[str]
     raw_keywords: list[str]
+    keyword_patterns: list[re.Pattern[str]]
     statute_primary: set[str]
     statute_secondary: set[str]
 
@@ -126,6 +127,10 @@ class HybridLegalRetriever:
                 for kw in (meta.get("keywords") or [])
                 if str(kw).strip()
             ]
+            keyword_patterns = [
+                re.compile(rf"(?<![a-z0-9]){re.escape(kw)}(?![a-z0-9])")
+                for kw in raw_keywords
+            ]
 
             self._entries[cid] = _ChunkIndexEntry(
                 tf=tf,
@@ -133,6 +138,7 @@ class HybridLegalRetriever:
                 field_high=set(tokens_high),
                 field_body=set(tokens_body),
                 raw_keywords=raw_keywords,
+                keyword_patterns=keyword_patterns,
                 statute_primary=set(extract_statute_refs(primary_ref_text)),
                 statute_secondary=set(extract_statute_refs(secondary_ref_text)),
             )
@@ -281,17 +287,21 @@ class HybridLegalRetriever:
                 max_bm25 = raw_bm25
             filtered.append((hit, entry, raw_bm25))
 
+        # Reciprocal Rank Fusion (RRF) consensus across Vector rank & BM25 rank
+        rrf_k = 60.0
+        vec_ranked = sorted(filtered, key=lambda x: x[0].score, reverse=True)
+        bm25_ranked = sorted(filtered, key=lambda x: x[2], reverse=True)
+        vec_ranks = {item[0].chunk_id: idx for idx, item in enumerate(vec_ranked, start=1)}
+        bm25_ranks = {item[0].chunk_id: idx for idx, item in enumerate(bm25_ranked, start=1)}
+        max_rrf = 2.0 / (rrf_k + 1.0)
+
         results: list[RetrievalResult] = []
         norm_denom = max(max_bm25, 1.0)
         for hit, entry, raw_bm25 in filtered:
             meta = hit.metadata
 
-            # Exact multi-word/single-word keyword phrase matching
-            phrase_hits = sum(
-                1
-                for kw in entry.raw_keywords
-                if re.search(rf"(?<![a-z0-9]){re.escape(kw)}(?![a-z0-9])", query_lower)
-            )
+            # Exact multi-word/single-word keyword phrase matching (pre-compiled regexes)
+            phrase_hits = sum(1 for pat in entry.keyword_patterns if pat.search(query_lower))
 
             # Field-weighted token overlap
             matched_high = effective_query_tokens & entry.field_high
@@ -312,6 +322,10 @@ class HybridLegalRetriever:
             statute_bonus = 0.36 if statute_primary_hit else (0.18 if statute_secondary_hit else 0.0)
             phrase_bonus = min(0.24, 0.14 * phrase_hits)
             bm25_norm = raw_bm25 / norm_denom
+            rrf_raw = (1.0 / (rrf_k + vec_ranks[hit.chunk_id])) + (
+                1.0 / (rrf_k + bm25_ranks[hit.chunk_id])
+            )
+            rrf_norm = rrf_raw / max_rrf
 
             # Strict anti-hallucination gate: avoid false positives on out-of-scope queries
             if not statute_match and phrase_hits == 0:
@@ -319,9 +333,10 @@ class HybridLegalRetriever:
                     continue
 
             combined = (
-                0.42 * hit.score
-                + 0.30 * bm25_norm
-                + 0.28 * keyword_score
+                0.38 * hit.score
+                + 0.27 * bm25_norm
+                + 0.25 * keyword_score
+                + 0.10 * rrf_norm
                 + phrase_bonus
                 + statute_bonus
             )
