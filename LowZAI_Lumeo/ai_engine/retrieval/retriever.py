@@ -60,12 +60,14 @@ class HybridLegalRetriever:
         min_score_threshold: float = 0.20,
         bm25_k1: float = 1.5,
         bm25_b: float = 0.75,
+        min_relative_ratio: float = 0.45,
     ) -> None:
         self.embedder = embedder
         self.vector_store = vector_store
         self.min_score_threshold = min_score_threshold
         self.bm25_k1 = bm25_k1
         self.bm25_b = bm25_b
+        self.min_relative_ratio = min_relative_ratio
 
         self._entries: dict[str, _ChunkIndexEntry] = {}
         self._doc_freqs: Counter[str] = Counter()
@@ -236,8 +238,10 @@ class HybridLegalRetriever:
         expanded_tokens = tokenize_legal(query_lower, stem=True, drop_stopwords=True)
 
         # Defer bare single-word broad queries (e.g. "police", "property", "car")
-        # to the dynamic topic suggestion analyzer unless a statute code is cited.
-        if not allow_single_word and len(set(raw_tokens)) <= 1 and not query_statutes:
+        # to the dynamic topic suggestion analyzer unless a statute code is cited
+        # OR Devanagari/Hinglish expansion yielded multiple canonical legal tokens.
+        has_devanagari_expansion = bool(re.search(r"[\u0900-\u097f]", raw_query_part)) and len(expanded_tokens) >= 2
+        if not allow_single_word and len(set(raw_tokens)) <= 1 and not query_statutes and not has_devanagari_expansion:
             return []
 
         query_tokens = set(expanded_tokens) if expanded_tokens else set(raw_tokens)
@@ -338,10 +342,16 @@ class HybridLegalRetriever:
                 )
             )
 
-        # Deduplicate by legal record id so multiple chunks of same provision don't crowd top_k
+        # Deduplicate by legal record id & prune weak trailing citations relative to best hit
+        sorted_hits = sorted(results, key=lambda r: r.combined_score, reverse=True)
+        best_score = sorted_hits[0].combined_score if sorted_hits else 0.0
+        rel_floor = best_score * self.min_relative_ratio
+
         deduped: list[RetrievalResult] = []
         seen_ids: set[str] = set()
-        for item in sorted(results, key=lambda r: r.combined_score, reverse=True):
+        for item in sorted_hits:
+            if deduped and item.combined_score < rel_floor:
+                break
             record_id = str(item.metadata.get("id", item.chunk_id))
             if record_id in seen_ids:
                 continue

@@ -270,7 +270,97 @@ HINGLISH_TERM_MAP: dict[str, str] = {
     "fired": "employee gratuity maternity labour law termination",
     "sacked": "employee gratuity maternity labour law termination",
     "laid off": "employee gratuity maternity labour law termination",
+    "bina kagaz": "driving without licence RC insurance PUC section 181 192 196 digilocker",
+    "kagaz": "driving licence RC insurance PUC section 181 192 196 digilocker",
+    "tenant not vacating": "tenant lease notice eviction transfer of property act section 106 specific relief act section 6",
+    "not vacating": "tenant lease notice eviction transfer of property act section 106 specific relief act section 6",
+    "vacate": "tenant lease notice eviction transfer of property act section 106",
+    "false dowry": "false FIR 498A BNS section 85 Arnesh Kumar BNSS 35 528",
+    "mobile check": "right to privacy article 21 arrest safeguards article 22 dk basu",
+    "phone check": "right to privacy article 21 arrest safeguards article 22 dk basu",
+    "gadi": "vehicle motor vehicles act",
+    "gaadi": "vehicle motor vehicles act",
 }
+
+# Common Devanagari Hindi legal & traffic phrases mapped to canonical Indian legal terms
+DEVANAGARI_TERM_MAP: dict[str, str] = {
+    "जीरो एफआईआर": "Zero FIR BNSS section 173 police cannot refuse",
+    "तीन तलाक": "triple talaq muslim women protection rights marriage act 2019",
+    "काली फिल्म": "black film tinted glass CMVR rule 100",
+    "ब्लैक फिल्म": "black film tinted glass CMVR rule 100",
+    "टिंटेड ग्लास": "black film tinted glass CMVR rule 100",
+    "सीट बेल्ट": "seat belt section 194B",
+    "ट्रिपल राइडिंग": "triple riding two wheeler section 194C",
+    "तीन सवारी": "triple riding two wheeler section 194C",
+    "रॉन्ग साइड": "wrong side driving section 184",
+    "गलत दिशा": "wrong side driving section 184",
+    "लाल बत्ती": "red light jumping section 184",
+    "रेड लाइट": "red light jumping section 184",
+    "नो पार्किंग": "wrong parking towing section 122 127",
+    "गलत पार्किंग": "wrong parking towing section 122 127",
+    "चेक बाउंस": "cheque bounce section 138 NI Act",
+    "घरेलू हिंसा": "domestic violence PWDVA section 12",
+    "साइबर क्राइम": "cyber fraud IT Act section 66C 66D",
+    "मकान मालिक": "landlord tenant lease notice TPA section 106",
+    "हेलमेट": "helmet protective headgear section 194D",
+    "चालान": "traffic penalty fine challan",
+    "जुर्माना": "fine penalty",
+    "फाइन": "fine penalty",
+    "शराब": "drunk driving alcohol section 185",
+    "दारू": "drunk driving alcohol section 185",
+    "नशा": "drunk driving drugs section 185",
+    "लाइसेंस": "driving licence section 181",
+    "इंश्योरेंस": "insurance section 196",
+    "बीमा": "insurance section 196",
+    "आरसी": "registration certificate RC section 192",
+    "प्रदूषण": "PUC pollution CMVR rule 115 section 190(2)",
+    "पीयूसी": "PUC pollution CMVR rule 115 section 190(2)",
+    "ओवरस्पीडिंग": "overspeeding section 183",
+    "एफआईआर": "FIR Zero FIR BNSS section 173",
+    "पुलिस": "police FIR arrest BNSS",
+    "गिरफ्तारी": "arrest rights article 22 BNSS section 35",
+    "गिरफ्तार": "arrest rights article 22 BNSS section 35",
+    "जमानत": "bail anticipatory bail BNSS section 482",
+    "दहेज": "dowry prohibition act section 3 4",
+    "तलाक": "divorce mutual consent HMA section 13B",
+    "विवाह": "marriage hindu marriage special marriage act",
+    "शादी": "marriage hindu marriage special marriage act",
+    "चोरी": "theft BNS section 303",
+    "हत्या": "murder BNS section 103",
+    "धमकी": "criminal intimidation BNS section 351",
+    "धोखा": "cheating fraud BNS section 318",
+    "ठगी": "cheating fraud cyber BNS section 318 IT Act 66C",
+    "फ्रॉड": "cheating fraud cyber BNS section 318 IT Act 66C",
+    "साइबर": "cyber fraud IT Act section 66C 66D",
+    "उपभोक्ता": "consumer complaint CPA 2019 section 35",
+    "कंज्यूमर": "consumer complaint CPA 2019 section 35",
+    "रिफंड": "consumer complaint refund CPA 2019 section 35",
+    "संपत्ति": "property sale registration TPA",
+    "ज़मीन": "property land registration RFCTLARR",
+    "जमीन": "property land registration RFCTLARR",
+    "किरायेदार": "tenant lease notice TPA section 106",
+    "सैलरी": "salary gratuity employee labour",
+    "वेतन": "salary gratuity employee labour",
+    "ग्रेच्युटी": "gratuity 5 years labour law",
+    "वकील": "free legal aid NALSA Lok Adalat",
+    "सजा": "punishment penalty",
+    "दंड": "punishment penalty",
+    "अधिकार": "rights",
+    "कानून": "law",
+}
+
+_GREETING_RE = re.compile(
+    r"^\s*(?:hi+|hello+|hey+|namaste|namaskar|good\s+(?:morning|afternoon|evening)|hola|yo|hii+)\s*[!.?]*\s*$",
+    re.IGNORECASE,
+)
+_THANKS_RE = re.compile(
+    r"^\s*(?:thanks?|thank\s+you|thx|dhanyawad|shukriya|great\s+thanks|ok\s+thanks?)\s*[!.?]*\s*$",
+    re.IGNORECASE,
+)
+_ABOUT_RE = re.compile(
+    r"^\s*(?:who\s+are\s+you|what\s+are\s+you|what\s+can\s+you\s+do|help|how\s+does\s+this\s+work|tum\s+kaun\s+ho|kya\s+kar\s+sakte\s+ho)\s*[?!.]*\s*$",
+    re.IGNORECASE,
+)
 
 _TOKEN_RE = re.compile(r"[a-z0-9]+")
 
@@ -460,6 +550,20 @@ def tokenize_legal(text: str, stem: bool = True, drop_stopwords: bool = True) ->
     return tokens
 
 
+def detect_conversational_intent(query: str) -> str | None:
+    """Detect pure greeting/thanks/about messages without intercepting legal questions."""
+    stripped = query.strip()
+    if not stripped:
+        return None
+    if _GREETING_RE.match(stripped):
+        return "greeting"
+    if _THANKS_RE.match(stripped):
+        return "thanks"
+    if _ABOUT_RE.match(stripped):
+        return "about"
+    return None
+
+
 def detect_foreign_jurisdiction(query: str) -> str | None:
     """Detect explicit non-Indian jurisdiction queries (ignoring India/NRI comparisons)."""
     lowered = query.lower()
@@ -548,7 +652,7 @@ def extract_sections_from_text(text: str) -> list[dict[str, str]]:
 
 
 def normalize_hinglish_query(query: str) -> str:
-    """Fix typos and expand Hindi/Hinglish/legacy terms using longest-match-first spans."""
+    """Fix typos and expand Hindi (Devanagari/Hinglish) & legacy terms using longest-match-first."""
     original = clean_legal_text(query)
     typo_fixed = normalize_typos(original)
     lowered = typo_fixed.lower()
@@ -556,8 +660,19 @@ def normalize_hinglish_query(query: str) -> str:
     if typo_fixed.lower() != original.lower():
         expansions.append(typo_fixed)
 
-    # Sort longest phrases first and block overlapping shorter matches
-    # (prevents e.g. "triple talaq" from also firing bare "talaq" -> HMA 13B).
+    # 1) Devanagari Hindi phrase expansion (longest match first, non-overlapping)
+    dev_spans: list[tuple[int, int]] = []
+    for phrase, canonical in sorted(DEVANAGARI_TERM_MAP.items(), key=lambda kv: len(kv[0]), reverse=True):
+        idx = original.find(phrase)
+        if idx == -1:
+            continue
+        end = idx + len(phrase)
+        if any(idx < ue and end > us for us, ue in dev_spans):
+            continue
+        dev_spans.append((idx, end))
+        expansions.append(canonical)
+
+    # 2) Hinglish / legacy IPC-CrPC-IEA phrase expansion (longest match first, non-overlapping)
     used_spans: list[tuple[int, int]] = []
     for phrase, canonical in sorted(HINGLISH_TERM_MAP.items(), key=lambda kv: len(kv[0]), reverse=True):
         match = re.search(rf"(?<![a-z0-9]){re.escape(phrase)}(?![a-z0-9])", lowered)

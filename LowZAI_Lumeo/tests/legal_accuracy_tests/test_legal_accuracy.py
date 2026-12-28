@@ -256,3 +256,58 @@ def test_disambiguation_hinglish_evidence_and_foreign_jurisdiction(
     pronoun_q = rag_pipeline.answer("Can police arrest us without warrant?")
     assert pronoun_q.grounded is True
     assert pronoun_q.intent == "rights"
+
+
+def test_multiturn_anchor_devanagari_and_greetings(rag_pipeline: LowZAIRAGPipeline):
+    # 3-turn conversation stays anchored to Turn 1's topic across generic follow-up Turn 2
+    turn3 = rag_pipeline.answer(
+        "And what about repeat offence?",
+        conversation_history=[
+            {"query": "What is the fine for black film on car windows?", "summary": "CMVR Rule 100"},
+            {"query": "Are there any exceptions?", "summary": "Factory safety glass"},
+        ],
+    )
+    assert turn3.grounded is True
+    assert "Rule 100" in turn3.relevant_provisions[0]
+
+    # Pure greetings/meta return friendly assistant responses, while mixed queries still answer law
+    hi = rag_pipeline.answer("namaste")
+    assert hi.grounded is False
+    assert hi.engine_mode == "assistant_greeting"
+
+    about = rag_pipeline.answer("who are you")
+    assert about.grounded is False
+    assert about.engine_mode == "assistant_info"
+
+    mixed = rag_pipeline.answer("hi, what is black film fine?")
+    assert mixed.grounded is True
+    assert "Rule 100" in mixed.relevant_provisions[0]
+
+    # Devanagari Hindi legal & traffic queries
+    hindi_cases = [
+        ("हेलमेट चालान", "194D"),
+        ("ब्लैक फिल्म जुर्माना", "Rule 100"),
+        ("जीरो एफआईआर क्या है", "173"),
+        ("चेक बाउंस सजा", "138"),
+        ("तीन तलाक कानून", "Muslim Women"),
+        ("दहेज मांगने की सजा", "Dowry"),
+        ("गिरफ्तार अधिकार", "Article 22"),
+    ]
+    for query_text, expected in hindi_cases:
+        res = rag_pipeline.answer(query_text)
+        assert res.grounded is True, f"Expected grounded answer for {query_text}"
+        combined_top = f"{res.relevant_provisions[0]} | {res.applicable_law[0]}"
+        assert expected.lower() in combined_top.lower(), f"{query_text}: {combined_top}"
+
+    # Everyday Hinglish / citizen phrases
+    kagaz = rag_pipeline.answer("gadi bina kagaz challan")
+    assert kagaz.grounded is True
+    assert "181" in kagaz.relevant_provisions[0] or "192" in kagaz.relevant_provisions[0]
+
+    tenant = rag_pipeline.answer("tenant not vacating house")
+    assert tenant.grounded is True
+    assert "106" in tenant.relevant_provisions[0]
+
+    phone_chk = rag_pipeline.answer("police mobile check kar sakti hai kya")
+    assert phone_chk.grounded is True
+    assert "Article 21" in phone_chk.relevant_provisions[0]

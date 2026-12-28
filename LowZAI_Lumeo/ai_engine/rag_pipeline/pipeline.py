@@ -21,6 +21,7 @@ from ai_engine.retrieval.retriever import HybridLegalRetriever, RetrievalResult
 from ai_engine.text_processing.processor import (
     LEGAL_STOPWORDS,
     chunk_legal_document,
+    detect_conversational_intent,
     detect_foreign_jurisdiction,
     detect_query_intent,
     extract_statute_refs,
@@ -159,6 +160,23 @@ class LowZAIRAGPipeline:
         self.retriever = HybridLegalRetriever(self.embedder, self.vector_store)
         return len(self.chunks)
 
+    def _is_generic_followup(self, text: str) -> bool:
+        """True if a turn only asks a follow-up qualifier (e.g. 'Any exceptions?')."""
+        lowered = text.lower().strip()
+        tokens = [
+            t
+            for t in _TOKEN_RE.findall(normalize_typos(lowered))
+            if t not in _SUGGESTION_STOPWORDS and len(t) >= 2
+        ]
+        generic_qualifiers = {
+            "exception", "exceptions", "exempt", "exemption", "repeat",
+            "subsequent", "offence", "offense", "state", "rules", "penalty",
+            "penalties", "fine", "punishment", "jail", "imprisonment",
+            "more", "details", "again", "next", "this", "that", "there",
+            "delhi", "mumbai", "maharashtra", "karnataka",
+        }
+        return not tokens or all(t in generic_qualifiers for t in tokens)
+
     def _expand_with_history(
         self,
         query: str,
@@ -168,13 +186,76 @@ class LowZAIRAGPipeline:
             return query
         lowered = query.lower().strip()
         words = lowered.split()
-        is_followup = len(words) <= 6 or any(t in lowered for t in _FOLLOW_UP_TRIGGERS)
+        is_followup = (
+            len(words) <= 7
+            or any(t in lowered for t in _FOLLOW_UP_TRIGGERS)
+            or self._is_generic_followup(query)
+        )
         if not is_followup:
             return query
-        last_query = str(conversation_history[-1].get("query", "")).strip()
-        if not last_query:
+
+        # Walk backward to find the last substantive topic turn (skips bare
+        # follow-ups like "Are there any exceptions?" so 3+ turn chains stay anchored).
+        anchor_query = ""
+        for turn in reversed(list(conversation_history)):
+            candidate = str(turn.get("query", "")).strip()
+            if not candidate:
+                continue
+            if not self._is_generic_followup(candidate):
+                anchor_query = candidate
+                break
+        if not anchor_query:
+            anchor_query = str(conversation_history[-1].get("query", "")).strip()
+        if not anchor_query:
             return query
-        return f"{last_query} — {query}"
+        return f"{anchor_query} — {query}"
+
+    def _build_conversational_response(self, query: str, convo_intent: str) -> RAGResponse:
+        if convo_intent == "thanks":
+            summary = (
+                "You're welcome! Ask anytime if you have another question about "
+                "**Indian laws, traffic fines, rights, or legal procedures**."
+            )
+            mode = "assistant_greeting"
+        elif convo_intent == "about":
+            summary = (
+                "**LowZAI** is an AI-powered Indian Legal Intelligence Assistant grounded in "
+                "verified public Indian statutes and court judgments.\n\n"
+                "- **Traffic Law (14 categories):** Helmet, black film, HSRP, drunk driving, overspeeding, documents, PUC, overloading, and more.\n"
+                "- **Indian Law (20 categories):** BNS, BNSS, BSA, Constitution, Cyber/DPDP, Consumer, Property/RERA, Family, Labour, Banking, Tax, RTI, and more.\n"
+                "- **Languages:** Simple English, Hinglish, and common **Hindi (Devanagari)** queries."
+            )
+            mode = "assistant_info"
+        else:
+            summary = (
+                "Hello! I'm **LowZAI**, your Indian Legal Intelligence Assistant. "
+                "Ask me anything about **traffic fines, Indian laws, rights, or procedures** "
+                "in English, Hinglish, or Hindi."
+            )
+            mode = "assistant_greeting"
+
+        return RAGResponse(
+            query=query,
+            normalized_query=query.strip(),
+            module="general",
+            category="LowZAI Assistant",
+            jurisdiction="India",
+            grounded=False,
+            answer_summary=summary,
+            official_sources=[
+                {"source": "India Code (Central & State Acts)", "url": "https://www.indiacode.nic.in/"},
+                {"source": "Ministry of Road Transport & Highways", "url": "https://morth.nic.in/"},
+            ],
+            follow_up_suggestions=[
+                "What is the fine for black film on car windows?",
+                "Bina helmet bike chalane pe kitna challan hai?",
+                "Can police refuse to register a Zero FIR?",
+                "What is the punishment for cheque bounce under Section 138?",
+            ],
+            engine_mode=mode,
+            intent="general",
+            confidence=0.0,
+        )
 
     def answer(
         self,
@@ -187,6 +268,10 @@ class LowZAIRAGPipeline:
         conversation_history: Sequence[dict[str, str]] | None = None,
     ) -> RAGResponse:
         """Run query understanding, classification, retrieval, and grounded synthesis."""
+        convo_intent = detect_conversational_intent(query)
+        if convo_intent:
+            return self._build_conversational_response(query, convo_intent)
+
         foreign_country = detect_foreign_jurisdiction(query)
         if foreign_country and not jurisdiction_override:
             return RAGResponse(
