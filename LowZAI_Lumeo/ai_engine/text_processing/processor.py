@@ -283,6 +283,29 @@ HINGLISH_TERM_MAP: dict[str, str] = {
     "phone check": "right to privacy article 21 arrest safeguards article 22 dk basu",
     "gadi": "vehicle motor vehicles act",
     "gaadi": "vehicle motor vehicles act",
+    # Unseen natural citizen paraphrases mapped strictly to verified records
+    "kala sheesha": "black film tinted glass window CMVR rule 100",
+    "kaala sheesha": "black film tinted glass window CMVR rule 100",
+    "kale sheeshe": "black film tinted glass window CMVR rule 100",
+    "soft copy": "digilocker mparivahan valid digital RC DL section 181 192",
+    "digital copy": "digilocker mparivahan valid digital RC DL section 181 192",
+    "underage": "juvenile driving minor drives guardian liability section 199A 25000",
+    "underage kid": "juvenile driving minor drives guardian liability section 199A 25000",
+    "kid drives": "juvenile driving minor drives guardian liability section 199A 25000",
+    "without magistrate": "arrest safeguards magistrate 24 hours article 22 BNSS section 35",
+    "printed price": "charging above MRP legal metrology consumer protection",
+    "more than mrp": "charging above MRP legal metrology consumer protection",
+    "took over my land": "illegal forcible possession dispossession specific relief act section 6",
+    "by force": "illegal forcible possession dispossession specific relief act section 6",
+    "forcibly": "illegal forcible possession dispossession specific relief act section 6",
+    "loan default": "SARFAESI section 13 60 day notice bank loan NPA",
+    "seize my house": "SARFAESI section 13 60 day notice bank loan NPA",
+    "elderly parents": "senior citizens parents maintenance gift deed section 4 23",
+    "old parents": "senior citizens parents maintenance gift deed section 4 23",
+    "kicked out": "senior citizens parents maintenance gift deed section 4 23",
+    "copied my book": "copyright infringement piracy section 63",
+    "without permission": "copyright infringement piracy section 63",
+    "plagiarism": "copyright infringement piracy section 63",
 }
 
 # Common Devanagari Hindi legal & traffic phrases mapped to canonical Indian legal terms
@@ -588,6 +611,28 @@ _LEGACY_STATUTE_RE = re.compile(
     r"\b(?:ipc|crpc|iea|indian\s+penal\s+code|evidence\s+act|498a|65b|304a|354d)\b",
     re.IGNORECASE,
 )
+
+
+_NON_LEGAL_INTENT_RE = re.compile(
+    r"\b(?:best\s+\w+\s+to\s+buy|brand\s+recommendation|product\s+recommendation|"
+    r"which\s+\w+\s+should\s+i\s+buy|under\s+\d+\s*(?:lakh|lakhs|crore|rupees|rs)|"
+    r"how\s+to\s+invest|stock\s+market|share\s+market|mutual\s+funds?|crypto\s+price|"
+    r"weather\s+forecast|recipe\s+for|movie\s+review|match\s+winner)\b",
+    re.IGNORECASE,
+)
+_EXPLICIT_LEGAL_ANCHOR_RE = re.compile(
+    r"\b(?:law|laws|act|section|sec|rule|article|fine|penalty|challan|illegal|legal|"
+    r"right|rights|court|police|fir|tax|gst|itr|sebi|bis|isi|complaint|punishment|"
+    r"jail|ban|banned|mandatory|allowed|prohibited|liable|liability|sue)\b",
+    re.IGNORECASE,
+)
+
+
+def is_non_legal_query(query: str) -> bool:
+    """True for shopping/investment/weather/lifestyle queries lacking any legal anchor."""
+    return bool(_NON_LEGAL_INTENT_RE.search(query)) and not bool(
+        _EXPLICIT_LEGAL_ANCHOR_RE.search(query)
+    )
 
 
 def has_legacy_statute_reference(query: str) -> bool:

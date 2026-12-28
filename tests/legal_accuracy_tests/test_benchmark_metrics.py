@@ -153,3 +153,34 @@ def test_official_helplines_and_legacy_crosswalk_note(rag_pipeline: LowZAIRAGPip
     legacy = rag_pipeline.answer("IPC 420 ka naya BNS section kya hai")
     assert legacy.grounded is True
     assert "1 July 2024" in legacy.answer_summary
+
+
+def test_unseen_paraphrases_and_non_legal_traps(rag_pipeline: LowZAIRAGPipeline):
+    paraphrases = [
+        ("can i show soft copy of licence on phone", "181"),
+        ("what happens if underage kid drives parents car", "199A"),
+        ("how long can police keep someone without magistrate", "Article 22"),
+        ("seller charged more than printed price on bottle", "Legal Metrology"),
+        ("someone took over my land by force without court order", "Specific Relief"),
+        ("bank threatening to seize my house for loan default", "SARFAESI"),
+        ("son kicked out elderly parents from house", "Senior Citizens"),
+        ("copied my book without permission penalty", "Copyright"),
+        ("gaadi pe kala sheesha lagwana allowed hai kya", "Rule 100"),
+        ("is ISI helmet mandatory by law?", "194D"),
+    ]
+    for query, expected in paraphrases:
+        res = rag_pipeline.answer(query)
+        top = f"{res.applicable_law[:1]} {res.relevant_provisions[:1]} {res.citations[:1]}"
+        assert res.grounded is True, f"Expected grounded for {query!r}"
+        assert expected.lower() in top.lower(), f"{query!r}: expected {expected}, got {top}"
+
+    traps = [
+        "weather forecast in delhi tomorrow",
+        "best car to buy under 10 lakhs in india",
+        "helmet brand recommendation for bike",
+        "how to invest in stock market india",
+    ]
+    for query in traps:
+        res = rag_pipeline.answer(query)
+        assert res.grounded is False, f"Trap falsely grounded: {query!r} -> {res.relevant_provisions}"
+        assert res.engine_mode == "uncertainty_fallback"

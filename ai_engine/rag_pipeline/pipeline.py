@@ -26,6 +26,7 @@ from ai_engine.text_processing.processor import (
     detect_query_intent,
     extract_statute_refs,
     has_legacy_statute_reference,
+    is_non_legal_query,
     normalize_hinglish_query,
     normalize_typos,
     stem_token,
@@ -290,6 +291,36 @@ class LowZAIRAGPipeline:
         convo_intent = detect_conversational_intent(query)
         if convo_intent:
             return self._build_conversational_response(query, convo_intent)
+
+        if is_non_legal_query(query):
+            return RAGResponse(
+                query=query,
+                normalized_query=query.strip(),
+                module="general",
+                category="General Indian Law",
+                jurisdiction="India",
+                grounded=False,
+                answer_summary=(
+                    "LowZAI answers questions about **Indian laws, traffic rules, penalties, "
+                    "rights, and legal procedures**. This question appears to be outside legal "
+                    "information (e.g., shopping, investing, weather, or general advice), so I "
+                    "have not cited an unrelated statute.\n\n"
+                    "If you meant a legal question (like a tax, consumer, or motor vehicle rule), "
+                    "please rephrase mentioning the legal issue."
+                ),
+                official_sources=[
+                    {"source": "India Code (Central & State Acts)", "url": "https://www.indiacode.nic.in/"},
+                    {"source": "Ministry of Road Transport & Highways", "url": "https://morth.nic.in/"},
+                ],
+                follow_up_suggestions=[
+                    "What is the fine for black film on car windows?",
+                    "Can police refuse to register a Zero FIR?",
+                    "What is the late fee for ITR under Section 234F?",
+                ],
+                engine_mode="uncertainty_fallback",
+                intent="general",
+                confidence=0.0,
+            )
 
         foreign_country = detect_foreign_jurisdiction(query)
         if foreign_country and not jurisdiction_override:
