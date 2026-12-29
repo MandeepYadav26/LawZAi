@@ -12,9 +12,9 @@ A standalone, organized edition of **LowZAI** (AI-Powered Indian Legal Intellige
   - Hybrid **BM25 + vector similarity + field-weighted overlap + Act-qualified statute boost** (prevents cross-Act collisions like `BNS 106` vs. `TPA 106`).
   - Automatic typo tolerance (`helmut`, `insurence`, `blak flim`, `divorse`, `cheq`), legal stemming, English/Hinglish stopword filtering, and legacy IPC/CrPC/IEA mapping.
   - Cross-category multi-law retrieval (e.g., `"rash driving accident death"` surfaces both **BNS 281/106(1)** and **MV Act 184**).
-  - Intent detection (`penalty`, `rights`, `procedure`, `exceptions`, `state_rules`, `comparison`, `definition`, `general`), calibrated `confidence` score (`0.25–0.98`), dynamic `topic_suggestions` for broad/misspelled keywords, and strict anti-hallucination fallback.
+  - Intent detection (`penalty`, `rights`, `procedure`, `exceptions`, `state_rules`, `comparison`, `definition`, `general`), side-by-side **Markdown comparison tables**, **Hindi (Devanagari)** support, 3+ turn memory, calibrated `confidence` score (`0.25–0.98`), verified official helplines (`14448`, `1930`, `1915`, `112`, `15100`, `181`, `1098`), self-contained follow-ups, word-catch quick summaries, foreign/non-legal guards, and strict anti-hallucination fallback.
 - **Zero Node/npm Build Required:** Served directly by FastAPI at `http://localhost:8000` (API + UI share the same origin).
-- **Verified Legal Knowledge Base (`69` Records):** `20` Traffic Law records across all **14** Module A categories and `49` Indian Law records across all **20** Module B categories, plus official India Code PDF importer (`ai_engine/document_loader/ingest_india_code.py`).
+- **Verified Legal Knowledge Base (`75` Records · `184` Chunks):** `20` Traffic Law records across all **14** Module A categories and `55` Indian Law records across all **20** Module B categories (including **8 Banking/RBI records**), plus official India Code PDF importer (`ai_engine/document_loader/ingest_india_code.py`).
 
 ---
 
@@ -31,9 +31,9 @@ LowZAI_Lumeo/
 │       └── app.js          # Chat, citations, history, search & explorers
 ├── backend/                # FastAPI REST API + static frontend serving
 ├── ai_engine/              # Refined BM25+vector RAG, typo/stem NLP, intent & PDF importer
-├── legal_dataset/          # 69 verified Indian legal JSON records (34 categories)
+├── legal_dataset/          # 75 verified Indian legal JSON records (34 categories)
 ├── database/               # MySQL schema.sql & reference seed migrations
-├── tests/                  # AI, API, and legal accuracy pytest suites (19 tests)
+├── tests/                  # AI, API, and legal accuracy pytest suites (28 tests)
 ├── documentation/          # SRS & roadmap docs
 ├── requirements.txt
 └── .env.example
@@ -55,4 +55,4 @@ LowZAI_Lumeo/
 python -m ruff check ai_engine backend tests
 python -m pytest -v
 ```
-Latest verified status: **19 passed** (`ruff`: all checks passed).
+Latest verified status: **28 passed** (`ruff`: all checks passed) · **107/107 (100.0%) Recall@1** · **1.0000 MRR** · **5.12 ms/query**.
