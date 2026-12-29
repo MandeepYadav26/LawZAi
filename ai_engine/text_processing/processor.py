@@ -112,6 +112,9 @@ TYPO_CORRECTION_MAP: dict[str, str] = {
     "diff": "difference",
     "compair": "compare",
     "comparision": "comparison",
+    "eitizen": "citizen",
+    "citzen": "citizen",
+    "complint": "complaint",
 }
 
 # Map common Hindi / Hinglish, synonym & legacy IPC/CrPC/IEA terms to canonical Indian legal search terms

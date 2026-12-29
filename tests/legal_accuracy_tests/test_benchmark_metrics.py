@@ -265,13 +265,19 @@ def test_banking_sector_rbi_rules_and_screenshot_regressions(rag_pipeline: LowZA
 
 
 def test_every_generated_follow_up_suggestion_is_answerable(rag_pipeline: LowZAIRAGPipeline):
-    # Legacy screenshot query without history must still return verified complaint guidance
-    legacy_chip = rag_pipeline.answer(
-        "How can a citizen file a complaint or seek remedy under this law?"
-    )
-    assert legacy_chip.grounded is True
-    assert "Zero FIR" in legacy_chip.answer_summary
-    assert "14448" in legacy_chip.answer_summary
+    # Legacy screenshot queries (including typo "eitizen" and inside existing history)
+    for variant, hist in (
+        ("How can a citizen file a complaint or seek remedy under this law?", []),
+        ("How can a eitizen file a complaint or seek remedy under this law?", []),
+        (
+            "How can a eitizen file a complaint or seek remedy under this law?",
+            [{"query": "Outside coverage topic", "summary": "none"}],
+        ),
+    ):
+        legacy_chip = rag_pipeline.answer(variant, conversation_history=hist)
+        assert legacy_chip.grounded is True
+        assert "Zero FIR" in legacy_chip.answer_summary
+        assert "14448" in legacy_chip.answer_summary
 
     # Every suggestion emitted by every indexed record must resolve to a grounded answer
     for doc in rag_pipeline.documents:
