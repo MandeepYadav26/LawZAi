@@ -1,7 +1,7 @@
 {
   "project": "LowZAI",
-  "dataset_version": "3.0.0",
-  "last_updated": "2026-12-20",
+  "dataset_version": "3.1.0",
+  "last_updated": "2026-12-29",
   "coverage_note": "All 14 Module A Traffic categories and all 20 Module B Indian Law categories are expanded with major verified central Acts, BNS/BNSS/BSA transitions, and landmark Supreme Court rulings. Use ai_engine/document_loader/ingest_india_code.py to import additional full-text Act PDFs downloaded from India Code or MoRTH.",
   "official_portals": [
     {"name": "India Code", "url": "https://www.indiacode.nic.in/", "purpose": "Central & State Acts"},

@@ -220,6 +220,19 @@ _CURATED_PAIRS: list[tuple[frozenset[str], frozenset[str], str, str, list[tuple[
         ],
         "**Legal Metrology** governs accurate weights, measures, and MRP on packages, while **FSSAI** regulates food quality, safety, and adulteration.",
     ),
+    (
+        frozenset({"atm", "atm failed", "failed atm", "atm transaction", "atm failed transaction"}),
+        frozenset({"upi", "upi failed", "failed upi", "upi transaction", "upi failed transaction"}),
+        "Failed ATM Transaction (RBI TAT)",
+        "Failed UPI Transaction (RBI TAT)",
+        [
+            ("Governing Circular", "RBI DPSS.CO.PD No.629/2019-20", "RBI DPSS.CO.PD No.629/2019-20"),
+            ("Auto-Reversal Limit", "**T + 5 calendar days** (cash not dispensed, account debited)", "**T + 1 day** for P2P (person-to-person); **T + 5 days** for merchant/P2M"),
+            ("Delay Compensation", "**₹100 per day** automatic (*suo motu*) credit beyond T+5", "**₹100 per day** automatic (*suo motu*) credit beyond T+1 / T+5"),
+            ("Escalation", "Bank Nodal Officer → RBI Ombudsman (cms.rbi.org.in / 14448)", "Bank Nodal Officer → RBI Ombudsman (cms.rbi.org.in / 14448)"),
+        ],
+        "Both carry an automatic **₹100/day** delay compensation from the bank, but failed **ATM** withdrawals allow **T+5 days** while failed **UPI (P2P)** transfers allow only **T+1 day** (merchant P2M: T+5 days).",
+    ),
 ]
 
 

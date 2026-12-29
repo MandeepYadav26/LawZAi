@@ -121,6 +121,7 @@ class RAGResponse:
 
 
 _OFFICIAL_HELPLINES: dict[str, str] = {
+    "banking_laws": "14448 (RBI Ombudsman / CMS Helpline) / cms.rbi.org.in | 1930 (Financial/Cyber Fraud)",
     "cyber_laws": "1930 (National Cyber Crime Helpline) / cybercrime.gov.in",
     "womens_rights": "181 (Women Helpline) | 112 (Emergency)",
     "childrens_rights": "1098 (Childline India) | 112 (Emergency)",

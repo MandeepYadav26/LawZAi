@@ -1,0 +1,254 @@
+[
+  {
+    "id": "rbi-failed-txns-atm-tat-2019",
+    "module": "indian_law",
+    "category": "Banking & Financial Laws",
+    "category_slug": "banking_laws",
+    "topic": "Failed ATM, UPI, IMPS & NEFT Transactions (T+5 / T+1 Auto-Reversal & ₹100/Day Compensation)",
+    "act": "Reserve Bank of India (RBI) Circular on Harmonisation of Turn Around Time (TAT)",
+    "section": "DPSS.CO.PD No.629/02.01.014/2019-20 (T+5 / T+1 Auto-Reversal Rule)",
+    "subsections": [
+      "ATM / Micro-ATM (account debited, cash not dispensed): auto-reversal within T+5 calendar days",
+      "UPI (P2P) / IMPS / NEFT (debited, beneficiary not credited): auto-reversal within T+1 day",
+      "UPI (Merchant / P2M) pending confirmation: auto-reversal within T+5 days",
+      "Suo motu compensation of ₹100 per day of delay credited automatically without complaint"
+    ],
+    "jurisdiction": "India",
+    "state_specific_rules": "Applies uniformly across all banks and authorized payment system operators in India.",
+    "vehicle_type": "N/A",
+    "summary": "If an ATM debits your account without dispensing cash, the bank must automatically reverse the money within T+5 days (transaction date + 5 days). For any delay beyond T+5 days, the bank must automatically pay ₹100 per day as compensation. For failed UPI (P2P), IMPS, or NEFT transfers, the limit is T+1 day (₹100/day penalty beyond T+1). UPI merchant (P2M) failures have a T+5 day limit.",
+    "legal_text": "Under RBI Circular DPSS.CO.PD No.629/02.01.014/2019-20 dated 20 September 2019 on Harmonisation of Turn Around Time (TAT) and customer compensation for failed transactions, banks must pro-actively (suo motu) reverse failed domestic transactions within outer timelines: ATM/Micro-ATM cash not dispensed (T+5 days), UPI P2P/IMPS/NEFT (T+1 day), and UPI Merchant P2M (T+5 days). If reversal is delayed beyond the prescribed TAT for reasons not attributable to the customer, the bank must pay ₹100 per day of delay automatically without requiring the customer to lodge a complaint.",
+    "penalties": {
+      "first_offense": "₹100 per day automatic (suo motu) compensation paid to the customer for every day of delay beyond T+5 days (ATM/UPI P2M) or T+1 day (UPI P2P/IMPS/NEFT)",
+      "subsequent_offense": "Escalate to bank's Nodal Officer, then file free complaint on RBI Integrated Ombudsman Portal (cms.rbi.org.in / 14448)",
+      "imprisonment": "N/A (regulatory compensation mandate)"
+    },
+    "exceptions": "Applies only to domestic failed transactions not caused by customer error (such as wrong beneficiary account number or sharing PIN/OTP). Reversal beyond TAT triggers compensation only where delay is not attributable to the customer.",
+    "judgments": [],
+    "keywords": [
+      "atm",
+      "atm failed",
+      "cash not dispensed",
+      "money debited",
+      "not credited back",
+      "auto reversal",
+      "t+5",
+      "t+1",
+      "100 per day",
+      "upi failed",
+      "imps failed",
+      "neft failed",
+      "failed transaction",
+      "atm withdrawal"
+    ],
+    "source": "Reserve Bank of India (RBI)",
+    "source_url": "https://www.rbi.org.in/",
+    "last_verified": "2026-12-29"
+  },
+  {
+    "id": "rbi-unauthorised-txn-zero-liability",
+    "module": "indian_law",
+    "category": "Banking & Financial Laws",
+    "category_slug": "banking_laws",
+    "topic": "Unauthorized Bank / Card / UPI Transactions (Zero Liability & 10-Day Shadow Reversal)",
+    "act": "Reserve Bank of India (RBI) Customer Protection Directions",
+    "section": "Limiting Liability in Unauthorised Electronic Banking Transactions (2017 & Updated Directions)",
+    "subsections": [
+      "Bank fault / negligence: Zero customer liability regardless of reporting time",
+      "Third-party breach reported within 3 working days (moving to 5 calendar days from 1 Jan 2027): Zero liability",
+      "Third-party breach reported in 4 to 7 working days: Limited capped liability (e.g., ₹5,000 for basic savings accounts)",
+      "Shadow reversal credit within 10 working days of notifying the bank"
+    ],
+    "jurisdiction": "India",
+    "state_specific_rules": "Applies uniformly to all commercial, regional rural, and cooperative banks across India.",
+    "vehicle_type": "N/A",
+    "summary": "If money is debited via an unauthorized electronic transaction due to bank fault, you have Zero Liability. For third-party breaches (not your fault), reporting within 3 working days gives Zero Liability (updated to 5 calendar days for transactions from 1 January 2027). The bank must credit a shadow reversal within 10 working days of your complaint.",
+    "legal_text": "Under RBI guidelines on Limiting Liability of Customers in Unauthorised Electronic Banking Transactions (2017, updated under Responsible Business Conduct Directions), customers bear zero liability for contributory bank fraud/negligence, or for third-party breaches reported within 3 working days of bank communication (5 calendar days for transactions on/after 1 Jan 2027). Banks must provide a value-dated shadow reversal within 10 working days of notification. If loss occurs due to customer negligence (sharing OTP, PIN, password, or UPI MPIN), the customer bears loss occurring before reporting, and the bank bears loss occurring after reporting.",
+    "penalties": {
+      "first_offense": "Zero liability for customer if reported on time; bank must credit shadow reversal within 10 working days",
+      "subsequent_offense": "Escalate unresolved claims to RBI Integrated Ombudsman (cms.rbi.org.in / 14448)",
+      "imprisonment": "N/A (file cyber fraud complaint on 1930 / cybercrime.gov.in for criminal investigation)"
+    },
+    "exceptions": "If the customer voluntarily shares confidential credentials (OTP, PIN, password, or MPIN), the customer bears losses occurring prior to notifying the bank.",
+    "judgments": [],
+    "keywords": [
+      "unauthorized transaction",
+      "unauthorised transaction",
+      "zero liability",
+      "unknown debit",
+      "card fraud",
+      "bank fraud",
+      "shadow reversal",
+      "10 working days",
+      "3 working days",
+      "debit card scam",
+      "credit card fraud"
+    ],
+    "source": "Reserve Bank of India (RBI)",
+    "source_url": "https://www.rbi.org.in/",
+    "last_verified": "2026-12-29"
+  },
+  {
+    "id": "rbi-dicgc-deposit-insurance-5lakh",
+    "module": "indian_law",
+    "category": "Banking & Financial Laws",
+    "category_slug": "banking_laws",
+    "topic": "Bank Deposit Insurance up to ₹5 Lakh (DICGC Cover on Savings, FD, RD & Current Accounts)",
+    "act": "Deposit Insurance and Credit Guarantee Corporation (DICGC) Act, 1961",
+    "section": "DICGC ₹5 Lakh Deposit Insurance Limit (RBI Subsidiary)",
+    "subsections": [
+      "Covers up to ₹5,00,000 (principal + interest combined) per depositor per bank in the same right and capacity",
+      "Includes Savings, Fixed Deposit (FD), Recurring Deposit (RD), and Current accounts",
+      "Covers commercial, PSU, private, foreign branch, RRB, local area, and eligible cooperative banks"
+    ],
+    "jurisdiction": "India",
+    "state_specific_rules": "Applies uniformly across all DICGC-insured banks in India.",
+    "vehicle_type": "N/A",
+    "summary": "If an insured Indian bank fails, goes into liquidation, or is placed under withdrawal moratorium by the RBI, DICGC insures each depositor up to ₹5,00,000 (principal plus interest) per bank covering savings, FD, RD, and current accounts.",
+    "legal_text": "DICGC, a wholly-owned subsidiary of the Reserve Bank of India, insures bank deposits up to a maximum of ₹5,00,000 per depositor (principal and interest combined) in the same right and capacity across all branches of a bank. Covered accounts include savings, fixed deposits (FD), recurring deposits (RD), and current accounts held in commercial banks (including PSU, private, foreign bank branches, RRBs) and eligible cooperative banks.",
+    "penalties": {
+      "first_offense": "DICGC payouts up to ₹5,00,000 per depositor per bank upon liquidation, reconstruction, or RBI moratorium",
+      "subsequent_offense": "N/A",
+      "imprisonment": "N/A (deposit insurance protection)"
+    },
+    "exceptions": "Does not cover amounts exceeding ₹5 lakh per depositor in the same bank/capacity, or non-bank entities like NBFCs and mutual funds.",
+    "judgments": [],
+    "keywords": [
+      "dicgc",
+      "deposit insurance",
+      "5 lakh",
+      "bank failed",
+      "bank closed",
+      "fd safe",
+      "fixed deposit insurance",
+      "moratorium",
+      "savings account safe"
+    ],
+    "source": "Reserve Bank of India / DICGC",
+    "source_url": "https://www.dicgc.org.in/",
+    "last_verified": "2026-12-29"
+  },
+  {
+    "id": "rbi-property-docs-release-2023",
+    "module": "indian_law",
+    "category": "Banking & Financial Laws",
+    "category_slug": "banking_laws",
+    "topic": "Return of Original Property Documents After Loan Repayment (30 Days & ₹5,000/Day Penalty)",
+    "act": "Reserve Bank of India (RBI) Responsible Lending Conduct Directions, 2023",
+    "section": "RBI/2023-24/60 (Release of Property Documents Within 30 Days)",
+    "subsections": [
+      "Return all original movable/immovable property documents & remove registry charges within 30 days of full repayment",
+      "Delay attributable to lender: ₹5,000 per day compensation to the borrower",
+      "Lost/damaged original docs: lender bears duplicate copy costs + 30 extra days (60 total)"
+    ],
+    "jurisdiction": "India",
+    "state_specific_rules": "Applies to banks, NBFCs, HFCs, RRBs, cooperative banks, and ARCs across India (effective 1 December 2023).",
+    "vehicle_type": "N/A",
+    "summary": "After full repayment or settlement of a loan, banks and NBFCs must return all original property documents and remove registered charges within 30 days. For delays caused by the lender beyond 30 days, the lender must pay ₹5,000 per day to the borrower.",
+    "legal_text": "Under RBI Circular RBI/2023-24/60 dated 13 September 2023 (applicable where release fell due on or after 1 December 2023), all Regulated Entities must release original movable/immovable property documents and remove charges registered with any registry within 30 days after full repayment or settlement. If delayed due to the lender, compensation of ₹5,000 for each day of delay is payable. If documents are lost or damaged, the lender must assist in obtaining duplicate/certified copies, bear all costs, and gets an additional 30 days (60 days total) before the ₹5,000/day penalty begins.",
+    "penalties": {
+      "first_offense": "₹5,000 per day compensation paid by the bank/NBFC for each day of delay beyond 30 days (or 60 days if lost/damaged)",
+      "subsequent_offense": "Escalate to RBI Integrated Ombudsman (cms.rbi.org.in / 14448)",
+      "imprisonment": "N/A (regulatory compensation mandate)"
+    },
+    "exceptions": "Borrower may choose to collect documents at the servicing branch or any other designated office of the lender; timelines apply where delay is attributable to the lender.",
+    "judgments": [],
+    "keywords": [
+      "original documents",
+      "property documents",
+      "property papers",
+      "loan closed",
+      "loan repaid",
+      "5000 per day",
+      "30 days",
+      "noc",
+      "release documents",
+      "lost documents bank"
+    ],
+    "source": "Reserve Bank of India (RBI)",
+    "source_url": "https://www.rbi.org.in/",
+    "last_verified": "2026-12-29"
+  },
+  {
+    "id": "rbi-credit-card-closure-500-day",
+    "module": "indian_law",
+    "category": "Banking & Financial Laws",
+    "category_slug": "banking_laws",
+    "topic": "Credit Card Closure (7 Working Days & ₹500/Day Penalty) & Unsolicited Cards",
+    "act": "Reserve Bank of India (RBI) Master Direction – Credit and Debit Card Issuance and Conduct",
+    "section": "7-Working-Day Closure Rule, ₹500/Day Penalty & Unsolicited Card Prohibition",
+    "subsections": [
+      "Closure request with zero dues must be completed within 7 working days",
+      "Delay beyond 7 working days: ₹500 per calendar day penalty payable to cardholder",
+      "Unsolicited credit cards or upgrades without explicit documented consent are prohibited",
+      "Cards unused for over 1 year: issuer must initiate closure after 30-day notice if no response"
+    ],
+    "jurisdiction": "India",
+    "state_specific_rules": "Applies to all credit card issuing banks and NBFCs across India.",
+    "vehicle_type": "N/A",
+    "summary": "Once you request permanent closure of a credit card (with zero dues), the bank must close it within 7 working days or pay ₹500 per calendar day of delay. Banks cannot issue unsolicited credit cards or upgrade cards without your explicit consent.",
+    "legal_text": "Under RBI Master Directions on Credit and Debit Card Issuance and Conduct, card issuers must honour permanent closure requests within 7 working days (subject to clearing outstanding dues) through multiple channels (email, helpline, app, net banking). Failure to close within 7 working days attracts a penalty of ₹500 per calendar day of delay payable to the cardholder. Unsolicited issuance or upgrading of credit cards without explicit consent is strictly prohibited. Inactive cards unused for more than 1 year must be initiated for closure after notifying the cardholder with a 30-day window.",
+    "penalties": {
+      "first_offense": "₹500 per calendar day of delay payable directly to the cardholder beyond 7 working days",
+      "subsequent_offense": "Escalate to RBI Integrated Ombudsman (cms.rbi.org.in / 14448) including CIBIL reporting corrections",
+      "imprisonment": "N/A (regulatory penalty)"
+    },
+    "exceptions": "The 7-working-day clock begins only after all pending dues are cleared. Blocking/freezing a card temporarily does not count as permanent account closure.",
+    "judgments": [],
+    "keywords": [
+      "credit card closure",
+      "close credit card",
+      "cancel credit card",
+      "7 working days",
+      "500 per day",
+      "unsolicited card",
+      "inactive credit card",
+      "credit card rules",
+      "card upgrade consent"
+    ],
+    "source": "Reserve Bank of India (RBI)",
+    "source_url": "https://www.rbi.org.in/",
+    "last_verified": "2026-12-29"
+  },
+  {
+    "id": "rbi-integrated-ombudsman-2021",
+    "module": "indian_law",
+    "category": "Banking & Financial Laws",
+    "category_slug": "banking_laws",
+    "topic": "Filing a Free Banking Complaint (RBI Integrated Ombudsman Scheme, 14448 & CMS Portal)",
+    "act": "Reserve Bank – Integrated Ombudsman Scheme, 2021 (RB-IOS)",
+    "section": "One Nation, One Ombudsman (cms.rbi.org.in / Toll-Free 14448)",
+    "subsections": [
+      "Cost-free unified grievance redressal for Banks, NBFCs, Credit Cards, and UPI/Digital Payments",
+      "Grounds: deficiency in service (including delayed ATM/UPI reversals, unfair charges, harassment, closure delays)",
+      "File online at cms.rbi.org.in if bank does not resolve within 30 days or response is unsatisfactory"
+    ],
+    "jurisdiction": "India",
+    "state_specific_rules": "Centralised Receipt and Processing Centre (CRPC) operates nationwide online, by email, and by post in any language.",
+    "vehicle_type": "N/A",
+    "summary": "If a bank, NBFC, or payment app does not resolve your service complaint within 30 days (or gives an unsatisfactory reply), you can file a completely FREE online complaint under the RBI Integrated Ombudsman Scheme at cms.rbi.org.in or call 14448.",
+    "legal_text": "The Reserve Bank – Integrated Ombudsman Scheme, 2021 merges the earlier Banking, NBFC, and Digital Transactions Ombudsman schemes under 'One Nation, One Ombudsman'. Customers facing deficiency in service can complain free of cost on the RBI Complaint Management System (cms.rbi.org.in) or via CRPC after first approaching the regulated entity and waiting 30 days (or upon rejection/unsatisfactory reply).",
+    "penalties": {
+      "first_offense": "Cost-free Ombudsman resolution, directions to reverse wrongful debits/charges, and compensation awards for deficiency in service",
+      "subsequent_offense": "Appellate escalation mechanism under the Scheme",
+      "imprisonment": "N/A (regulatory redressal)"
+    },
+    "exceptions": "Customers must generally raise the complaint with their bank/NBFC first and allow up to 30 days before filing with the RBI Ombudsman.",
+    "judgments": [],
+    "keywords": [
+      "rbi ombudsman",
+      "banking complaint",
+      "bank complaint",
+      "rbi complaint",
+      "cms.rbi.org.in",
+      "14448",
+      "upi complaint",
+      "bank not listening",
+      "deficiency in banking",
+      "integrated ombudsman"
+    ],
+    "source": "Reserve Bank of India (RBI)",
+    "source_url": "https://cms.rbi.org.in/",
+    "last_verified": "2026-12-29"
+  }
+]

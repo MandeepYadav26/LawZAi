@@ -218,3 +218,47 @@ def test_comparison_queries_return_side_by_side_differences(rag_pipeline: LowZAI
         assert expected_detail.lower() in res.answer_summary.lower(), (
             f"{query!r} missing {expected_detail!r}"
         )
+
+
+def test_banking_sector_rbi_rules_and_screenshot_regressions(rag_pipeline: LowZAIRAGPipeline):
+    # Exact user screenshot 1 query must answer RBI T+5 / ₹100 per day (NOT SARFAESI)
+    atm_q = rag_pipeline.answer(
+        "if bank withdrawal money from atm do not get and after 5 days the bank did not credit back the money to account then"
+    )
+    assert atm_q.grounded is True
+    assert atm_q.citations[0]["id"] == "rbi-failed-txns-atm-tat-2019"
+    assert "T+5" in atm_q.answer_summary
+    assert "100 per day" in atm_q.answer_summary
+    assert "SARFAESI" not in atm_q.answer_summary
+    assert "14448" in atm_q.answer_summary
+
+    # Exact user screenshot 2 query (single word "atm") catches ATM T+5 rule (NOT SARFAESI)
+    atm_word = rag_pipeline.answer("atm")
+    assert atm_word.grounded is False
+    assert atm_word.engine_mode == "topic_suggestions"
+    assert "T+5" in atm_word.answer_summary
+    assert "SARFAESI" not in atm_word.answer_summary
+
+    banking_cases = [
+        ("atm se paise nahi nikle aur account se kat gaye", "rbi-failed-txns-atm-tat-2019"),
+        ("upi failed money debited not credited", "rbi-failed-txns-atm-tat-2019"),
+        ("unauthorized debit card transaction report zero liability", "rbi-unauthorised-txn-zero-liability"),
+        ("bank failed is my 5 lakh fd safe dicgc", "rbi-dicgc-deposit-insurance-5lakh"),
+        ("loan closed bank not returning original property documents", "rbi-property-docs-release-2023"),
+        ("bank not closing my credit card after 7 days", "rbi-credit-card-closure-500-day"),
+        ("how to file banking complaint rbi ombudsman", "rbi-integrated-ombudsman-2021"),
+        ("bank threatening to seize my house for loan default", "sarfaesi-2002-sec-13"),
+        ("cheque bounce punishment section 138", "ni-1881-sec-138"),
+    ]
+    for query, expected_id in banking_cases:
+        res = rag_pipeline.answer(query)
+        assert res.grounded is True, f"Expected grounded for {query!r}"
+        assert res.citations[0]["id"] == expected_id, (
+            f"{query!r}: expected {expected_id}, got {res.citations[0]['id']}"
+        )
+
+    atm_vs_upi = rag_pipeline.answer("difference between atm and upi failed transaction")
+    assert atm_vs_upi.grounded is True
+    assert "| --- |" in atm_vs_upi.answer_summary
+    assert "T + 5" in atm_vs_upi.answer_summary
+    assert "T + 1" in atm_vs_upi.answer_summary
