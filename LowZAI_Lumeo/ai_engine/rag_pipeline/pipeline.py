@@ -65,6 +65,17 @@ _FOLLOW_UP_TRIGGERS = (
     "how to",
     "procedure",
     "bail",
+    "file a complaint",
+    "seek remedy",
+    "remedy",
+    "this law",
+    "this act",
+    "this rule",
+)
+
+_GENERIC_COMPLAINT_RE = re.compile(
+    r"^\s*how\s+can\s+a\s+citizen\s+file\s+a\s+complaint\s+or\s+seek\s+remedy\s+under\s+this\s+(?:law|act|rule)\s*[?!.]*\s*$",
+    re.IGNORECASE,
 )
 
 
@@ -201,7 +212,8 @@ class LowZAIRAGPipeline:
             "subsequent", "offence", "offense", "state", "rules", "penalty",
             "penalties", "fine", "punishment", "jail", "imprisonment",
             "more", "details", "again", "next", "this", "that", "there",
-            "delhi", "mumbai", "maharashtra", "karnataka",
+            "law", "act", "rule", "citizen", "file", "complaint", "seek",
+            "remedy", "delhi", "mumbai", "maharashtra", "karnataka",
         }
         return not tokens or all(t in generic_qualifiers for t in tokens)
 
@@ -299,6 +311,56 @@ class LowZAIRAGPipeline:
         convo_intent = detect_conversational_intent(query)
         if convo_intent:
             return self._build_conversational_response(query, convo_intent)
+
+        # If a user clicks the legacy generic complaint chip without prior history,
+        # return verified Indian complaint & remedy portals instead of an error.
+        if _GENERIC_COMPLAINT_RE.match(query) and not conversation_history:
+            return RAGResponse(
+                query=query,
+                normalized_query=query.strip(),
+                module="indian_law",
+                category="Police & Legal Procedures",
+                jurisdiction="India",
+                grounded=True,
+                answer_summary=(
+                    "**How to File a Complaint or Seek Legal Remedy in India**\n"
+                    "Depending on the type of issue, citizens can use these official, free government redressal channels:\n\n"
+                    "- **Criminal Offences / Police Refusal (BNSS Section 173):** File a **Zero FIR** at any police station (or e-FIR signed within 3 days); escalate refusals to the SP or Magistrate. Emergency: **112**.\n"
+                    "- **Cyber / Online Fraud:** Report immediately at **cybercrime.gov.in** or call **1930**.\n"
+                    "- **Banking / ATM / UPI / Card Disputes:** Escalate to the bank's Nodal Officer, then file free at **cms.rbi.org.in** or call **14448** (RBI Ombudsman).\n"
+                    "- **Defective Goods / Services / E-Commerce:** File via **consumerhelpline.gov.in** (**1915**) or e-Daakhil / Jagriti.\n"
+                    "- **Women's / Children's Safety:** Women Helpline **181** | Childline **1098**.\n"
+                    "- **Free Lawyer / Legal Aid:** Contact **NALSA / DLSA** at **15100**."
+                ),
+                applicable_law=[
+                    "Bharatiya Nagarik Suraksha Sanhita, 2023 (BNSS)",
+                    "Consumer Protection Act, 2019",
+                    "Reserve Bank – Integrated Ombudsman Scheme, 2021",
+                    "Legal Services Authorities Act, 1987",
+                ],
+                relevant_provisions=[
+                    "BNSS Section 173 (Zero FIR & e-FIR)",
+                    "RBI Integrated Ombudsman (cms.rbi.org.in / 14448)",
+                    "Consumer Protection Act Section 35 (e-Daakhil / 1915)",
+                    "NALSA Free Legal Aid (15100)",
+                ],
+                official_sources=[
+                    {"source": "India Code (Central & State Acts)", "url": "https://www.indiacode.nic.in/"},
+                    {"source": "National Cyber Crime Reporting Portal", "url": "https://cybercrime.gov.in/"},
+                    {"source": "RBI Complaint Management System", "url": "https://cms.rbi.org.in/"},
+                    {"source": "National Consumer Helpline", "url": "https://consumerhelpline.gov.in/"},
+                ],
+                follow_up_suggestions=[
+                    "Can police refuse to register a Zero FIR?",
+                    "How to file a banking complaint with RBI Ombudsman?",
+                    "What is the procedure to file a consumer complaint under Section 35?",
+                    "How can I get a free lawyer through NALSA?",
+                ],
+                last_verified="2026-12-29",
+                engine_mode="deterministic_rag",
+                intent="procedure",
+                confidence=0.90,
+            )
 
         if is_non_legal_query(query):
             return RAGResponse(
@@ -761,7 +823,7 @@ class LowZAIRAGPipeline:
         if primary.get("module") == "traffic_law":
             suggestions.append("Are DigiLocker and mParivahan documents legally valid during checks?")
         else:
-            suggestions.append("How can a citizen file a complaint or seek remedy under this law?")
+            suggestions.append(f"How can a citizen file a complaint or seek remedy for {topic}?")
         return suggestions[:4]
 
     def _answer_comparison(
@@ -928,7 +990,7 @@ class LowZAIRAGPipeline:
         follow_ups = [
             f"What is the penalty or legal effect for {side_a.strip()}?",
             f"What are the exceptions for {side_b.strip()}?",
-            "How can a citizen file a complaint or seek remedy under this law?",
+            f"How can a citizen file a complaint or seek remedy for {side_a.strip()}?",
         ]
 
         return RAGResponse(
