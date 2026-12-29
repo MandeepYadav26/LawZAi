@@ -1,7 +1,7 @@
 import { useState } from "react";
 
-function renderInlineBold(text) {
-  const parts = String(text).split(/(\*\*[^*]+\*\*)/g);
+function renderInlineFormatting(text) {
+  const parts = String(text).split(/(\*\*[^*]+\*\*|\*[^*\n]+\*)/g);
   return parts.map((part, idx) => {
     if (part.startsWith("**") && part.endsWith("**") && part.length > 4) {
       return (
@@ -10,8 +10,29 @@ function renderInlineBold(text) {
         </strong>
       );
     }
+    if (part.startsWith("*") && part.endsWith("*") && part.length > 2) {
+      return (
+        <em key={idx} className="italic text-slate-300">
+          {part.slice(1, -1)}
+        </em>
+      );
+    }
     return part;
   });
+}
+
+function parseTableCells(line) {
+  return line
+    .trim()
+    .replace(/^\|/, "")
+    .replace(/\|$/, "")
+    .split("|")
+    .map((c) => c.trim());
+}
+
+function isTableSeparator(line) {
+  const cells = parseTableCells(line);
+  return cells.length >= 2 && cells.every((c) => /^:?-{2,}:?$/.test(c));
 }
 
 function FormattedProse({ text }) {
@@ -25,13 +46,49 @@ function FormattedProse({ text }) {
     <div className="space-y-3.5 text-[15.5px] leading-[1.75] text-slate-200">
       {blocks.map((block, bIdx) => {
         const lines = block.split("\n").map((l) => l.trim()).filter(Boolean);
+
+        // Render Markdown comparison tables cleanly
+        if (lines.length >= 3 && lines[0].includes("|") && isTableSeparator(lines[1])) {
+          const headers = parseTableCells(lines[0]);
+          const bodyRows = lines.slice(2).filter((l) => l.includes("|")).map(parseTableCells);
+          return (
+            <div key={bIdx} className="overflow-x-auto rounded-xl border border-white/[0.10] bg-obsidian-900/80">
+              <table className="w-full min-w-[420px] border-collapse text-left text-[13.5px] leading-relaxed">
+                <thead>
+                  <tr className="border-b border-gold-400/25 bg-midnight-900/90">
+                    {headers.map((h, hIdx) => (
+                      <th key={hIdx} className="px-3.5 py-2.5 font-semibold text-gold-200">
+                        {renderInlineFormatting(h)}
+                      </th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {bodyRows.map((row, rIdx) => (
+                    <tr
+                      key={rIdx}
+                      className={rIdx % 2 === 0 ? "border-b border-white/[0.06]" : "border-b border-white/[0.06] bg-white/[0.02]"}
+                    >
+                      {row.map((cell, cIdx) => (
+                        <td key={cIdx} className="px-3.5 py-2.5 align-top text-slate-200">
+                          {renderInlineFormatting(cell)}
+                        </td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          );
+        }
+
         const isList = lines.length > 0 && lines.every((l) => /^([-*]|\d+\.)\s+/.test(l));
 
         if (isList) {
           return (
             <ul key={bIdx} className="list-disc space-y-1.5 pl-5 text-[15px] leading-relaxed text-slate-200">
               {lines.map((line, lIdx) => (
-                <li key={lIdx}>{renderInlineBold(line.replace(/^([-*]|\d+\.)\s+/, ""))}</li>
+                <li key={lIdx}>{renderInlineFormatting(line.replace(/^([-*]|\d+\.)\s+/, ""))}</li>
               ))}
             </ul>
           );
@@ -39,7 +96,7 @@ function FormattedProse({ text }) {
 
         return (
           <p key={bIdx} className="whitespace-pre-line">
-            {renderInlineBold(block)}
+            {renderInlineFormatting(block)}
           </p>
         );
       })}

@@ -184,3 +184,37 @@ def test_unseen_paraphrases_and_non_legal_traps(rag_pipeline: LowZAIRAGPipeline)
         res = rag_pipeline.answer(query)
         assert res.grounded is False, f"Trap falsely grounded: {query!r} -> {res.relevant_provisions}"
         assert res.engine_mode == "uncertainty_fallback"
+
+
+def test_comparison_queries_return_side_by_side_differences(rag_pipeline: LowZAIRAGPipeline):
+    # Exact user screenshot query (with typo "diffrence")
+    fir_comp = rag_pipeline.answer("what is diffrence between fir and zero fir")
+    assert fir_comp.grounded is True
+    assert fir_comp.intent == "comparison"
+    assert "| Aspect |" in fir_comp.answer_summary
+    assert "Zero FIR" in fir_comp.answer_summary
+    assert "Key Difference" in fir_comp.answer_summary
+    assert "territorial jurisdiction" in fir_comp.answer_summary.lower()
+
+    # General coverage across curated, two-doc, same-doc, Hinglish, and Hindi pairs
+    general_pairs = [
+        ("difference between zero fir and e-fir", "3 days"),
+        ("FIR aur Zero FIR mein kya fark hai", "any police station"),
+        ("CrPC 482 vs BNSS 482", "anticipatory bail"),
+        ("Article 32 vs Article 226", "High Court"),
+        ("theft vs robbery", "309"),
+        ("theft vs snatching", "304"),
+        ("black film vs hsrp", "Rule 50"),
+        ("cheque bounce vs cheating", "138"),
+        ("hindu marriage act vs special marriage act", "Special Marriage"),
+        ("defamation vs criminal intimidation", "356"),
+        ("drunk driving vs overspeeding", "183"),
+    ]
+    for query, expected_detail in general_pairs:
+        res = rag_pipeline.answer(query)
+        assert res.grounded is True, f"Failed grounding for {query!r}"
+        assert res.intent == "comparison", f"Wrong intent for {query!r}: {res.intent}"
+        assert "| --- |" in res.answer_summary, f"Missing comparison table for {query!r}"
+        assert expected_detail.lower() in res.answer_summary.lower(), (
+            f"{query!r} missing {expected_detail!r}"
+        )

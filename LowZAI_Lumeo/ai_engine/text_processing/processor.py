@@ -104,6 +104,14 @@ TYPO_CORRECTION_MAP: dict[str, str] = {
     "jale": "jail",
     "bale": "bail",
     "acident": "accident",
+    "diffrence": "difference",
+    "diference": "difference",
+    "differnce": "difference",
+    "differance": "difference",
+    "diffrent": "different",
+    "diff": "difference",
+    "compair": "compare",
+    "comparision": "comparison",
 }
 
 # Map common Hindi / Hinglish, synonym & legacy IPC/CrPC/IEA terms to canonical Indian legal search terms
@@ -484,7 +492,7 @@ _INTENT_PATTERNS: tuple[tuple[str, tuple[str, ...]], ...] = (
     ("procedure", ("how to", "procedure", "process", "file", "register", "apply", "steps", "kaise kare", "complaint kaise", "claim", "where to report")),
     ("rights", ("my rights", "legal rights", "police rights", "arrest rights", "rights", "what are my", "can police", "can a", "can school", "can employer", "can bank", "can landlord", "is it legal", "am i eligible", "safeguard", "protection")),
     ("penalty", ("fine", "penalty", "penalties", "challan", "chalan", "punishment", "jail", "imprisonment", "kitna", "how much", "late fee", "repeat offence", "subsequent", "saza")),
-    ("comparison", ("difference between", "vs", "versus", "compare", "old ipc", "replaced ipc", "new law", "new bns", "new bnss", "new bsa", "naya bns", "naya bnss", "ka naya")),
+    ("comparison", ("difference between", "difference", "distinguish between", "vs", "versus", "compare", "comparison", "fark", "antar", "old ipc", "replaced ipc", "new law", "new bns", "new bnss", "new bsa", "naya bns", "naya bnss", "ka naya")),
 )
 
 
@@ -691,6 +699,54 @@ def extract_statute_refs(text: str) -> list[str]:
         refs.add(code)
 
     return sorted(refs)
+
+
+_COMPARE_LEADING_RE = re.compile(
+    r"^(?:what\s+is\s+(?:the\s+)?|what(?:'s|\s+are)\s+(?:the\s+)?|tell\s+(?:me\s+)?(?:the\s+)?|explain\s+(?:the\s+)?|give\s+(?:me\s+)?(?:the\s+)?|show\s+(?:the\s+)?)",
+    re.IGNORECASE,
+)
+_COMPARE_TRAILING_RE = re.compile(
+    r"(?:\s+(?:in\s+india|under\s+indian\s+law|in\s+indian\s+law|mein\s+(?:kya\s+)?(?:fark|antar)(?:\s+hai)?|kya\s+(?:fark|antar)(?:\s+hai)?|में\s*(?:क्या\s*)?(?:अंतर|फर्क)(?:\s*है)?|hai\s+kya|kya\s+hai))?[?.!]*$",
+    re.IGNORECASE,
+)
+_COMPARE_PATTERNS: tuple[re.Pattern[str], ...] = (
+    re.compile(
+        r"(?:difference|differences|distinction|distinguish|comparison)\s+(?:between|of|in)\s+(.+?)\s+(?:and|vs\.?|versus|&)\s+(.+)",
+        re.IGNORECASE,
+    ),
+    re.compile(r"compare\s+(.+?)\s+(?:and|with|vs\.?|versus|to)\s+(.+)", re.IGNORECASE),
+    re.compile(r"(.+?)\s+(?:vs\.?|versus)\s+(.+)", re.IGNORECASE),
+    re.compile(r"(.+?)\s+(?:aur|और)\s+(.+?)\s+(?:mein|में)\s+(?:kya\s+)?(?:fark|antar|अंतर|फर्क)", re.IGNORECASE),
+)
+
+
+def _clean_side(side: str) -> str:
+    cleaned = _COMPARE_TRAILING_RE.sub("", side.strip()).strip(" \"'.,?!:;-")
+    cleaned = re.sub(r"^(?:a|an|the)\s+", "", cleaned, flags=re.IGNORECASE).strip()
+    return cleaned
+
+
+def extract_comparison_sides(query: str) -> tuple[str, str] | None:
+    """Parse any comparison query ('difference between X and Y', 'X vs Y', Hinglish/Hindi)."""
+    if not query or not query.strip():
+        return None
+    normalized = normalize_typos(clean_legal_text(query))
+    stripped = _COMPARE_LEADING_RE.sub("", normalized).strip()
+    for pat in _COMPARE_PATTERNS:
+        match = pat.search(stripped)
+        if not match:
+            continue
+        side_a = _clean_side(match.group(1))
+        side_b = _clean_side(match.group(2))
+        if (
+            len(side_a) >= 2
+            and len(side_b) >= 2
+            and side_a.lower() != side_b.lower()
+            and len(side_a) <= 70
+            and len(side_b) <= 70
+        ):
+            return side_a, side_b
+    return None
 
 
 def detect_query_intent(query: str) -> str:

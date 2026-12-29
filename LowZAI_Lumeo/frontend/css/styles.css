@@ -1527,3 +1527,39 @@ a {
     padding: 0 12px;
   }
 }
+
+/* Markdown Comparison Tables */
+.legal-table-wrap {
+  overflow-x: auto;
+  margin: 12px 0;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: #ffffff;
+}
+.legal-table {
+  width: 100%;
+  min-width: 400px;
+  border-collapse: collapse;
+  font-size: 13.5px;
+  line-height: 1.5;
+  text-align: left;
+}
+.legal-table th {
+  padding: 10px 12px;
+  background: #f5f3ff;
+  color: #4c1d95;
+  font-weight: 600;
+  border-bottom: 1px solid #e9e3ff;
+}
+.legal-table td {
+  padding: 9px 12px;
+  vertical-align: top;
+  border-bottom: 1px solid #f1f0f5;
+  color: var(--ink);
+}
+.legal-table tbody tr:last-child td {
+  border-bottom: none;
+}
+.legal-table tbody tr:nth-child(even) {
+  background: #faf9fd;
+}

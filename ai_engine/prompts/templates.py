@@ -41,6 +41,7 @@ def build_rag_prompt(
     conversation_history: Sequence[dict[str, str]] | None = None,
     intent: str = "general",
     cross_category_note: str = "",
+    comparison_sides: tuple[str, str] | None = None,
 ) -> str:
     """Format retrieved legal chunks, intent guidance, and optional history into a grounded LLM prompt."""
     context_blocks: list[str] = []
@@ -76,6 +77,14 @@ def build_rag_prompt(
             history_block = "Recent Conversation Context:\n" + "\n".join(recent_turns) + "\n\n"
 
     intent_guide = _INTENT_INSTRUCTIONS.get(intent, _INTENT_INSTRUCTIONS["general"])
+    if comparison_sides:
+        side_a, side_b = comparison_sides
+        intent_guide = (
+            f"The user specifically asked for the DIFFERENCE between **{side_a}** and **{side_b}**. "
+            f"Respond with a clear Markdown comparison table (`| Aspect | {side_a} | {side_b} |`) "
+            "covering Applicable Law, Section, Meaning/Scope, Jurisdiction/Condition, and Penalty/Effect, "
+            "followed by a 1-sentence **Key Difference** takeaway. Do NOT summarize only one side."
+        )
     cross_note = f"\nCross-Category Context: {cross_category_note}\n" if cross_category_note else ""
     joined_context = "\n\n---\n\n".join(context_blocks)
     return (

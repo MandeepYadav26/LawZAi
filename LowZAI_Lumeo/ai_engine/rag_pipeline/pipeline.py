@@ -17,6 +17,12 @@ from ai_engine.classification.classifier import (
 from ai_engine.document_loader.loader import LegalDocument, load_json_dataset
 from ai_engine.embeddings.embedder import BaseEmbedder, create_embedder
 from ai_engine.prompts.templates import LEGAL_DISCLAIMER, build_rag_prompt
+from ai_engine.rag_pipeline.comparison import (
+    find_curated_comparison,
+    format_curated_table,
+    format_same_doc_comparison,
+    format_two_doc_comparison,
+)
 from ai_engine.retrieval.retriever import HybridLegalRetriever, RetrievalResult
 from ai_engine.text_processing.processor import (
     LEGAL_STOPWORDS,
@@ -24,6 +30,7 @@ from ai_engine.text_processing.processor import (
     detect_conversational_intent,
     detect_foreign_jurisdiction,
     detect_query_intent,
+    extract_comparison_sides,
     extract_statute_refs,
     has_legacy_statute_reference,
     is_non_legal_query,
@@ -356,6 +363,18 @@ class LowZAIRAGPipeline:
         contextual_query = self._expand_with_history(query, conversation_history)
         normalized = normalize_hinglish_query(contextual_query)
         intent = detect_query_intent(query)
+        comparison_sides = extract_comparison_sides(query)
+        if comparison_sides:
+            comp_resp = self._answer_comparison(
+                query=query,
+                normalized=normalized,
+                sides=comparison_sides,
+                jurisdiction_override=jurisdiction_override,
+                conversation_history=conversation_history,
+            )
+            if comp_resp is not None:
+                return comp_resp
+
         classification: QueryClassification = self.classifier.classify(normalized)
 
         target_jurisdiction = jurisdiction_override or classification.jurisdiction
@@ -743,6 +762,196 @@ class LowZAIRAGPipeline:
         else:
             suggestions.append("How can a citizen file a complaint or seek remedy under this law?")
         return suggestions[:4]
+
+    def _answer_comparison(
+        self,
+        query: str,
+        normalized: str,
+        sides: tuple[str, str],
+        jurisdiction_override: str | None = None,
+        conversation_history: Sequence[dict[str, str]] | None = None,
+    ) -> RAGResponse | None:
+        """Retrieve both sides of a difference query and synthesize a true side-by-side answer."""
+        assert self.retriever is not None
+        side_a, side_b = sides
+        norm_a = normalize_hinglish_query(side_a)
+        norm_b = normalize_hinglish_query(side_b)
+        classification = self.classifier.classify(normalized)
+        target_jurisdiction = jurisdiction_override or classification.jurisdiction
+
+        hits_a = self.retriever.retrieve(
+            norm_a,
+            top_k=2,
+            jurisdiction=target_jurisdiction,
+            allow_single_word=True,
+        )
+        hits_b = self.retriever.retrieve(
+            norm_b,
+            top_k=2,
+            jurisdiction=target_jurisdiction,
+            allow_single_word=True,
+        )
+
+        # Fallback: retrieve combined query if either side alone yielded nothing
+        if not hits_a and not hits_b:
+            return None
+        if not hits_a:
+            hits_a = hits_b[:1]
+        if not hits_b:
+            hits_b = hits_a[:1]
+
+        # Collect unique hits across both sides (preserving order)
+        combined_hits: list[RetrievalResult] = []
+        seen_ids: set[str] = set()
+        for h in (*hits_a[:1], *hits_b[:1], *hits_a[1:], *hits_b[1:]):
+            rid = str(h.metadata.get("id", h.chunk_id))
+            if rid in seen_ids:
+                continue
+            seen_ids.add(rid)
+            combined_hits.append(h)
+            if len(combined_hits) >= 3:
+                break
+
+        hit_a = hits_a[0]
+        hit_b = hits_b[0]
+        id_a = str(hit_a.metadata.get("id", ""))
+        id_b = str(hit_b.metadata.get("id", ""))
+
+        # Try Gemini LLM first when configured (passing explicit comparison instruction)
+        engine_mode = "deterministic_rag"
+        summary_text = ""
+        if self.gemini_api_key and not self.gemini_api_key.startswith("replace-"):
+            prompt = build_rag_prompt(
+                query,
+                normalized,
+                combined_hits,
+                conversation_history=conversation_history,
+                intent="comparison",
+                comparison_sides=sides,
+            )
+            try:
+                from google import genai
+
+                client = genai.Client(api_key=self.gemini_api_key)
+                resp = client.models.generate_content(model=self.llm_model, contents=prompt)
+                if getattr(resp, "text", None):
+                    summary_text = str(resp.text).strip()
+                    engine_mode = "gemini_rag"
+            except Exception:
+                try:
+                    import google.generativeai as legacy_genai
+
+                    legacy_genai.configure(api_key=self.gemini_api_key)
+                    model = legacy_genai.GenerativeModel(self.llm_model)
+                    resp = model.generate_content(prompt, request_options={"timeout": 12})
+                    if getattr(resp, "text", None):
+                        summary_text = str(resp.text).strip()
+                        engine_mode = "gemini_legacy_rag"
+                except Exception:
+                    pass
+
+        if not summary_text:
+            curated = find_curated_comparison(side_a, side_b)
+            if curated:
+                summary_text = format_curated_table(*curated)
+            elif id_a != id_b:
+                summary_text = format_two_doc_comparison(side_a, side_b, hit_a, hit_b)
+            else:
+                summary_text = format_same_doc_comparison(side_a, side_b, hit_a)
+
+            helpline = _OFFICIAL_HELPLINES.get(str(hit_a.metadata.get("category_slug") or ""))
+            if not helpline:
+                helpline = _OFFICIAL_HELPLINES.get(str(hit_b.metadata.get("category_slug") or ""))
+            if helpline:
+                summary_text += f"\n\n- **Official Helpline:** {helpline}"
+            crosswalk = _legacy_crosswalk_note(query)
+            if crosswalk:
+                summary_text += f"\n\n{crosswalk}"
+
+        # Build structured response metadata from all retrieved comparison sources
+        applicable_law: list[str] = []
+        provisions: list[str] = []
+        judgments: list[str] = []
+        penalties: list[str] = []
+        exceptions: list[str] = []
+        state_rules: list[str] = []
+        sources: list[dict[str, str]] = []
+        citations: list[dict[str, Any]] = []
+        verified_dates: list[str] = []
+        seen_sources: set[str] = set()
+
+        for hit in combined_hits:
+            meta = hit.metadata
+            act = str(meta.get("act", ""))
+            sec = str(meta.get("section", ""))
+            if act and act not in applicable_law:
+                applicable_law.append(act)
+            prov = f"{act} — {sec}" if act and sec else sec or act
+            if prov and prov not in provisions:
+                provisions.append(prov)
+            for j in meta.get("judgments") or []:
+                if j not in judgments:
+                    judgments.append(j)
+            pen_dict = meta.get("penalties") or {}
+            if pen_dict.get("first_offense"):
+                penalties.append(f"{sec} (First offence): {pen_dict['first_offense']}")
+            exc = str(meta.get("exceptions") or "").strip()
+            if exc and exc not in exceptions:
+                exceptions.append(exc)
+            sr = str(meta.get("state_specific_rules") or "").strip()
+            if sr and sr not in state_rules:
+                state_rules.append(sr)
+            src_name = str(meta.get("source") or "")
+            src_url = str(meta.get("source_url") or "")
+            src_key = f"{src_name}|{src_url}"
+            if src_key not in seen_sources and src_name:
+                seen_sources.add(src_key)
+                sources.append({"source": src_name, "url": src_url})
+            if meta.get("last_verified"):
+                verified_dates.append(str(meta["last_verified"]))
+            citations.append(
+                {
+                    "id": meta.get("id"),
+                    "act": act,
+                    "section": sec,
+                    "category": meta.get("category"),
+                    "jurisdiction": meta.get("jurisdiction"),
+                    "source_url": src_url,
+                    "last_verified": meta.get("last_verified"),
+                    "relevance_score": round(hit.combined_score, 4),
+                }
+            )
+
+        best_score = max(hit_a.combined_score, hit_b.combined_score)
+        confidence = round(min(0.98, max(0.35, 1.0 - math.exp(-1.75 * best_score))), 2)
+        follow_ups = [
+            f"What is the penalty or legal effect for {side_a.strip()}?",
+            f"What are the exceptions for {side_b.strip()}?",
+            "How can a citizen file a complaint or seek remedy under this law?",
+        ]
+
+        return RAGResponse(
+            query=query,
+            normalized_query=normalized,
+            module=str(hit_a.metadata.get("module") or classification.module),
+            category=str(hit_a.metadata.get("category") or classification.category),
+            jurisdiction=target_jurisdiction,
+            grounded=True,
+            answer_summary=summary_text,
+            applicable_law=applicable_law,
+            relevant_provisions=provisions,
+            supreme_court_judgments=judgments,
+            applicable_penalties=penalties,
+            exceptions=exceptions,
+            state_specific_rules=state_rules,
+            official_sources=sources,
+            follow_up_suggestions=follow_ups,
+            last_verified=max(verified_dates) if verified_dates else None,
+            citations=citations,
+            engine_mode=engine_mode,
+            intent="comparison",
+            confidence=confidence,
+        )
 
     def _build_grounded_response(
         self,
