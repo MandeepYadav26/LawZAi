@@ -1,14 +1,9 @@
-"""Application controllers orchestrating auth, RAG chat, and legal search."""
-
 from __future__ import annotations
-
 import json
 import time
 from collections import defaultdict, deque
 from typing import Any
-
 from fastapi import HTTPException, status
-
 from ai_engine.classification.classifier import INDIAN_LAW_RULES, TRAFFIC_CATEGORY_RULES
 from ai_engine.rag_pipeline.pipeline import LowZAIRAGPipeline
 from backend.authentication.auth_handler import (
@@ -18,7 +13,7 @@ from backend.authentication.auth_handler import (
 )
 from backend.config import settings
 from backend.database.connection import DatabaseManager, get_db_manager
-from backend.models.entities import ChatHistoryRepository, UserRepository
+from backend.ebtry.entities import ChatHistoryRepository, UserRepository
 from backend.schemas.api_schemas import (
     AuthResponse,
     CategoryInfo,
@@ -50,7 +45,6 @@ CATEGORY_DESCRIPTIONS: dict[str, str] = {
 
 
 class SlidingWindowRateLimiter:
-    """Simple per-client sliding-window rate limiter (requests per 60 seconds)."""
 
     def __init__(self, max_per_minute: int = 60) -> None:
         self.max_per_minute = max_per_minute
@@ -70,7 +64,6 @@ class SlidingWindowRateLimiter:
 
 
 class AppController:
-    """Central service container for LowZAI FastAPI routes."""
 
     def __init__(
         self,

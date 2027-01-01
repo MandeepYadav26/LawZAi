@@ -1,4 +1,3 @@
-"""LowZAI FastAPI application entrypoint (Lumeo HTML/CSS Edition)."""
 
 from __future__ import annotations
 
@@ -35,8 +34,6 @@ def create_app() -> FastAPI:
                 *settings.allowed_origins,
                 "http://localhost:8000",
                 "http://127.0.0.1:8000",
-                "http://localhost:5500",
-                "http://127.0.0.1:5500",
             ]
         )
     )
@@ -60,7 +57,6 @@ def create_app() -> FastAPI:
     app.include_router(traffic_router, prefix=settings.api_prefix)
     app.include_router(law_router, prefix=settings.api_prefix)
 
-    # Serve pure HTML/CSS/JS Lumeo frontend from the same origin
     if (FRONTEND_DIR / "css").exists():
         app.mount("/css", StaticFiles(directory=FRONTEND_DIR / "css"), name="css")
     if (FRONTEND_DIR / "js").exists():

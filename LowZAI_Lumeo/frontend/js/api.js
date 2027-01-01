@@ -1,5 +1,3 @@
-/* LowZAI API Client (Pure Vanilla JS) */
-
 (function () {
   const isSameFastApiOrigin =
     window.location.protocol.startsWith("http") &&

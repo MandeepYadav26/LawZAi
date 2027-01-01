@@ -250,5 +250,88 @@
     "source": "Reserve Bank of India (RBI)",
     "source_url": "https://cms.rbi.org.in/",
     "last_verified": "2026-12-29"
+  },
+  {
+    "id": "rbi-cibil-dispute-30-days-2023",
+    "module": "indian_law",
+    "category": "Banking & Financial Laws",
+    "category_slug": "banking_laws",
+    "topic": "CIBIL / Credit Report Error Dispute (30 Calendar Days & ₹100/Day Compensation)",
+    "act": "Reserve Bank of India (RBI) Credit Information Compensation Framework, 2023",
+    "section": "RBI/2023-24/72 (21 + 9 Day Resolution & ₹100/Day Penalty)",
+    "subsections": [
+      "Total dispute resolution limit: 30 calendar days from complaint date",
+      "Credit Institution (Bank/NBFC): up to 21 calendar days to examine and send correction",
+      "Credit Information Company (CIBIL/Experian/Equifax): remaining 9 calendar days to update report",
+      "Compensation of ₹100 per calendar day for delay beyond 30 days (credited within 5 working days of resolution)"
+    ],
+    "jurisdiction": "India",
+    "state_specific_rules": "Applies uniformly to all Credit Institutions (banks/NBFCs) and Credit Information Companies (CICs) across India (effective 26 April 2024).",
+    "vehicle_type": "N/A",
+    "summary": "Under RBI Circular RBI/2023-24/72, credit report (CIBIL) error disputes must be resolved within 30 calendar days (21 days for the bank/NBFC + 9 days for CIBIL/CIC). For delays beyond 30 days, you are entitled to ₹100 per calendar day of delay, credited within 5 working days of resolution.",
+    "legal_text": "Under RBI Circular RBI/2023-24/72 (DoR.FIN.REC.48/20.16.003/2023-24) dated 26 October 2023 (effective 26 April 2024), complaints regarding inaccurate credit information must be resolved within 30 calendar days: up to 21 calendar days for the Credit Institution (bank/NBFC) to verify and transmit corrections, and the remaining 9 calendar days for the Credit Information Company (such as CIBIL, Experian, Equifax, or CRIF High Mark) to update the record. Failure beyond 30 calendar days triggers ₹100 per calendar day compensation payable by the defaulting entity (credited within 5 working days of resolution).",
+    "penalties": {
+      "first_offense": "₹100 per calendar day of delay beyond 30 calendar days, credited within 5 working days of resolution",
+      "subsequent_offense": "Escalate unresolved disputes or denied compensation to RBI Integrated Ombudsman (cms.rbi.org.in / 14448)",
+      "imprisonment": "N/A (regulatory compensation framework)"
+    },
+    "exceptions": "Applies to delayed updation or rectification attributable to the bank/NBFC or credit bureau; accurate overdue loan reporting cannot be removed without settlement.",
+    "judgments": [],
+    "keywords": [
+      "cibil",
+      "cibil score",
+      "credit score",
+      "credit report",
+      "cibil dispute",
+      "credit bureau",
+      "30 calendar days",
+      "21 days",
+      "100 per day cibil",
+      "wrong cibil"
+    ],
+    "source": "Reserve Bank of India (RBI)",
+    "source_url": "https://www.rbi.org.in/",
+    "last_verified": "2026-12-31"
+  },
+  {
+    "id": "npci-wrong-upi-transfer-reversal",
+    "module": "indian_law",
+    "category": "Banking & Financial Laws",
+    "category_slug": "banking_laws",
+    "topic": "Wrong / Accidental UPI Transfer Recovery (UTR & Recall Dispute Process)",
+    "act": "NPCI Unified Dispute & Redressal System (URCS) Guidelines",
+    "section": "Wrong Payment – Reversal Request (Recipient Consent Based Recall)",
+    "subsections": [
+      "Note the 12-digit UTR (Unique Transaction Reference) and save screenshot immediately",
+      "Raise a Wrong Payment – Reversal Request ticket via your UPI app or bank",
+      "Remitter bank sends recall request to beneficiary bank; reversal requires recipient consent and available funds",
+      "Distinct from failed technical UPI txns (which auto-reverse in T+1 P2P / T+5 P2M with ₹100/day penalty)"
+    ],
+    "jurisdiction": "India",
+    "state_specific_rules": "Applies to all domestic UPI transactions across India under NPCI and participating banks.",
+    "vehicle_type": "N/A",
+    "summary": "If you mistakenly sent money to the wrong UPI ID or phone number (authorized with your UPI PIN), note the 12-digit UTR and raise a dispute ticket in your UPI app or bank immediately. Because you authorized the transfer, banks cannot forcefully debit the recipient without consent, so the beneficiary bank sends a recall request (typically processed within ~15 calendar days).",
+    "legal_text": "Under NPCI's Unified Dispute and Redressal System (URCS) framework for mistaken/accidental UPI transfers, customers must immediately preserve the 12-digit UTR/transaction ID and log a 'Wrong Payment - Reversal Request' with their UPI app or issuing bank. Because the payment was PIN-authorized by the sender, the beneficiary bank cannot forcibly reverse funds without the recipient's consent and fund availability. If the recipient refuses to return funds received by mistake, the sender may pursue civil/legal recovery remedies; unresolved bank service issues can be escalated via RBI Ombudsman (cms.rbi.org.in / 14448).",
+    "penalties": {
+      "first_offense": "Bank-to-bank recall request initiated; funds reversed only if recipient consents and balance is available",
+      "subsequent_offense": "If cheated/defrauded (not a typo), call 1930 / file at cybercrime.gov.in immediately",
+      "imprisonment": "N/A (civil/regulatory recall framework)"
+    },
+    "exceptions": "For failed technical UPI transactions where money never reached anyone, RBI TAT rules apply (T+1 day P2P, T+5 days P2M, ₹100/day delay compensation).",
+    "judgments": [],
+    "keywords": [
+      "wrong upi",
+      "wrong upi transfer",
+      "accidental payment",
+      "wrong number money sent",
+      "mistaken transfer",
+      "utr",
+      "upi recall",
+      "wrong account transfer",
+      "chargeback"
+    ],
+    "source": "NPCI / Reserve Bank of India",
+    "source_url": "https://www.npci.org.in/",
+    "last_verified": "2026-12-31"
   }
 ]

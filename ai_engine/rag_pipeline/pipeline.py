@@ -134,6 +134,7 @@ class RAGResponse:
 _OFFICIAL_HELPLINES: dict[str, str] = {
     "banking_laws": "14448 (RBI Ombudsman / CMS Helpline) / cms.rbi.org.in | 1930 (Financial/Cyber Fraud)",
     "cyber_laws": "1930 (National Cyber Crime Helpline) / cybercrime.gov.in",
+    "education_laws": "1800-180-5522 (UGC National Anti-Ragging Helpline) / helpline@antiragging.in",
     "womens_rights": "181 (Women Helpline) | 112 (Emergency)",
     "childrens_rights": "1098 (Childline India) | 112 (Emergency)",
     "consumer_laws": "1915 (National Consumer Helpline) / consumerhelpline.gov.in",
@@ -1229,12 +1230,37 @@ class LowZAIRAGPipeline:
             blocks.append("\n".join(ordered_bullets))
 
         if len(hits) > 1:
-            related = [
-                f"**{h.metadata.get('act')} ({h.metadata.get('section')})**"
-                for h in hits[1:]
-                if h.metadata.get("id") != primary.get("id")
+            is_compound = bool(re.search(r"\b(and|aur|or|plus|both)\b", query.lower()))
+            secondary_hits = [
+                h for h in hits[1:] if h.metadata.get("id") != primary.get("id")
             ]
-            if related:
+            if secondary_hits and is_compound:
+                # For multi-topic compound questions (e.g., "helmet fine and seat belt fine"),
+                # include concise verified summary + penalty for each additional matched provision.
+                extra_lines = []
+                for h in secondary_hits[:2]:
+                    m = h.metadata
+                    short_act = str(m.get("act") or "").split("(")[0].strip()
+                    sec_label = str(m.get("section") or "")
+                    sec_sum = str(m.get("summary") or "").strip()
+                    if len(sec_sum) > 165:
+                        sec_sum = sec_sum[:162].rsplit(" ", 1)[0].rstrip(",;:") + "..."
+                    first_pen = str((m.get("penalties") or {}).get("first_offense") or "").strip()
+                    line = f"- **{short_act} — {sec_label}:** {sec_sum}"
+                    if first_pen:
+                        line += f" *(Penalty: {first_pen})*"
+                    extra_lines.append(line)
+                header = (
+                    "**Additional Applicable Laws (Cross-Category):**"
+                    if cross_category_note
+                    else "**Also Covered in Your Question:**"
+                )
+                blocks.append(header + "\n" + "\n".join(extra_lines))
+            elif secondary_hits:
+                related = [
+                    f"**{h.metadata.get('act')} ({h.metadata.get('section')})**"
+                    for h in secondary_hits
+                ]
                 label = (
                     "**Additional Applicable Laws (Cross-Category):**"
                     if cross_category_note

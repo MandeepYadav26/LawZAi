@@ -1,5 +1,3 @@
-"""Application settings for LowZAI backend."""
-
 from __future__ import annotations
 
 import os
@@ -14,7 +12,6 @@ load_dotenv(ROOT_DIR / ".env")
 
 @dataclass(frozen=True)
 class Settings:
-    """Typed configuration loaded from environment variables."""
 
     app_name: str = os.getenv("APP_NAME", "LowZAI")
     app_env: str = os.getenv("APP_ENV", "development")

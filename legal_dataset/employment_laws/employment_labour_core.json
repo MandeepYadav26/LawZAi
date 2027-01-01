@@ -24,5 +24,49 @@
     "source": "India Code / Ministry of Labour & Employment",
     "source_url": "https://www.indiacode.nic.in/",
     "last_verified": "2026-12-19"
+  },
+  {
+    "id": "wages-epf-1952-salary-pf",
+    "module": "indian_law",
+    "category": "Employment & Labour Laws",
+    "category_slug": "employment_laws",
+    "topic": "Unpaid / Delayed Salary Timeline (7th Day) & Employer PF / EPFO Deposit Rules (15th Day)",
+    "act": "Payment of Wages Act, 1936 / Code on Wages & EPF and Miscellaneous Provisions Act, 1952",
+    "section": "Salary Due Date (7th of Next Month) & EPF Deposit Due Date (15th, Section 7Q Interest)",
+    "subsections": [
+      "Monthly salary payment deadline: by the 7th day of the succeeding month (Code on Wages universal standard; earlier 10th for 1,000+ employees under 1936 Act)",
+      "Employer PF contribution (employee deducted share + employer share) due via ECR by the 15th of the succeeding month",
+      "Late PF deposit attracts 12% per annum simple interest (Section 7Q) plus penal damages"
+    ],
+    "jurisdiction": "India",
+    "state_specific_rules": "Employees can lodge unpaid wage complaints with the State Labour Commissioner / Inspector and PF default complaints on the EPFO EPFiGMS grievance portal.",
+    "vehicle_type": "N/A",
+    "summary": "Monthly salary must generally be paid by the 7th day of the next month (under the Code on Wages framework; earlier 10th for 1,000+ employees). Under the EPF Act, 1952, employers must deposit both the deducted employee share and employer PF share by the 15th of the next month, failing which 12% p.a. interest and penal damages apply.",
+    "legal_text": "Under the Payment of Wages Act, 1936 (historically 7th day for <1,000 employees, 10th day for 1,000+) and the Code on Wages framework (universal 7th day of the succeeding month), timely wage disbursement is mandatory. Under the Employees' Provident Funds and Miscellaneous Provisions Act, 1952, employers must remit both employee and employer PF contributions via Electronic Challan-cum-Return (ECR) on or before the 15th of the succeeding month. Delayed PF remittance attracts 12% per annum simple interest under Section 7Q plus statutory penal damages.",
+    "penalties": {
+      "first_offense": "Unpaid salary recovery before Labour Commissioner/Authority; 12% p.a. simple interest (Section 7Q) + penal damages for delayed PF deposits",
+      "subsequent_offense": "Prosecution and statutory fines for continued non-payment or withholding deducted employee PF share",
+      "imprisonment": "Prescribed for wilful default / misappropriation of deducted employee PF share"
+    },
+    "exceptions": "Statutory applicability thresholds apply (e.g., EPF generally covers establishments with 20 or more employees).",
+    "judgments": [],
+    "keywords": [
+      "unpaid salary",
+      "salary delay",
+      "salary not paid",
+      "not paying salary",
+      "pf",
+      "epf",
+      "epfo",
+      "pf not deposited",
+      "15th",
+      "7th",
+      "payment of wages",
+      "code on wages",
+      "employer pf"
+    ],
+    "source": "India Code / Ministry of Labour & Employment / EPFO",
+    "source_url": "https://www.indiacode.nic.in/",
+    "last_verified": "2026-12-31"
   }
 ]

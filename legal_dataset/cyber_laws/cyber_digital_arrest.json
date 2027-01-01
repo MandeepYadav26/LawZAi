@@ -1,0 +1,42 @@
+[
+  {
+    "id": "digital-arrest-scam-1930",
+    "module": "indian_law",
+    "category": "Cybercrime & IT Laws",
+    "category_slug": "cyber_laws",
+    "topic": "Digital Arrest Scams & Fake Police / CBI / Customs Video Calls",
+    "act": "Information Technology Act, 2000 & Bharatiya Nyaya Sanhita, 2023 (Cyber Fraud Framework)",
+    "section": "IT Act Section 66D (Cheating by Personation) & BNS Fraud/Impersonation Framework",
+    "subsections": [
+      "No Indian police, CBI, court, ED, or RBI official ever conducts 'digital arrest' or demands money on video call",
+      "Disconnect immediately, do not share OTP/bank details or transfer money",
+      "Report in the 'golden hour' by calling 1930 and filing at cybercrime.gov.in"
+    ],
+    "jurisdiction": "India",
+    "state_specific_rules": "Handled nationwide via the Ministry of Home Affairs 1930 Helpline and State Cyber Crime Cells.",
+    "vehicle_type": "N/A",
+    "summary": "'Digital arrest' is a completely fake cyber scam. No police officer, CBI, customs, court, or RBI official in India will ever arrest you over WhatsApp/Skype video call or demand money for 'verification'. If contacted or defrauded, disconnect, call 1930 immediately, file at cybercrime.gov.in, and notify your bank.",
+    "legal_text": "So-called 'digital arrest' calls—where fraudsters impersonate police, CBI, customs, ED, or judicial officers over video/phone calls to extort transfers—are unlawful cyber scams actionable under IT Act Section 66D (cheating by personation using computer resources) and applicable BNS cheating/impersonation/extortion provisions. Victims should immediately dial 1930 (National Cyber Crime Helpline) during the 'golden hour' to attempt freezing recipient accounts, file a formal report at cybercrime.gov.in, and alert their bank to preserve transaction logs and limit liability.",
+    "penalties": {
+      "first_offense": "Imprisonment up to 3 years and fine up to ₹1 lakh under IT Act Section 66D (plus applicable BNS cheating/extortion charges)",
+      "subsequent_offense": "Enhanced prosecution under applicable cyber and criminal statutes",
+      "imprisonment": "Up to 3 years under IT Act Sec 66D (higher where graver BNS offences apply)"
+    },
+    "exceptions": "Genuine law enforcement notices/summons follow formal written legal procedures (never online money transfers).",
+    "judgments": [],
+    "keywords": [
+      "digital arrest",
+      "fake police call",
+      "fake cbi call",
+      "customs scam",
+      "video call scam",
+      "1930",
+      "cybercrime.gov.in",
+      "impersonating police",
+      "online extortion"
+    ],
+    "source": "National Cyber Crime Reporting Portal / PIB",
+    "source_url": "https://cybercrime.gov.in/",
+    "last_verified": "2026-12-31"
+  }
+]

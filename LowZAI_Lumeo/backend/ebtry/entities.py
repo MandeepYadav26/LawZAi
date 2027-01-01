@@ -1,15 +1,10 @@
-"""Repository classes for LowZAI users and chat history persistence."""
-
 from __future__ import annotations
-
 import json
 from typing import Any
 
 from backend.database.connection import DatabaseManager
 
-
 class UserRepository:
-    """Parameterized CRUD access for users table."""
 
     def __init__(self, db: DatabaseManager) -> None:
         self.db = db
@@ -65,7 +60,6 @@ class UserRepository:
 
 
 class ChatHistoryRepository:
-    """Persists and retrieves user legal consultation history."""
 
     def __init__(self, db: DatabaseManager) -> None:
         self.db = db

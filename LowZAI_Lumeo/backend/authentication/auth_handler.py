@@ -1,5 +1,3 @@
-"""Password hashing and JWT authentication helpers for LowZAI."""
-
 from __future__ import annotations
 
 import base64
@@ -15,20 +13,18 @@ from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 
 from backend.config import settings
 from backend.database.connection import DatabaseManager, get_db_manager
-from backend.models.entities import UserRepository
+from backend.ebtry.entities import UserRepository
 
 _bearer_scheme = HTTPBearer(auto_error=False)
 
 
 def hash_password(password: str) -> str:
-    """Hash password with PBKDF2-HMAC-SHA256 and a 16-byte random salt."""
     salt = secrets.token_bytes(16)
     digest = hashlib.pbkdf2_hmac("sha256", password.encode("utf-8"), salt, 120_000)
     return f"pbkdf2_sha256${base64.b64encode(salt).decode()}${base64.b64encode(digest).decode()}"
 
 
 def verify_password(password: str, stored_hash: str) -> bool:
-    """Constant-time verification against PBKDF2 stored hash."""
     try:
         scheme, salt_b64, digest_b64 = stored_hash.split("$", 2)
         if scheme != "pbkdf2_sha256":
@@ -51,7 +47,6 @@ def _b64url_decode(data: str) -> bytes:
 
 
 def create_access_token(subject: str, extra_claims: dict[str, Any] | None = None) -> str:
-    """Sign an HS256 JWT token using PyJWT when installed or RFC-7519 HMAC fallback."""
     now = int(time.time())
     payload: dict[str, Any] = {
         "sub": subject,
@@ -84,7 +79,6 @@ def create_access_token(subject: str, extra_claims: dict[str, Any] | None = None
 
 
 def decode_access_token(token: str) -> dict[str, Any]:
-    """Verify HS256 signature and expiration and return token claims."""
     try:
         import jwt
 
@@ -125,7 +119,6 @@ def get_optional_user(
     credentials: HTTPAuthorizationCredentials | None = Depends(_bearer_scheme),
     db: DatabaseManager = Depends(get_db_manager),
 ) -> dict[str, Any] | None:
-    """Return authenticated user dict when Authorization Bearer header is valid, else None."""
     if credentials is None or not credentials.credentials:
         return None
     claims = decode_access_token(credentials.credentials)
@@ -140,7 +133,6 @@ def get_current_user(
     credentials: HTTPAuthorizationCredentials | None = Depends(_bearer_scheme),
     db: DatabaseManager = Depends(get_db_manager),
 ) -> dict[str, Any]:
-    """Require a valid JWT bearer token and return the current user record."""
     if credentials is None or not credentials.credentials:
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,

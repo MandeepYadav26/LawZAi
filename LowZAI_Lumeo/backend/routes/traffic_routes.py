@@ -1,5 +1,3 @@
-"""Module A: Traffic Law AI explorer endpoints."""
-
 from __future__ import annotations
 
 from fastapi import APIRouter, Depends, Query

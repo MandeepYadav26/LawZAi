@@ -1,0 +1,46 @@
+[
+  {
+    "id": "ugc-antiragging-2009-certificates",
+    "module": "indian_law",
+    "category": "Education Laws",
+    "category_slug": "education_laws",
+    "topic": "Anti-Ragging Law (1800-180-5522) & Ban on Withholding Original Marksheets / Degrees",
+    "act": "UGC Anti-Ragging Regulations, 2009 & UGC Guidelines on Non-Retention of Original Certificates",
+    "section": "UGC Regulations, 2009 & Non-Retention Directive (e-Samadhaan Portal)",
+    "subsections": [
+      "National Anti-Ragging Helpline: 1800-180-5522 (helpline@antiragging.in)",
+      "Higher educational institutions are strictly prohibited from keeping original marksheets, degrees, or certificates",
+      "Documents may only be verified in the student's presence at admission and must be returned immediately",
+      "Grievances may be filed with the Student Grievance Redressal Committee (SGRC), UGC e-Samadhaan, or High Court (Article 226)"
+    ],
+    "jurisdiction": "India",
+    "state_specific_rules": "Applies to UGC-recognized universities and colleges across India; several states also have dedicated Anti-Ragging Acts.",
+    "vehicle_type": "N/A",
+    "summary": "Ragging in colleges is strictly prohibited under the UGC Anti-Ragging Regulations, 2009 — report immediately to the toll-free National Anti-Ragging Helpline 1800-180-5522. Under UGC guidelines, colleges are also strictly prohibited from withholding a student's original marksheets, degrees, or certificates (including for fee disputes).",
+    "legal_text": "Under the UGC Regulations on Curbing the Menace of Ragging in Higher Educational Institutions, 2009 (pursuant to Supreme Court directives), ragging—including harassment, humiliation, or extortion—is strictly punishable and reportable via the 24x7 toll-free helpline 1800-180-5522 (helpline@antiragging.in). Separately, under UGC notifications on non-retention of original certificates, higher educational institutions cannot retain original academic or personal certificates after verification at admission and cannot withhold marksheets or degrees as leverage for pending fees. Students can escalate via the Student Grievance Redressal Committee (SGRC), University Ombudsperson, UGC e-Samadhaan portal, or High Court writ petition under Article 226.",
+    "penalties": {
+      "first_offense": "Anti-ragging: suspension, expulsion, cancellation of admission, FIR where criminal offence occurs; Document withholding: UGC compliance action / High Court direction for immediate release",
+      "subsequent_offense": "Debarment, withdrawal of affiliation/grants by UGC or regulatory body",
+      "imprisonment": "Applicable where ragging involves criminal assault, extortion, or intimidation under BNS 2023"
+    },
+    "exceptions": "Routine fee disputes must be resolved through separate legal/administrative recovery—not by withholding original certificates (disciplinary withholding applies only under lawful institutional proceedings).",
+    "judgments": [],
+    "keywords": [
+      "ragging",
+      "anti ragging",
+      "college ragging",
+      "1800-180-5522",
+      "withholding marksheet",
+      "original marksheet",
+      "original degree",
+      "withholding certificate",
+      "college degree",
+      "ugc",
+      "e-samadhaan",
+      "hostel ragging"
+    ],
+    "source": "University Grants Commission (UGC) / PIB",
+    "source_url": "https://www.ugc.gov.in/",
+    "last_verified": "2026-12-31"
+  }
+]

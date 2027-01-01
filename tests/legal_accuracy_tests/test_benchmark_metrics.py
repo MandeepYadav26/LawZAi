@@ -309,3 +309,36 @@ def test_every_generated_follow_up_suggestion_is_answerable(rag_pipeline: LowZAI
             assert res.grounded is True, (
                 f"Broken seed suggestion from {seed!r}: {sugg!r} -> {res.engine_mode}"
             )
+
+
+def test_expanded_citizen_laws_and_compound_queries(rag_pipeline: LowZAIRAGPipeline):
+    cases = [
+        ("company not paying salary for 3 months", "wages-epf-1952-salary-pf"),
+        ("employer not depositing pf epfo", "wages-epf-1952-salary-pf"),
+        ("cibil score wrong dispute 30 days rbi", "rbi-cibil-dispute-30-days-2023"),
+        ("wrong upi transfer sent money to wrong number", "npci-wrong-upi-transfer-reversal"),
+        ("college ragging complaint law india", "ugc-antiragging-2009-certificates"),
+        ("college withholding original marksheet degree", "ugc-antiragging-2009-certificates"),
+        ("fake call pretending to be police digital arrest", "digital-arrest-scam-1930"),
+        ("someone took my photo without permission", "it-2000-sec-66-66e"),
+        ("someone slapped me what bns section", "bns-2023-body-property-core"),
+    ]
+    for query, expected_id in cases:
+        res = rag_pipeline.answer(query)
+        assert res.grounded is True, f"Expected grounded for {query!r}"
+        assert res.citations[0]["id"] == expected_id, (
+            f"{query!r}: expected {expected_id}, got {res.citations[0]['id']}"
+        )
+
+    ragging = rag_pipeline.answer("college ragging complaint law india")
+    assert "1800-180-5522" in ragging.answer_summary
+
+    compound = rag_pipeline.answer("drunk driving and overspeeding penalty")
+    assert compound.grounded is True
+    assert "Also Covered in Your Question" in compound.answer_summary
+    assert "Section 185" in compound.answer_summary
+    assert "Section 183" in compound.answer_summary
+
+    wrong_vs_failed = rag_pipeline.answer("difference between wrong upi and failed upi")
+    assert wrong_vs_failed.grounded is True
+    assert "| --- |" in wrong_vs_failed.answer_summary

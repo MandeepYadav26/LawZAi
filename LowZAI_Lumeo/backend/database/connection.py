@@ -1,4 +1,3 @@
-"""Database connection manager supporting MySQL (production) and SQLite (local dev/tests)."""
 
 from __future__ import annotations
 
